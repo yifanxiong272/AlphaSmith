@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": true,
+        "x": 3
+      }
+    ],
+    "config": {
+      "langgraph.checkpointer": true,
+      "langgraph.durability": "sync",
+      "langgraph.subgraph_checkpointer": "none"
+    },
+    "replies": {}
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [],
+          "op": "add",
+          "params": {
+            "delta": 1,
+            "field": "x"
+          },
+          "uid": "r.0"
+        }
+      ],
+      "op": "subgraph",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "x": "int"
+    }
+  }
+}

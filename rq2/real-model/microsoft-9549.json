@@ -1,0 +1,265 @@
+{
+  "of": "tests/microsoft-9549.json",
+  "of_sha256": "b428bac6951223d8b5b89de8238814729a76799d2c6254cdca1c19f44493a288",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": false,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "text": "{x}",
+          "x": 54
+        },
+        {
+          "flag": true,
+          "text": "{x}",
+          "x": 54
+        },
+        {
+          "flag": true,
+          "text": "{x}",
+          "x": 54
+        },
+        {
+          "flag": true,
+          "text": "{x}",
+          "x": 54
+        }
+      ],
+      "config": {
+        "microsoft.authoring": "graph",
+        "microsoft.checkpoint": "builder",
+        "microsoft.heap": "collection",
+        "microsoft.identity": "automatic",
+        "microsoft.middleware": false,
+        "microsoft.model_stream": false,
+        "microsoft.outputs": "designated",
+        "microsoft.provider": false,
+        "microsoft.requests": "intercept",
+        "microsoft.resume": "restore-in-place",
+        "microsoft.routing": "conditional-edges",
+        "microsoft.schedule": "as-is",
+        "microsoft.session": "fresh",
+        "microsoft.storage": "as-is",
+        "microsoft.stream": false,
+        "microsoft.surface": "agent",
+        "microsoft.tool_approval": "auto",
+        "microsoft.tool_arguments": "model"
+      },
+      "replies": {
+        "r.0.0.1": [
+          2,
+          46,
+          -60
+        ],
+        "r.0.1.0.0": [
+          4611686018427387904,
+          -44
+        ],
+        "r.1": [
+          {
+            "answer": [
+              {
+                "field": "x"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": "é"
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {
+                    "p0": ""
+                  },
+                  "id": "c2",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "field": "flag"
+              },
+              {
+                "field": "x"
+              }
+            ],
+            "turns": []
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "fail",
+                            "params": {
+                              "field": "x",
+                              "predicate": "flag"
+                            },
+                            "uid": "r.0.0.0.0.0"
+                          }
+                        ],
+                        "op": "map",
+                        "params": {
+                          "count": "x",
+                          "index": "j"
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "subgraph",
+                    "params": {},
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "x"
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "recover",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "request",
+                        "params": {
+                          "dst": "slot"
+                        },
+                        "uid": "r.0.1.0.0"
+                      }
+                    ],
+                    "op": "subgraph",
+                    "params": {},
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "parallel",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "text",
+                "interceptor": "forward",
+                "prompt": [
+                  "flag",
+                  "x"
+                ],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          {
+                            "var": "p0"
+                          },
+                          "a\n\tb"
+                        ],
+                        "op": "eq"
+                      },
+                      "defaults": {
+                        "p0": "\r\n"
+                      },
+                      "params": {
+                        "p0": "str"
+                      }
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          {
+                            "var": "p0"
+                          }
+                        ],
+                        "op": "length"
+                      },
+                      "defaults": {
+                        "p0": "a\n\tb"
+                      },
+                      "params": {
+                        "p0": "str"
+                      }
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "x": "int"
+      }
+    }
+  }
+}

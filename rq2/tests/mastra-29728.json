@@ -1,0 +1,380 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "text": "a\n\tba\n\tb\u001b[0m\ud83d\ude00a b\u2603\ud83d\ude00a bnull</s> \r\nhello\u4e2d\u6587{x}\u001b[0mhello{x}helloe\u0301\"a\n\tb\"a b{\"a\": 1}a\n\tb\r\n\u0000{x}</s>\r\na b \u0000\u001b[0ma\n\tb\u200b\"hello\"hello\u200b\ud83d\ude00\\e\u0301a b\r\n\u0000\u001b[0m\u001b[0m\u001b[0m</s>\r\na b\ud83d\ude00\u0000hello\u2603\u0000e\u0301e\u0301\u001b[0m{x}\r\nnull{x}{\"a\": 1}\u200bhello \u0000\r\n\u4e2d\u6587a\n\tb\"\u2603\u0000\u4e2d\u6587\u001b[0m{x}\u200ba\n\tb\u0000{\"a\": 1}",
+          "x": 0,
+          "x2": 3
+        },
+        {
+          "flag": true,
+          "text": "",
+          "x": -2,
+          "x2": 9007199254740991
+        }
+      ],
+      "config": {
+        "mastra.api": "stream",
+        "mastra.concurrency": 1,
+        "mastra.conditions": "declarative",
+        "mastra.definition": "stored",
+        "mastra.engine": "evented",
+        "mastra.heap": "store",
+        "mastra.latency": "slow",
+        "mastra.model_step": "agent_step",
+        "mastra.model_stream": true,
+        "mastra.outcome": "callbacks",
+        "mastra.pause_schemas": false,
+        "mastra.pauses": "labels",
+        "mastra.persistence": "every",
+        "mastra.processors": false,
+        "mastra.resume": "restore",
+        "mastra.retry": "step",
+        "mastra.retry_delay": 0,
+        "mastra.schedule": "perturbed",
+        "mastra.schemas": "open",
+        "mastra.sleep": "none",
+        "mastra.storage": "libsql",
+        "mastra.subgraph": "nested",
+        "mastra.tool_approval": true,
+        "mastra.tool_concurrency": 10,
+        "mastra.validation": true,
+        "mastra.writer": true
+      },
+      "replies": {
+        "r.0.0.0.1": [
+          -76,
+          0,
+          21
+        ],
+        "r.1.0.0": [
+          {
+            "answer": [],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "field": "x"
+              },
+              {
+                "field": "x"
+              }
+            ],
+            "turns": []
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "put",
+                        "params": {
+                          "key": "b",
+                          "namespace": "other",
+                          "src": "x"
+                        },
+                        "uid": "r.0.0.0.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "request",
+                        "params": {
+                          "dst": "x"
+                        },
+                        "uid": "r.0.0.0.1"
+                      }
+                    ],
+                    "op": "parallel",
+                    "params": {},
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "length",
+                    "params": {
+                      "dst": "x2",
+                      "src": "text"
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.0.0"
+              }
+            ],
+            "op": "loop",
+            "params": {
+              "count": 2,
+              "predicate": "flag"
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "flag3",
+                        "interceptor": "forward",
+                        "prompt": [
+                          "x"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  true
+                                ],
+                                "op": "not"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  },
+                                  {
+                                    "var": "p0"
+                                  }
+                                ],
+                                "op": "eq"
+                              },
+                              "defaults": {
+                                "p0": "\r\nnulla\n\tb\ud83d\ude00\ud83d\ude00hello\u001b[0ma b</s>\u001b[0m\u001b[0mhello\u200b \u4e2d\u6587a b \u001b[0me\u0301\u200b\u001b[0m\u0000\u200b\u0000\r\nhello\u2603\r\nhello\u001b[0m\u200b\u001b[0mnull\u200b{x}\u4e2d\u6587{x}\u001b[0mhello\\\u0000\ud83d\ude00null\u200b\\\r\n\ud83d\ude00hellonull\u200b</s>e\u0301\"helloa\n\tba b\u2603\ud83d\ude00\u200b\"e\u0301e\u0301\\a b\\a\n\tb\u200b\ud83d\ude00\\\u2603a\n\tb\r\n\u200b\u001b[0m\r\n\r\n\"\u0000\\a b\" \u0000\u001b[0m {\"a\": 1}\ud83d\ude00\u200b\"{\"a\": 1}e\u0301\\a b{x}\u200bhello\u2603a b\u2603\"a\n\tb\r\n\r\na\n\tb\\\\a bnull{x}  {x}\u001b[0mnull\"\\hello\u001b[0m{\"a\": 1}\u4e2d\u6587a\n\tb\u200b\r\n\u0000</s>\u2603\u0000\u0000helloa b\u2603{x}\u0000</s>{\"a\": 1}\u0000\\</s>\r\nhello\ud83d\ude00\u200b\u4e2d\u6587</s>a\n\tb\u2603\u001b[0m\u001b[0m\" hello\u0000\ud83d\ude00\u200b\u0000{x}hello{\"a\": 1}\u001b[0ma\n\tb\u200b\ud83d\ude00a b e\u0301\r\ne\u0301\"\u4e2d\u6587 \r\n\u0000e\u0301nullhello \ud83d\ude00</s>null\r\nhello{\"a\": 1}a\n\tba\n\tb\u4e2d\u6587\ud83d\ude00null\u0000\u4e2d\u6587\"{x}\u200b\u0000 \"\u001b[0ma\n\tbhello{x}null</s>helloa b{\"a\": 1}e\u0301\r\n{\"a\": 1}hello\u4e2d\u6587null{x}a\n\tba\n\tb\"\" e\u0301a\n\tb\"\u0000{\"a\": 1}\r\n\u2603{x}</s>{\"a\": 1}a\n\tb\u001b[0m\\\u200b\ud83d\ude00</s>\u2603\u0000\u4e2d\u6587a be\u0301\u0000{x}\"\u4e2d\u6587 </s>e\u0301{x}a\n\tb\u001b[0m\u4e2d\u6587{x}e\u0301\u0000e\u0301"
+                              },
+                              "params": {
+                                "p0": "str"
+                              }
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 3
+                },
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "repeat",
+            "params": {
+              "count": 3
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "parallel",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "text": "str",
+      "x": "int",
+      "x2": "int"
+    },
+    "memory": {
+      "reads": [],
+      "writes": [
+        {
+          "address": [
+            "other",
+            "b"
+          ],
+          "type": "int"
+        }
+      ]
+    },
+    "outputs": {
+      "flag3": "str",
+      "x": "int",
+      "x2": "int"
+    },
+    "raises": []
+  },
+  "contract_violations": [
+    "mastra"
+  ],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "flag3": "str",
+    "text": "str",
+    "x": "int",
+    "x2": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "mastra": {
+      "config": {
+        "mastra.api": "stream",
+        "mastra.concurrency": null,
+        "mastra.conditions": "declarative",
+        "mastra.definition": "rehydrated",
+        "mastra.engine": "evented",
+        "mastra.heap": "store",
+        "mastra.latency": "slow",
+        "mastra.model_step": "agent_step",
+        "mastra.model_stream": null,
+        "mastra.outcome": null,
+        "mastra.pause_schemas": false,
+        "mastra.pauses": "labels",
+        "mastra.persistence": null,
+        "mastra.processors": false,
+        "mastra.resume": "restore",
+        "mastra.retry": null,
+        "mastra.retry_delay": null,
+        "mastra.schedule": "perturbed",
+        "mastra.schemas": "open",
+        "mastra.sleep": null,
+        "mastra.storage": "libsql",
+        "mastra.subgraph": null,
+        "mastra.tool_approval": null,
+        "mastra.tool_concurrency": null,
+        "mastra.validation": true,
+        "mastra.writer": true
+      },
+      "earlier": [],
+      "effects": [],
+      "error": {
+        "exception": "agentsmith.contracts.SchemaViolation",
+        "frames": [
+          [
+            "agentsmith/backends/mastra/runtime.py",
+            "execute",
+            282
+          ],
+          [
+            "agentsmith/events.py",
+            "protocol",
+            88
+          ],
+          [
+            "agentsmith/protocol.py",
+            "__call__",
+            45
+          ],
+          [
+            "agentsmith/protocol.py",
+            "pause",
+            53
+          ]
+        ],
+        "message": "a pause names no request node, nor a model asking approval: None"
+      },
+      "failed_call": 1,
+      "heap": [
+        {
+          "address": [
+            "other",
+            "b"
+          ],
+          "value": -2
+        }
+      ],
+      "outputs": [
+        {
+          "flag": false,
+          "flag3": "[]",
+          "text": "a\n\tba\n\tb\u001b[0m\ud83d\ude00a b\u2603\ud83d\ude00a bnull</s> \r\nhello\u4e2d\u6587{x}\u001b[0mhello{x}helloe\u0301\"a\n\tb\"a b{\"a\": 1}a\n\tb\r\n\u0000{x}</s>\r\na b \u0000\u001b[0ma\n\tb\u200b\"hello\"hello\u200b\ud83d\ude00\\e\u0301a b\r\n\u0000\u001b[0m\u001b[0m\u001b[0m</s>\r\na b\ud83d\ude00\u0000hello\u2603\u0000e\u0301e\u0301\u001b[0m{x}\r\nnull{x}{\"a\": 1}\u200bhello \u0000\r\n\u4e2d\u6587a\n\tb\"\u2603\u0000\u4e2d\u6587\u001b[0m{x}\u200ba\n\tb\u0000{\"a\": 1}",
+          "x": 0,
+          "x2": 3
+        }
+      ],
+      "replies": {
+        "r.1.0.0": 18
+      },
+      "status": "schema_violation",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [
+      {
+        "address": [
+          "other",
+          "b"
+        ],
+        "value": -76
+      }
+    ],
+    "outputs": [
+      {
+        "flag": false,
+        "flag3": "[]",
+        "text": "a\n\tba\n\tb\u001b[0m\ud83d\ude00a b\u2603\ud83d\ude00a bnull</s> \r\nhello\u4e2d\u6587{x}\u001b[0mhello{x}helloe\u0301\"a\n\tb\"a b{\"a\": 1}a\n\tb\r\n\u0000{x}</s>\r\na b \u0000\u001b[0ma\n\tb\u200b\"hello\"hello\u200b\ud83d\ude00\\e\u0301a b\r\n\u0000\u001b[0m\u001b[0m\u001b[0m</s>\r\na b\ud83d\ude00\u0000hello\u2603\u0000e\u0301e\u0301\u001b[0m{x}\r\nnull{x}{\"a\": 1}\u200bhello \u0000\r\n\u4e2d\u6587a\n\tb\"\u2603\u0000\u4e2d\u6587\u001b[0m{x}\u200ba\n\tb\u0000{\"a\": 1}",
+        "x": 0,
+        "x2": 3
+      },
+      {
+        "flag": true,
+        "flag3": "[-2, -2]",
+        "text": "",
+        "x": 0,
+        "x2": 0
+      }
+    ],
+    "replies": {
+      "r.0.0.0.1": 2,
+      "r.1.0.0": 18
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "mastra": "termination_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "mastra": "1.80.0"
+  }
+}

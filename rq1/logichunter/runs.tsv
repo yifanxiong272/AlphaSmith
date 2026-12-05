@@ -1,0 +1,6 @@
+framework	version	hours	generated_test_cases	reported_test_cases	cost_usd
+langgraph	1.2.18	40.8	22189	95	29.97
+microsoft	1.23.0	18.7	10636	86	20.20
+adk	2.13.0	20.0	13169	21	13.75
+llamaindex	2.26.1	6.2	5929	14	6.87
+crewai	1.15.28	52.3	7598	72	15.03

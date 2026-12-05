@@ -1,0 +1,290 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "x": 4611686018427387904,
+          "x2": -9007199254740993,
+          "x3": -9223372036854775808
+        },
+        {
+          "flag": true,
+          "x": 4611686018427387904,
+          "x2": -9007199254740993,
+          "x3": -9223372036854775808
+        }
+      ],
+      "config": {
+        "crewai.api": "async",
+        "crewai.cache": false,
+        "crewai.checkpoint_events": "finished",
+        "crewai.checkpoint_provider": "sqlite",
+        "crewai.feedback": "pause",
+        "crewai.max_checkpoints": null,
+        "crewai.methods": "async",
+        "crewai.persist": true,
+        "crewai.persist_scope": "methods",
+        "crewai.persistence": "sqlite",
+        "crewai.restore": "fork",
+        "crewai.schedule": "as-is",
+        "crewai.state": "dict",
+        "crewai.storage": "as-is",
+        "crewai.stream": false,
+        "crewai.subgraph": "inline"
+      },
+      "replies": {
+        "r.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": 4611686018427387904
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "field": "flag"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p1": -9007199254740993
+                  },
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.1.0.0.0": [
+          false,
+          false,
+          true
+        ],
+        "r.1.0.0.1": [
+          -1,
+          4611686018427387904
+        ],
+        "r.1.1.0.0": [
+          true,
+          true,
+          true
+        ],
+        "r.1.1.1": [
+          43,
+          0
+        ]
+      },
+      "resumes": 1
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "slot",
+                "interceptor": "zero",
+                "prompt": [
+                  "flag",
+                  "x"
+                ],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          {
+                            "var": "p0"
+                          },
+                          {
+                            "var": "p1"
+                          }
+                        ],
+                        "op": "sub"
+                      },
+                      "defaults": {
+                        "p0": 74,
+                        "p1": -57
+                      },
+                      "params": {
+                        "p0": "int",
+                        "p1": "int"
+                      }
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          {
+                            "var": "p0"
+                          },
+                          "null"
+                        ],
+                        "op": "concat"
+                      },
+                      "defaults": {
+                        "p0": "\u4e2d\u6587"
+                      },
+                      "params": {
+                        "p0": "str"
+                      }
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "flaky",
+                        "params": {
+                          "field": "x"
+                        },
+                        "uid": "r.1.0.0.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "request",
+                        "params": {
+                          "dst": "x"
+                        },
+                        "uid": "r.1.0.0.1"
+                      }
+                    ],
+                    "op": "sequence",
+                    "params": {},
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.1.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "flaky",
+                        "params": {
+                          "field": "x2"
+                        },
+                        "uid": "r.1.1.0.0"
+                      }
+                    ],
+                    "op": "subgraph",
+                    "params": {},
+                    "uid": "r.1.1.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "x2"
+                    },
+                    "uid": "r.1.1.1"
+                  }
+                ],
+                "op": "sequence",
+                "params": {},
+                "uid": "r.1.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "x": "int",
+        "x2": "int",
+        "x3": "int"
+      }
+    }
+  },
+  "draw": 2,
+  "index": 1761,
+  "known_stall": null,
+  "position": "before"
+}

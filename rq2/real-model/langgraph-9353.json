@@ -1,0 +1,175 @@
+{
+  "of": "tests/langgraph-9353.json",
+  "of_sha256": "d3ac1af30bb5f2f9a06103f969cb1ca4570adbbea4f1f9465f76a924a7b13fc2",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "x": -59,
+          "x2": -2
+        },
+        {
+          "flag": false,
+          "x": 4611686018427387904,
+          "x2": -2
+        }
+      ],
+      "config": {
+        "langgraph.agent": "create_agent",
+        "langgraph.answers": "one",
+        "langgraph.api": "stream",
+        "langgraph.authoring": "graph",
+        "langgraph.breakpoints": "after",
+        "langgraph.cache": false,
+        "langgraph.checkpoint": "id",
+        "langgraph.checkpointer": false,
+        "langgraph.collector": "delta",
+        "langgraph.defer": true,
+        "langgraph.durability": "exit",
+        "langgraph.interrupts": "state",
+        "langgraph.lowering": "direct-return",
+        "langgraph.max_concurrency": 1,
+        "langgraph.model_stream": true,
+        "langgraph.reset": "none",
+        "langgraph.resume": "live",
+        "langgraph.routing": "edges",
+        "langgraph.saver": "memory",
+        "langgraph.schedule": "perturbed",
+        "langgraph.serde": "encrypted",
+        "langgraph.step_timeout": null,
+        "langgraph.storage": "slow",
+        "langgraph.stream_modes": "all",
+        "langgraph.subgraph_checkpointer": "per-thread",
+        "langgraph.timeout": null,
+        "langgraph.tool_approval": "batched",
+        "langgraph.version": "v1"
+      },
+      "replies": {
+        "r.0": [
+          {
+            "answer": [],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": -3
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.1.0.0": [
+          true,
+          false
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "result",
+                "interceptor": "zero",
+                "prompt": [],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          {
+                            "var": "p0"
+                          },
+                          -50
+                        ],
+                        "op": "add"
+                      },
+                      "defaults": {
+                        "p0": -17
+                      },
+                      "params": {
+                        "p0": "int"
+                      }
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          "\u0000hello\u0000\r\n中文\"\u0000 null é 中文😀\r\n\\中文\\hello\r\n\u0000hello 中文hello hello\u001b[0m\u0000\r\n{x}null​null{x} éhello\u0000\"é{x}\r\nhello\u0000 hello\r\n\\hello\u001b[0m😀\u0000énull☃中文null\\</s>\u001b[0m{x}a\n\tb😀a\n\tb\r\n\u001b[0ma\n\tb☃{x}\u001b[0m中文☃</s>é ☃ a b😀a ba b \"☃\"hello\u0000\"\"\u0000​😀\"{x}😀😀中文\r\n中文a\n\tb{x}\" a bnull\r\na\n\tb\r\nnull\u0000{\"a\": 1}😀\"\r\n​\u0000\"\u0000​a\n\tba\n\tb☃☃​{\"a\": 1}😀helloa b {x}hellohello{\"a\": 1}hello\u001b[0mnulla\n\tb\\\"é{\"a\": 1}hellonulla\n\tbnull☃\u0000é\u0000a\n\tb\u0000\r\n\r\n中文\u001b[0m\r\né{\"a\": 1}{\"a\": 1}\u001b[0m\\\u0000 é中文​a\n\tb\"中文a b{\"a\": 1}\"null\u0000\u001b[0m\r\n😀é</s>{\"a\": 1}é😀\u001b[0mnulla b\\中文\"  a b</s>a\n\tb\r\na\n\tb\u0000\u001b[0m​中文a bnull{x}\r\nnulla bnulla b{\"a\": 1}\r\n\\ ",
+                          {
+                            "var": "p0"
+                          }
+                        ],
+                        "op": "concat"
+                      },
+                      "defaults": {},
+                      "params": {
+                        "p0": "str"
+                      }
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "flaky",
+                    "params": {
+                      "field": "x"
+                    },
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "retry",
+            "params": {
+              "attempts": 3
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  }
+}

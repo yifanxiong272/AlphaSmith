@@ -1,0 +1,241 @@
+{
+  "of": "tests/crewai-8960.json",
+  "of_sha256": "10badf1ee75e33b0ec1b72ca1ce39a87fa9d56db235fd5d3f196efdf8a1d1911",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "flag2": true,
+          "flag3": false,
+          "x": 57,
+          "x2": 15,
+          "x3": -9223372036854775808
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "flag3": false,
+          "x": 57,
+          "x2": 15,
+          "x3": -9223372036854775808
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "flag3": false,
+          "x": 57,
+          "x2": 15,
+          "x3": -9223372036854775808
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "flag3": false,
+          "x": 57,
+          "x2": 15,
+          "x3": -9223372036854775808
+        }
+      ],
+      "config": {
+        "crewai.api": "sync",
+        "crewai.cache": true,
+        "crewai.checkpoint_events": "finished",
+        "crewai.checkpoint_provider": "json",
+        "crewai.feedback": "pause",
+        "crewai.max_checkpoints": null,
+        "crewai.methods": "sync",
+        "crewai.persist": false,
+        "crewai.persist_scope": "methods",
+        "crewai.persistence": "sqlite",
+        "crewai.restore": "fork",
+        "crewai.schedule": "perturbed",
+        "crewai.state": "model",
+        "crewai.storage": "as-is",
+        "crewai.stream": true,
+        "crewai.subgraph": "inline"
+      },
+      "replies": {
+        "r.0.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "field": "flag2"
+              },
+              {
+                "field": "flag3"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": -66
+                  },
+                  "id": "c0",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.0.1": [
+          9223372036854775807
+        ],
+        "r.1.0.1": [
+          true,
+          true,
+          true
+        ],
+        "r.1.1": [
+          -2147483648
+        ]
+      },
+      "resumes": 1
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "text2",
+                        "interceptor": "shift_int",
+                        "prompt": [
+                          "flag2",
+                          "flag3"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  }
+                                ],
+                                "op": "length"
+                              },
+                              "defaults": {},
+                              "params": {
+                                "p0": "str"
+                              }
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  }
+                                ],
+                                "op": "guard"
+                              },
+                              "defaults": {},
+                              "params": {
+                                "p0": "int"
+                              }
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [],
+                "op": "request",
+                "params": {
+                  "dst": "label"
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "fail",
+                        "params": {
+                          "field": "x",
+                          "predicate": "flag2"
+                        },
+                        "uid": "r.1.0.0.0"
+                      }
+                    ],
+                    "op": "subgraph",
+                    "params": {},
+                    "uid": "r.1.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "flaky",
+                    "params": {
+                      "field": "x"
+                    },
+                    "uid": "r.1.0.1"
+                  }
+                ],
+                "op": "sequence",
+                "params": {},
+                "uid": "r.1.0"
+              },
+              {
+                "children": [],
+                "op": "request",
+                "params": {
+                  "dst": "text"
+                },
+                "uid": "r.1.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "flag3": "bool",
+        "x": "int",
+        "x2": "int",
+        "x3": "int"
+      }
+    }
+  }
+}

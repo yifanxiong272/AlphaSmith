@@ -1,0 +1,68 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": false,
+        "label": 0,
+        "text": "ab",
+        "x": 1,
+        "x2": 2
+      }
+    ],
+    "config": {
+      "langgraph.api": "ainvoke",
+      "langgraph.authoring": "graph",
+      "langgraph.checkpointer": true
+    },
+    "replies": {
+      "r.1": [
+        true,
+        false
+      ]
+    },
+    "resumes": 1
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "op": "length",
+              "params": {
+                "dst": "label",
+                "src": "text"
+              },
+              "uid": "r.0.0"
+            }
+          ],
+          "op": "map",
+          "params": {
+            "count": "x2",
+            "index": "k"
+          },
+          "uid": "r.0"
+        },
+        {
+          "children": [],
+          "op": "flaky",
+          "params": {
+            "field": "x"
+          },
+          "uid": "r.1"
+        }
+      ],
+      "op": "parallel",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "label": "int",
+      "text": "str",
+      "x": "int",
+      "x2": "int"
+    }
+  }
+}

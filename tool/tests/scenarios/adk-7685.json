@@ -1,0 +1,142 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": true,
+        "x": 1
+      }
+    ],
+    "config": {
+      "adk.tool_approval": true
+    },
+    "replies": {
+      "r.0": [
+        {
+          "answer": [
+            {
+              "call": "a"
+            }
+          ],
+          "turns": [
+            [
+              {
+                "args": {
+                  "p0": 1
+                },
+                "id": "a",
+                "name": "t0"
+              }
+            ]
+          ]
+        }
+      ],
+      "r.1": [
+        {
+          "answer": [
+            {
+              "call": "b"
+            }
+          ],
+          "turns": [
+            [
+              {
+                "args": {
+                  "p0": 1
+                },
+                "id": "b",
+                "name": "t0"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [],
+          "op": "model",
+          "params": {
+            "agent": {
+              "dst": "label",
+              "interceptor": "none",
+              "prompt": [
+                "flag",
+                "x"
+              ],
+              "tools": [
+                {
+                  "definition": {
+                    "body": {
+                      "args": [
+                        {
+                          "var": "p0"
+                        },
+                        5
+                      ],
+                      "op": "add"
+                    },
+                    "defaults": {
+                      "p0": 4
+                    },
+                    "params": {
+                      "p0": "int"
+                    }
+                  },
+                  "name": "t0"
+                }
+              ]
+            }
+          },
+          "uid": "r.0"
+        },
+        {
+          "children": [],
+          "op": "model",
+          "params": {
+            "agent": {
+              "dst": "text",
+              "interceptor": "none",
+              "prompt": [
+                "flag",
+                "x"
+              ],
+              "tools": [
+                {
+                  "definition": {
+                    "body": {
+                      "args": [
+                        {
+                          "var": "p0"
+                        },
+                        5
+                      ],
+                      "op": "add"
+                    },
+                    "defaults": {
+                      "p0": 4
+                    },
+                    "params": {
+                      "p0": "int"
+                    }
+                  },
+                  "name": "t0"
+                }
+              ]
+            }
+          },
+          "uid": "r.1"
+        }
+      ],
+      "op": "parallel",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "x": "int"
+    }
+  }
+}

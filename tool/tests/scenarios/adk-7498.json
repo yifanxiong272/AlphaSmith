@@ -1,0 +1,68 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "repeat",
+      "params": {
+        "count": 2
+      },
+      "children": [
+        {
+          "op": "parallel",
+          "params": {},
+          "children": [
+            {
+              "op": "add",
+              "params": {
+                "field": "x",
+                "delta": 1
+              },
+              "children": [],
+              "uid": "r.0.0"
+            },
+            {
+              "op": "sequence",
+              "params": {},
+              "children": [
+                {
+                  "op": "assign",
+                  "params": {
+                    "dst": "y",
+                    "value": 13
+                  },
+                  "children": [],
+                  "uid": "r.0.1.0"
+                },
+                {
+                  "op": "assign",
+                  "params": {
+                    "dst": "size",
+                    "value": -7
+                  },
+                  "children": [],
+                  "uid": "r.0.1.1"
+                }
+              ],
+              "uid": "r.0.1"
+            }
+          ],
+          "uid": "r.0"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 0,
+        "flag": false
+      }
+    ],
+    "replies": {},
+    "config": {}
+  }
+}

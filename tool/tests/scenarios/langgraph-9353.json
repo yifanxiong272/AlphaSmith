@@ -1,0 +1,106 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": false,
+        "x": -9223372036854775808,
+        "x2": -9007199254740993
+      }
+    ],
+    "config": {
+      "langgraph.breakpoints": "after",
+      "langgraph.checkpointer": false,
+      "langgraph.lowering": "direct-return",
+      "langgraph.subgraph_checkpointer": "per-thread"
+    },
+    "replies": {
+      "r.0.0.0.0": [
+        false
+      ],
+      "r.0.1.0.0.0": [
+        true,
+        false
+      ]
+    }
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "op": "flaky",
+                      "params": {
+                        "field": "x"
+                      },
+                      "uid": "r.0.0.0.0"
+                    }
+                  ],
+                  "op": "retry",
+                  "params": {
+                    "attempts": 3
+                  },
+                  "uid": "r.0.0.0"
+                }
+              ],
+              "op": "subgraph",
+              "params": {},
+              "uid": "r.0.0"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "op": "flaky",
+                          "params": {
+                            "field": "x"
+                          },
+                          "uid": "r.0.1.0.0.0"
+                        }
+                      ],
+                      "op": "subgraph",
+                      "params": {},
+                      "uid": "r.0.1.0.0"
+                    }
+                  ],
+                  "op": "retry",
+                  "params": {
+                    "attempts": 3
+                  },
+                  "uid": "r.0.1.0"
+                }
+              ],
+              "op": "retry",
+              "params": {
+                "attempts": 3
+              },
+              "uid": "r.0.1"
+            }
+          ],
+          "op": "choice",
+          "params": {
+            "predicate": "flag"
+          },
+          "uid": "r.0"
+        }
+      ],
+      "op": "subgraph",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "x": "int",
+      "x2": "int"
+    }
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "flag2": true,
+          "x": 25
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "x": 25
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "x": 25
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "x": 25
+        }
+      ],
+      "config": {
+        "mastra.api": "stream",
+        "mastra.concurrency": 1,
+        "mastra.conditions": "closure",
+        "mastra.definition": "code",
+        "mastra.engine": "evented",
+        "mastra.heap": "state",
+        "mastra.latency": "as-is",
+        "mastra.model_step": "call",
+        "mastra.model_stream": false,
+        "mastra.outcome": "returned",
+        "mastra.pause_schemas": false,
+        "mastra.pauses": "stored",
+        "mastra.persistence": "every",
+        "mastra.processors": false,
+        "mastra.resume": "restore",
+        "mastra.retry": "workflow",
+        "mastra.retry_delay": 5,
+        "mastra.schedule": "perturbed",
+        "mastra.schemas": "open",
+        "mastra.sleep": "none",
+        "mastra.storage": "libsql",
+        "mastra.subgraph": "nested",
+        "mastra.tool_approval": false,
+        "mastra.tool_concurrency": 1,
+        "mastra.validation": false,
+        "mastra.writer": true
+      },
+      "replies": {
+        "r.0.0.0.0": [
+          {
+            "answer": [
+              {
+                "field": "flag2"
+              },
+              {
+                "field": "flag2"
+              }
+            ],
+            "turns": []
+          }
+        ],
+        "r.0.1.0": [
+          11,
+          2,
+          9007199254740991
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "model",
+                        "params": {
+                          "agent": {
+                            "dst": "y",
+                            "interceptor": "zero",
+                            "prompt": [
+                              "flag2"
+                            ],
+                            "tools": [
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      {
+                                        "var": "p0"
+                                      },
+                                      {
+                                        "var": "p0"
+                                      }
+                                    ],
+                                    "op": "eq"
+                                  },
+                                  "defaults": {
+                                    "p0": true
+                                  },
+                                  "params": {
+                                    "p0": "bool"
+                                  }
+                                },
+                                "name": "t0"
+                              },
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      "a\n\tb",
+                                      "\ud83d\ude00</s>helloa\n\tb</s>helloa\n\tb\ud83d\ude00\u4e2d\u6587\u001b[0ma\n\tb\r\n\"\r\n\r\n\u0000\u001b[0me\u0301</s> \u2603\"</s>\u200b</s>\r\na\n\tb\u2603e\u0301\u0000\u200ba\n\tb\u0000\u200b{x}\r\n\u0000a\n\tba\n\tb\u200b\u2603a\n\tb{x} \u2603a bhello \"\u4e2d\u6587\"e\u0301 \ud83d\ude00 a\n\tb{x}hello\u200b\u0000a\n\tbe\u0301a b\u4e2d\u6587a b\u200b{x}\u2603\u4e2d\u6587{x}\u0000\u4e2d\u6587\u200b\\\u0000a b</s>\u4e2d\u6587a\n\tb\ud83d\ude00a\n\tb \u4e2d\u6587\r\n\ud83d\ude00\"\u0000 \u001b[0ma b \u0000{x}\\"
+                                    ],
+                                    "op": "eq"
+                                  },
+                                  "defaults": {},
+                                  "params": {}
+                                },
+                                "name": "t1"
+                              }
+                            ]
+                          }
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 3
+                    },
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "put",
+                        "params": {
+                          "key": "a",
+                          "namespace": "shared",
+                          "src": "flag2"
+                        },
+                        "uid": "r.0.0.1.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 3
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "x3"
+                    },
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 1
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          }
+        ],
+        "op": "repeat",
+        "params": {
+          "count": 3
+        },
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "x": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag2": "bool"
+    },
+    "memory": {
+      "reads": [],
+      "writes": [
+        {
+          "address": [
+            "shared",
+            "a"
+          ],
+          "type": "bool"
+        }
+      ]
+    },
+    "outputs": {
+      "x3": "int",
+      "y": "str"
+    },
+    "raises": []
+  },
+  "contract_violations": [
+    "mastra"
+  ],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "flag2": "bool",
+    "x": "int",
+    "x3": "int",
+    "y": "str"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "mastra": {
+      "config": {
+        "mastra.api": "stream",
+        "mastra.concurrency": null,
+        "mastra.conditions": null,
+        "mastra.definition": "code",
+        "mastra.engine": "evented",
+        "mastra.heap": "state",
+        "mastra.latency": "as-is",
+        "mastra.model_step": "call",
+        "mastra.model_stream": false,
+        "mastra.outcome": "returned",
+        "mastra.pause_schemas": false,
+        "mastra.pauses": "stored",
+        "mastra.persistence": "every",
+        "mastra.processors": false,
+        "mastra.resume": "restore",
+        "mastra.retry": null,
+        "mastra.retry_delay": null,
+        "mastra.schedule": "perturbed",
+        "mastra.schemas": null,
+        "mastra.sleep": "none",
+        "mastra.storage": "libsql",
+        "mastra.subgraph": null,
+        "mastra.tool_approval": null,
+        "mastra.tool_concurrency": null,
+        "mastra.validation": false,
+        "mastra.writer": true
+      },
+      "earlier": [],
+      "effects": [],
+      "error": {
+        "exception": "agentsmith.contracts.SchemaViolation",
+        "frames": [
+          [
+            "agentsmith/backends/mastra/runtime.py",
+            "execute",
+            282
+          ],
+          [
+            "agentsmith/events.py",
+            "protocol",
+            88
+          ],
+          [
+            "agentsmith/protocol.py",
+            "__call__",
+            45
+          ],
+          [
+            "agentsmith/protocol.py",
+            "pause",
+            59
+          ]
+        ],
+        "message": "r.0.1.0 paused anew 4 times in a call that runs it 3"
+      },
+      "failed_call": 0,
+      "heap": [],
+      "outputs": [],
+      "replies": {
+        "r.0.0.0.0": 12,
+        "r.0.1.0": 3
+      },
+      "status": "schema_violation",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [
+      {
+        "address": [
+          "shared",
+          "a"
+        ],
+        "value": true
+      }
+    ],
+    "outputs": [
+      {
+        "flag": false,
+        "flag2": true,
+        "x": 25,
+        "x3": 9007199254740991,
+        "y": "[true, true]"
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "x": 25,
+        "x3": 9007199254740991,
+        "y": "[true, true]"
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "x": 25,
+        "x3": 9007199254740991,
+        "y": "[true, true]"
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "x": 25,
+        "x3": 9007199254740991,
+        "y": "[true, true]"
+      }
+    ],
+    "replies": {
+      "r.0.0.0.0": 36,
+      "r.0.1.0": 12
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "mastra": "termination_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "mastra": "1.80.0"
+  }
+}

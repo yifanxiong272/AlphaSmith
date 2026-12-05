@@ -1,0 +1,83 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": true,
+        "flag2": false,
+        "text": "\u2603",
+        "text2": "a\n\tb",
+        "x": 0,
+        "x2": -2
+      }
+    ],
+    "config": {
+      "adk.answers": "all",
+      "adk.authoring": "graph",
+      "adk.concurrency": 1,
+      "adk.interrupt_ids": "distinct",
+      "adk.request": "rerun",
+      "adk.resume": "live",
+      "adk.retry": "workflow",
+      "adk.scope": "session",
+      "adk.sessions": "sqlite",
+      "adk.tool_threads": null
+    },
+    "replies": {
+      "r.0.0": [
+        0
+      ]
+    }
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "op": "request",
+              "params": {
+                "dst": "slot"
+              },
+              "uid": "r.0.0"
+            }
+          ],
+          "op": "repeat",
+          "params": {
+            "count": 3
+          },
+          "uid": "r.0"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "op": "length",
+              "params": {
+                "dst": "x",
+                "src": "text"
+              },
+              "uid": "r.1.0"
+            }
+          ],
+          "op": "repeat",
+          "params": {
+            "count": 3
+          },
+          "uid": "r.1"
+        }
+      ],
+      "op": "parallel",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "flag2": "bool",
+      "text": "str",
+      "text2": "str",
+      "x": "int",
+      "x2": "int"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": false,
+        "flag2": true,
+        "text": "\u200b",
+        "text2": "\u001b[0m",
+        "x": 3,
+        "x2": -2,
+        "x3": -61
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "text": " ",
+        "text2": "\u001b[0m",
+        "x": 1,
+        "x2": 25,
+        "x3": 76
+      }
+    ],
+    "config": {
+      "microsoft.authoring": "functional"
+    },
+    "replies": {
+      "r.0.0.1": [
+        -77,
+        4611686018427387904
+      ],
+      "r.1": [
+        15,
+        -55,
+        -44
+      ]
+    }
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "op": "invoke",
+                      "params": {
+                        "call": {
+                          "args": {},
+                          "dst": "y",
+                          "tool": {
+                            "body": {
+                              "args": [
+                                -2,
+                                57
+                              ],
+                              "op": "add"
+                            },
+                            "defaults": {},
+                            "params": {}
+                          }
+                        }
+                      },
+                      "uid": "r.0.0.0.0"
+                    }
+                  ],
+                  "op": "retry",
+                  "params": {
+                    "attempts": 2
+                  },
+                  "uid": "r.0.0.0"
+                },
+                {
+                  "children": [],
+                  "op": "request",
+                  "params": {
+                    "dst": "result"
+                  },
+                  "uid": "r.0.0.1"
+                }
+              ],
+              "op": "sequence",
+              "params": {},
+              "uid": "r.0.0"
+            }
+          ],
+          "op": "subgraph",
+          "params": {},
+          "uid": "r.0"
+        },
+        {
+          "children": [],
+          "op": "request",
+          "params": {
+            "dst": "slot"
+          },
+          "uid": "r.1"
+        }
+      ],
+      "op": "parallel",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "flag2": "bool",
+      "text": "str",
+      "text2": "str",
+      "x": "int",
+      "x2": "int",
+      "x3": "int"
+    }
+  }
+}

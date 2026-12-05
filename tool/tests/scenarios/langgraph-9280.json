@@ -1,0 +1,51 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": false,
+        "x": 1
+      }
+    ],
+    "config": {
+      "langgraph.authoring": "functional",
+      "langgraph.max_concurrency": 4
+    },
+    "replies": {}
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "op": "render",
+                  "params": {
+                    "dst": "text",
+                    "src": "x"
+                  },
+                  "uid": "r.0.0.0"
+                }
+              ],
+              "op": "subgraph",
+              "params": {},
+              "uid": "r.0.0"
+            }
+          ],
+          "op": "subgraph",
+          "params": {},
+          "uid": "r.0"
+        }
+      ],
+      "op": "subgraph",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "x": "int"
+    }
+  }
+}

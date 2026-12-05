@@ -1,0 +1,52 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": true,
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "config": {
+      "llamaindex.resume": "journal"
+    },
+    "replies": {
+      "r.0": [
+        4
+      ],
+      "r.1": [
+        7
+      ]
+    }
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [],
+          "op": "request",
+          "params": {
+            "dst": "x"
+          },
+          "uid": "r.0"
+        },
+        {
+          "children": [],
+          "op": "request",
+          "params": {
+            "dst": "y"
+          },
+          "uid": "r.1"
+        }
+      ],
+      "op": "parallel",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "x": "int",
+      "y": "int"
+    }
+  }
+}

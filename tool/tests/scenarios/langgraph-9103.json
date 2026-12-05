@@ -1,0 +1,66 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "parallel",
+      "params": {},
+      "children": [
+        {
+          "op": "subgraph",
+          "params": {},
+          "children": [
+            {
+              "op": "repeat",
+              "params": {
+                "count": 2
+              },
+              "children": [
+                {
+                  "op": "request",
+                  "params": {
+                    "dst": "y"
+                  },
+                  "children": [],
+                  "uid": "r.0.0.0"
+                }
+              ],
+              "uid": "r.0.0"
+            }
+          ],
+          "uid": "r.0"
+        },
+        {
+          "op": "request",
+          "params": {
+            "dst": "size"
+          },
+          "children": [],
+          "uid": "r.1"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 3,
+        "flag": true
+      }
+    ],
+    "replies": {
+      "r.0.0.0": [
+        5
+      ],
+      "r.1": [
+        9
+      ]
+    },
+    "config": {
+      "langgraph.interrupts": "state"
+    }
+  }
+}

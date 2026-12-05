@@ -1,0 +1,481 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "flag2": false,
+          "text": "\r\n",
+          "x": 0,
+          "x2": 88
+        },
+        {
+          "flag": true,
+          "flag2": false,
+          "text": "</s>",
+          "x": -2,
+          "x2": -80
+        }
+      ],
+      "config": {
+        "llamaindex.agent": "function",
+        "llamaindex.api": "run",
+        "llamaindex.context": "fresh",
+        "llamaindex.events": "plain",
+        "llamaindex.heap": "context",
+        "llamaindex.join": "slots",
+        "llamaindex.progress": false,
+        "llamaindex.recovery": "nested",
+        "llamaindex.requests": "steps",
+        "llamaindex.resource": "sync",
+        "llamaindex.resume": "journal",
+        "llamaindex.retry": "backoff",
+        "llamaindex.runs": 1,
+        "llamaindex.schedule": "as-is",
+        "llamaindex.serializer": "json",
+        "llamaindex.streaming": false,
+        "llamaindex.subgraph": "nested",
+        "llamaindex.timeout": null,
+        "llamaindex.validation": "graph",
+        "llamaindex.workers": 1
+      },
+      "replies": {
+        "r.0.1.0.0.0": [
+          -94,
+          95
+        ],
+        "r.0.1.1.0": [
+          67
+        ],
+        "r.1.0.0.0.0": [
+          98,
+          9007199254740993
+        ],
+        "r.1.0.0.1.0": [
+          {
+            "answer": [
+              {
+                "field": "flag"
+              },
+              {
+                "field": "flag2"
+              }
+            ],
+            "turns": []
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "put",
+                    "params": {
+                      "key": "a",
+                      "namespace": "other",
+                      "src": "text"
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 2
+                },
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "request",
+                            "params": {
+                              "dst": "x2"
+                            },
+                            "uid": "r.0.1.0.0.0"
+                          }
+                        ],
+                        "op": "retry",
+                        "params": {
+                          "attempts": 2
+                        },
+                        "uid": "r.0.1.0.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 3
+                    },
+                    "uid": "r.0.1.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "request",
+                        "params": {
+                          "dst": "size"
+                        },
+                        "uid": "r.0.1.1.0"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "length",
+                            "params": {
+                              "dst": "label",
+                              "src": "text"
+                            },
+                            "uid": "r.0.1.1.1.0"
+                          }
+                        ],
+                        "op": "retry",
+                        "params": {
+                          "attempts": 3
+                        },
+                        "uid": "r.0.1.1.1"
+                      }
+                    ],
+                    "op": "parallel",
+                    "params": {},
+                    "uid": "r.0.1.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "parallel",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "request",
+                            "params": {
+                              "dst": "x"
+                            },
+                            "uid": "r.1.0.0.0.0"
+                          }
+                        ],
+                        "op": "retry",
+                        "params": {
+                          "attempts": 1
+                        },
+                        "uid": "r.1.0.0.0"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "text",
+                                "interceptor": "shift_int",
+                                "prompt": [
+                                  "flag",
+                                  "flag2"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          },
+                                          1
+                                        ],
+                                        "op": "lt"
+                                      },
+                                      "defaults": {
+                                        "p0": 36
+                                      },
+                                      "params": {
+                                        "p0": "int"
+                                      }
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          },
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "sub"
+                                      },
+                                      "defaults": {
+                                        "p0": -55
+                                      },
+                                      "params": {
+                                        "p0": "int"
+                                      }
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.1.0.0.1.0"
+                          }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 2
+                        },
+                        "uid": "r.1.0.0.1"
+                      }
+                    ],
+                    "op": "parallel",
+                    "params": {},
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 2
+                },
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "repeat",
+            "params": {
+              "count": 2
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "parallel",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "text": "str",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "flag2": "bool",
+      "text": "str"
+    },
+    "memory": {
+      "reads": [],
+      "writes": [
+        {
+          "address": [
+            "other",
+            "a"
+          ],
+          "type": "str"
+        }
+      ]
+    },
+    "outputs": {
+      "label": "int",
+      "size": "int",
+      "text": "str",
+      "x": "int",
+      "x2": "int"
+    },
+    "raises": []
+  },
+  "contract_violations": [],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "flag2": "bool",
+    "label": "int",
+    "size": "int",
+    "text": "str",
+    "x": "int",
+    "x2": "int"
+  },
+  "framework_differential": {},
+  "hangs": [
+    "llamaindex"
+  ],
+  "natives": {
+    "llamaindex": {
+      "config": {
+        "llamaindex.agent": "function",
+        "llamaindex.api": "stream",
+        "llamaindex.context": "fresh",
+        "llamaindex.events": "plain",
+        "llamaindex.heap": null,
+        "llamaindex.join": "slots",
+        "llamaindex.progress": false,
+        "llamaindex.recovery": null,
+        "llamaindex.requests": "steps",
+        "llamaindex.resource": "sync",
+        "llamaindex.resume": "journal",
+        "llamaindex.retry": "backoff",
+        "llamaindex.runs": 1,
+        "llamaindex.schedule": "as-is",
+        "llamaindex.serializer": "json",
+        "llamaindex.streaming": false,
+        "llamaindex.subgraph": null,
+        "llamaindex.timeout": null,
+        "llamaindex.validation": "graph",
+        "llamaindex.workers": null
+      },
+      "earlier": [
+        "stalled"
+      ],
+      "effects": [],
+      "error": {
+        "exception": "agentsmith.execution.Stalled",
+        "frames": [
+          [
+            "base_events.py",
+            "run_forever",
+            645
+          ],
+          [
+            "base_events.py",
+            "_run_once",
+            1961
+          ],
+          [
+            "selectors.py",
+            "select",
+            566
+          ],
+          [
+            "agentsmith/execution.py",
+            "check",
+            188
+          ]
+        ],
+        "message": "no CPU progress for 30.0 s"
+      },
+      "failed_call": 0,
+      "heap": [
+        {
+          "address": [
+            "other",
+            "a"
+          ],
+          "value": "\r\n"
+        }
+      ],
+      "outputs": [],
+      "replies": {
+        "r.0.1.1.0": 1,
+        "r.1.0.0.0.0": 4,
+        "r.1.0.0.1.0": 8
+      },
+      "status": "stalled",
+      "waits": [
+        [
+          "agentsmith/backends/llamaindex/runtime.py",
+          "execute"
+        ],
+        [
+          "workflows/plugins/basic.py",
+          "get_result"
+        ],
+        [
+          "workflows/plugins/basic.py",
+          "stream_published_events"
+        ],
+        [
+          "workflows/plugins/basic.py",
+          "wait_receive"
+        ],
+        [
+          "workflows/runtime/types/plugin.py",
+          "wait_for_next_task"
+        ]
+      ]
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [
+      {
+        "address": [
+          "other",
+          "a"
+        ],
+        "value": "</s>"
+      }
+    ],
+    "outputs": [
+      {
+        "flag": true,
+        "flag2": false,
+        "label": 2,
+        "size": 67,
+        "text": "[true, false]",
+        "x": 9007199254740993,
+        "x2": -94
+      },
+      {
+        "flag": true,
+        "flag2": false,
+        "label": 4,
+        "size": 67,
+        "text": "[true, false]",
+        "x": 9007199254740993,
+        "x2": 95
+      }
+    ],
+    "replies": {
+      "r.0.1.0.0.0": 6,
+      "r.0.1.1.0": 2,
+      "r.1.0.0.0.0": 8,
+      "r.1.0.0.1.0": 16
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "llamaindex": "inconclusive"
+  },
+  "verdict": "hang",
+  "versions": {
+    "llamaindex": "2.26.0"
+  }
+}

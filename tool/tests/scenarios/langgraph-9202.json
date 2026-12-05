@@ -1,0 +1,52 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "subgraph",
+      "params": {},
+      "children": [
+        {
+          "op": "recover",
+          "params": {},
+          "children": [
+            {
+              "op": "fail",
+              "params": {
+                "field": "x",
+                "predicate": "flag"
+              },
+              "children": [],
+              "uid": "r.0.0"
+            },
+            {
+              "op": "add",
+              "params": {
+                "field": "x",
+                "delta": -1
+              },
+              "children": [],
+              "uid": "r.0.1"
+            }
+          ],
+          "uid": "r.0"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 7,
+        "flag": true
+      }
+    ],
+    "replies": {},
+    "config": {
+      "langgraph.lowering": "direct-return"
+    }
+  }
+}

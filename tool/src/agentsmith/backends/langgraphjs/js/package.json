@@ -1,0 +1,12 @@
+{
+  "name": "agentsmith-langgraphjs",
+  "private": true,
+  "type": "module",
+  "description": "The LangGraph.js side of AgentSmith's bridge: builds and runs lowered workflows, calling back for payloads.",
+  "dependencies": {
+    "@langchain/core": "1.3.2",
+    "@langchain/langgraph": "1.5.3",
+    "@langchain/langgraph-checkpoint-sqlite": "1.1.0",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "flag2": true,
+          "text": "null",
+          "x": -42
+        }
+      ],
+      "config": {
+        "adk.agent_callbacks": false,
+        "adk.answers": "all",
+        "adk.api": "sync",
+        "adk.authoring": "graph",
+        "adk.binding": "state",
+        "adk.concurrency": null,
+        "adk.emit": "return",
+        "adk.functions": "async",
+        "adk.heap": "state",
+        "adk.interrupt_ids": "distinct",
+        "adk.model_stream": true,
+        "adk.output_key": true,
+        "adk.plugin": true,
+        "adk.request": "answer",
+        "adk.resume": "live",
+        "adk.retry": "workflow",
+        "adk.retry_delay": "none",
+        "adk.schedule": "perturbed",
+        "adk.scope": "app",
+        "adk.sessions": "memory",
+        "adk.storage": "slow",
+        "adk.timeout": 3600.0,
+        "adk.tool_approval": false,
+        "adk.tool_threads": 4
+      },
+      "replies": {
+        "r.0.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": -1
+                  },
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "field": "flag"
+              },
+              {
+                "field": "text"
+              }
+            ],
+            "turns": []
+          }
+        ],
+        "r.1.0.0": [
+          89,
+          9223372036854775807
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "slot",
+                        "interceptor": "forward",
+                        "prompt": [
+                          "flag",
+                          "text"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  }
+                                ],
+                                "op": "guard"
+                              },
+                              "defaults": {},
+                              "params": {
+                                "p0": "int"
+                              }
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  2
+                                ],
+                                "op": "guard"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "retry",
+                "params": {
+                  "attempts": 2
+                },
+                "uid": "r.0.0"
+              },
+              {
+                "children": [],
+                "op": "render",
+                "params": {
+                  "dst": "slot",
+                  "src": "x"
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "x"
+                    },
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "retry",
+                "params": {
+                  "attempts": 1
+                },
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "repeat",
+            "params": {
+              "count": 3
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "parallel",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "text": "str",
+        "x": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "text": "str",
+      "x": "int"
+    },
+    "memory": {
+      "reads": [],
+      "writes": []
+    },
+    "outputs": {
+      "slot": "str",
+      "x": "int"
+    },
+    "raises": []
+  },
+  "contract_violations": [],
+  "crashes": [
+    "adk"
+  ],
+  "final_schema": {
+    "flag": "bool",
+    "flag2": "bool",
+    "slot": "str",
+    "text": "str",
+    "x": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "adk": {
+      "config": {
+        "adk.agent_callbacks": false,
+        "adk.answers": null,
+        "adk.api": "sync",
+        "adk.authoring": "graph",
+        "adk.binding": "state",
+        "adk.concurrency": null,
+        "adk.emit": "return",
+        "adk.functions": "async",
+        "adk.heap": null,
+        "adk.interrupt_ids": "distinct",
+        "adk.model_stream": true,
+        "adk.output_key": true,
+        "adk.plugin": true,
+        "adk.request": "answer",
+        "adk.resume": "live",
+        "adk.retry": "workflow",
+        "adk.retry_delay": "none",
+        "adk.schedule": "perturbed",
+        "adk.scope": null,
+        "adk.sessions": "memory",
+        "adk.storage": "slow",
+        "adk.timeout": 3600.0,
+        "adk.tool_approval": null,
+        "adk.tool_threads": 4
+      },
+      "earlier": [
+        "stalled"
+      ],
+      "effects": [],
+      "error": {
+        "exception": "google.adk.workflow._errors.WorkflowInvariantError",
+        "frames": [
+          [
+            "google/adk/workflow/_dynamic_node_scheduler.py",
+            "_execute_step",
+            379
+          ],
+          [
+            "google/adk/workflow/_dynamic_node_scheduler.py",
+            "_check_existing_run",
+            496
+          ],
+          [
+            "google/adk/workflow/utils/_replay_manager.py",
+            "wait_sequence",
+            367
+          ],
+          [
+            "google/adk/workflow/utils/_replay_sequence_barrier.py",
+            "wait",
+            48
+          ]
+        ],
+        "message": "Replay divergence detected: Timed out waiting for sequence key 'n_r_0_1_node@1' to be unblocked."
+      },
+      "failed_call": 0,
+      "heap": [],
+      "outputs": [],
+      "replies": {
+        "r.0.0.0": 1,
+        "r.1.0.0": 1
+      },
+      "status": "unexpected_exception",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [],
+    "outputs": [
+      {
+        "flag": true,
+        "flag2": true,
+        "slot": "-42",
+        "text": "null",
+        "x": 89
+      }
+    ],
+    "replies": {
+      "r.0.0.0": 1,
+      "r.1.0.0": 3
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "adk": "termination_mismatch"
+  },
+  "verdict": "crash",
+  "versions": {
+    "adk": "2.12.0"
+  }
+}

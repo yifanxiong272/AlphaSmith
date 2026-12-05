@@ -1,0 +1,174 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": false,
+        "flag2": false,
+        "flag3": true,
+        "text": "{\"a\": 1}",
+        "x": -62,
+        "x2": 10
+      },
+      {
+        "flag": false,
+        "flag2": false,
+        "flag3": true,
+        "text": "{\"a\": 1}",
+        "x": -62,
+        "x2": 10
+      },
+      {
+        "flag": true,
+        "flag2": false,
+        "flag3": true,
+        "text": "</s>",
+        "x": -1,
+        "x2": 17
+      },
+      {
+        "flag": true,
+        "flag2": false,
+        "flag3": false,
+        "text": "\u001b[0m",
+        "x": 3,
+        "x2": -76
+      }
+    ],
+    "config": {
+      "langgraph.agent": "graph",
+      "langgraph.answers": "one",
+      "langgraph.api": "stream",
+      "langgraph.authoring": "graph",
+      "langgraph.breakpoints": "before",
+      "langgraph.cache": true,
+      "langgraph.checkpointer": true,
+      "langgraph.defer": false,
+      "langgraph.durability": "exit",
+      "langgraph.interrupts": "result",
+      "langgraph.lowering": "direct-return",
+      "langgraph.max_concurrency": null,
+      "langgraph.model_stream": false,
+      "langgraph.resume": "live",
+      "langgraph.routing": "command",
+      "langgraph.saver": "sqlite",
+      "langgraph.schedule": "perturbed",
+      "langgraph.serde": "encrypted",
+      "langgraph.step_timeout": null,
+      "langgraph.stream_modes": "all",
+      "langgraph.subgraph_checkpointer": "per-thread",
+      "langgraph.timeout": "idle",
+      "langgraph.tool_approval": "none",
+      "langgraph.version": "v2"
+    },
+    "replies": {
+      "r.0.1.0": [
+        true,
+        false
+      ]
+    },
+    "resumes": 1
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "op": "length",
+                          "params": {
+                            "dst": "x2",
+                            "src": "text"
+                          },
+                          "uid": "r.0.0.0.0.0"
+                        }
+                      ],
+                      "op": "subgraph",
+                      "params": {},
+                      "uid": "r.0.0.0.0"
+                    }
+                  ],
+                  "op": "subgraph",
+                  "params": {},
+                  "uid": "r.0.0.0"
+                }
+              ],
+              "op": "subgraph",
+              "params": {},
+              "uid": "r.0.0"
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "op": "flaky",
+                  "params": {
+                    "field": "x2"
+                  },
+                  "uid": "r.0.1.0"
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "op": "invoke",
+                      "params": {
+                        "call": {
+                          "args": {
+                            "p0": "a b"
+                          },
+                          "dst": "x",
+                          "tool": {
+                            "body": {
+                              "args": [
+                                {
+                                  "var": "p0"
+                                }
+                              ],
+                              "op": "length"
+                            },
+                            "defaults": {},
+                            "params": {
+                              "p0": "str"
+                            }
+                          }
+                        }
+                      },
+                      "uid": "r.0.1.1.0"
+                    }
+                  ],
+                  "op": "subgraph",
+                  "params": {},
+                  "uid": "r.0.1.1"
+                }
+              ],
+              "op": "parallel",
+              "params": {},
+              "uid": "r.0.1"
+            }
+          ],
+          "op": "sequence",
+          "params": {},
+          "uid": "r.0"
+        }
+      ],
+      "op": "subgraph",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "flag2": "bool",
+      "flag3": "bool",
+      "text": "str",
+      "x": "int",
+      "x2": "int"
+    }
+  }
+}

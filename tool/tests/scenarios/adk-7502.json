@@ -1,0 +1,130 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "parallel",
+      "params": {},
+      "children": [
+        {
+          "op": "sequence",
+          "params": {},
+          "children": [
+            {
+              "op": "render",
+              "params": {
+                "src": "x",
+                "dst": "label"
+              },
+              "children": [],
+              "uid": "r.0.0"
+            },
+            {
+              "op": "sequence",
+              "params": {},
+              "children": [
+                {
+                  "op": "render",
+                  "params": {
+                    "src": "x",
+                    "dst": "label"
+                  },
+                  "children": [],
+                  "uid": "r.0.1.0"
+                },
+                {
+                  "op": "sequence",
+                  "params": {},
+                  "children": [
+                    {
+                      "op": "render",
+                      "params": {
+                        "src": "x",
+                        "dst": "label"
+                      },
+                      "children": [],
+                      "uid": "r.0.1.1.0"
+                    },
+                    {
+                      "op": "render",
+                      "params": {
+                        "src": "x",
+                        "dst": "label"
+                      },
+                      "children": [],
+                      "uid": "r.0.1.1.1"
+                    }
+                  ],
+                  "uid": "r.0.1.1"
+                }
+              ],
+              "uid": "r.0.1"
+            }
+          ],
+          "uid": "r.0"
+        },
+        {
+          "op": "parallel",
+          "params": {},
+          "children": [
+            {
+              "op": "sequence",
+              "params": {},
+              "children": [
+                {
+                  "op": "get",
+                  "params": {
+                    "namespace": "shared",
+                    "key": "a",
+                    "default": "",
+                    "dst": "text"
+                  },
+                  "children": [],
+                  "uid": "r.1.0.0"
+                },
+                {
+                  "op": "request",
+                  "params": {
+                    "dst": "y"
+                  },
+                  "children": [],
+                  "uid": "r.1.0.1"
+                }
+              ],
+              "uid": "r.1.0"
+            },
+            {
+              "op": "request",
+              "params": {
+                "dst": "size"
+              },
+              "children": [],
+              "uid": "r.1.1"
+            }
+          ],
+          "uid": "r.1"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 0,
+        "flag": false
+      }
+    ],
+    "replies": {
+      "r.1.0.1": [
+        5
+      ],
+      "r.1.1": [
+        5
+      ]
+    },
+    "config": {}
+  }
+}

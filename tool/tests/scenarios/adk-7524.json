@@ -1,0 +1,67 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "y": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "retry",
+      "params": {
+        "attempts": 2
+      },
+      "children": [
+        {
+          "op": "parallel",
+          "params": {},
+          "children": [
+            {
+              "op": "flaky",
+              "params": {
+                "field": "y"
+              },
+              "children": [],
+              "uid": "r.0.0"
+            },
+            {
+              "op": "subgraph",
+              "params": {},
+              "children": [
+                {
+                  "op": "assign",
+                  "params": {
+                    "dst": "size",
+                    "value": 0
+                  },
+                  "children": [],
+                  "uid": "r.0.1.0"
+                }
+              ],
+              "uid": "r.0.1"
+            }
+          ],
+          "uid": "r.0"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 2,
+        "y": 0,
+        "flag": false
+      }
+    ],
+    "replies": {
+      "r.0.0": [
+        true,
+        false
+      ]
+    },
+    "config": {
+      "adk.sessions": "sqlite"
+    }
+  }
+}

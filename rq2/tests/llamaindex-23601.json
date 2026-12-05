@@ -1,0 +1,474 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "flag2": false,
+          "flag3": true,
+          "text": "\"",
+          "x": -2
+        }
+      ],
+      "config": {
+        "llamaindex.agent": "function",
+        "llamaindex.api": "stream",
+        "llamaindex.context": "shared",
+        "llamaindex.events": "typed",
+        "llamaindex.heap": "typed-dict",
+        "llamaindex.join": "collect",
+        "llamaindex.progress": true,
+        "llamaindex.recovery": "inline",
+        "llamaindex.requests": "steps",
+        "llamaindex.resource": "sync",
+        "llamaindex.resume": "journal",
+        "llamaindex.retry": "none",
+        "llamaindex.runs": null,
+        "llamaindex.schedule": "perturbed",
+        "llamaindex.serializer": "pickle",
+        "llamaindex.streaming": true,
+        "llamaindex.subgraph": "nested",
+        "llamaindex.timeout": null,
+        "llamaindex.validation": false,
+        "llamaindex.workers": 4
+      },
+      "replies": {
+        "r.1.0.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "field": "flag2"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "field": "flag3"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": 26
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "fail",
+                        "params": {
+                          "field": "x",
+                          "predicate": "flag3"
+                        },
+                        "uid": "r.0.0.0.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "fail",
+                        "params": {
+                          "field": "x",
+                          "predicate": "flag3"
+                        },
+                        "uid": "r.0.0.0.1"
+                      }
+                    ],
+                    "op": "recover",
+                    "params": {},
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "get",
+                        "params": {
+                          "default": 13,
+                          "dst": "x",
+                          "key": "a",
+                          "namespace": "shared"
+                        },
+                        "uid": "r.0.0.1.0"
+                      }
+                    ],
+                    "op": "loop",
+                    "params": {
+                      "count": 1,
+                      "predicate": "flag3"
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "choice",
+                "params": {
+                  "predicate": "flag"
+                },
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "assign",
+                    "params": {
+                      "dst": "size",
+                      "value": 13
+                    },
+                    "uid": "r.0.1.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "get",
+                        "params": {
+                          "default": -7,
+                          "dst": "x",
+                          "key": "b",
+                          "namespace": "other"
+                        },
+                        "uid": "r.0.1.1.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "get",
+                        "params": {
+                          "default": true,
+                          "dst": "flag",
+                          "key": "b",
+                          "namespace": "shared"
+                        },
+                        "uid": "r.0.1.1.1"
+                      }
+                    ],
+                    "op": "choice",
+                    "params": {
+                      "predicate": "flag3"
+                    },
+                    "uid": "r.0.1.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "model",
+                        "params": {
+                          "agent": {
+                            "dst": "text",
+                            "interceptor": "none",
+                            "prompt": [
+                              "flag2",
+                              "flag3"
+                            ],
+                            "tools": [
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      {
+                                        "var": "p0"
+                                      },
+                                      {
+                                        "var": "p0"
+                                      }
+                                    ],
+                                    "op": "concat"
+                                  },
+                                  "defaults": {
+                                    "p0": "e\u0301"
+                                  },
+                                  "params": {
+                                    "p0": "str"
+                                  }
+                                },
+                                "name": "t0"
+                              },
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      {
+                                        "var": "p0"
+                                      },
+                                      9007199254740993
+                                    ],
+                                    "op": "sub"
+                                  },
+                                  "defaults": {
+                                    "p0": -1
+                                  },
+                                  "params": {
+                                    "p0": "int"
+                                  }
+                                },
+                                "name": "t1"
+                              }
+                            ]
+                          }
+                        },
+                        "uid": "r.1.0.0.0"
+                      }
+                    ],
+                    "op": "loop",
+                    "params": {
+                      "count": 2,
+                      "predicate": "flag"
+                    },
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "loop",
+                "params": {
+                  "count": 1,
+                  "predicate": "flag"
+                },
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "loop",
+            "params": {
+              "count": 3,
+              "predicate": "flag"
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "flag3": "bool",
+        "text": "str",
+        "x": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "flag2": "bool",
+      "flag3": "bool",
+      "text": "str",
+      "x": "int"
+    },
+    "memory": {
+      "reads": [
+        {
+          "address": [
+            "other",
+            "b"
+          ],
+          "type": "int"
+        },
+        {
+          "address": [
+            "shared",
+            "a"
+          ],
+          "type": "int"
+        },
+        {
+          "address": [
+            "shared",
+            "b"
+          ],
+          "type": "bool"
+        }
+      ],
+      "writes": []
+    },
+    "outputs": {
+      "flag": "bool",
+      "size": "int",
+      "text": "str",
+      "x": "int"
+    },
+    "raises": [
+      "r.0.0.0.1:user"
+    ]
+  },
+  "contract_violations": [
+    "llamaindex"
+  ],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "flag2": "bool",
+    "flag3": "bool",
+    "size": "int",
+    "text": "str",
+    "x": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "llamaindex": {
+      "config": {
+        "llamaindex.agent": "function",
+        "llamaindex.api": "stream",
+        "llamaindex.context": null,
+        "llamaindex.events": "typed",
+        "llamaindex.heap": "typed-dict",
+        "llamaindex.join": "collect",
+        "llamaindex.progress": true,
+        "llamaindex.recovery": "inline",
+        "llamaindex.requests": null,
+        "llamaindex.resource": null,
+        "llamaindex.resume": null,
+        "llamaindex.retry": null,
+        "llamaindex.runs": null,
+        "llamaindex.schedule": "perturbed",
+        "llamaindex.serializer": null,
+        "llamaindex.streaming": true,
+        "llamaindex.subgraph": null,
+        "llamaindex.timeout": null,
+        "llamaindex.validation": false,
+        "llamaindex.workers": null
+      },
+      "earlier": [],
+      "effects": [
+        "r.0.0.0.0:user"
+      ],
+      "error": {
+        "exception": "agentsmith.contracts.InjectedFailure",
+        "frames": [
+          [
+            "workflows/runtime/types/step_function.py",
+            "span_safe_call",
+            233
+          ],
+          [
+            "agentsmith/backends/llamaindex/lowering.py",
+            "run",
+            294
+          ],
+          [
+            "agentsmith/backends/llamaindex/lowering.py",
+            "payload",
+            63
+          ],
+          [
+            "agentsmith/functions.py",
+            "function",
+            36
+          ]
+        ],
+        "message": "r.0.0.0.0:user"
+      },
+      "failed_call": 0,
+      "heap": [],
+      "outputs": [],
+      "replies": {},
+      "status": "unexpected_exception",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [
+      "r.0.0.0.1:user"
+    ],
+    "error": {
+      "exception": "agentsmith.contracts.InjectedFailure",
+      "frames": [
+        [
+          "agentsmith/backends/reference.py",
+          "_recover",
+          123
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "eval",
+          205
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "run",
+          167
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "_fail",
+          56
+        ]
+      ],
+      "message": "r.0.0.0.1:user"
+    },
+    "failed_call": 0,
+    "heap": [],
+    "outputs": [],
+    "replies": {},
+    "status": "declared_failure",
+    "waits": []
+  },
+  "reference_differential": {
+    "llamaindex": "termination_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "llamaindex": "2.26.0"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "of": "tests/crewai-8971.json",
+  "of_sha256": "299a27102d8973e86e785ad7446988d3a4045061ac7685ed6332a89c03ca6121",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "text": "é",
+          "x": 1
+        }
+      ],
+      "config": {
+        "crewai.api": "sync",
+        "crewai.cache": true,
+        "crewai.checkpoint_events": "flow",
+        "crewai.checkpoint_provider": "json",
+        "crewai.feedback": "provider",
+        "crewai.max_checkpoints": null,
+        "crewai.methods": "sync",
+        "crewai.persist": true,
+        "crewai.persist_scope": "class",
+        "crewai.persistence": "memory",
+        "crewai.restore": "checkpoint",
+        "crewai.schedule": "as-is",
+        "crewai.state": "dict",
+        "crewai.storage": "slow",
+        "crewai.stream": false,
+        "crewai.subgraph": "inline"
+      },
+      "replies": {
+        "r.0.0.0.0": [
+          true,
+          false
+        ],
+        "r.1": [
+          {
+            "answer": [],
+            "turns": []
+          },
+          {
+            "answer": [],
+            "turns": []
+          }
+        ]
+      },
+      "resumes": 1
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "flaky",
+                        "params": {
+                          "field": "x"
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "subgraph",
+                    "params": {},
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.0.0"
+              }
+            ],
+            "op": "subgraph",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "result",
+                "interceptor": "zero",
+                "prompt": [],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          ""
+                        ],
+                        "op": "length"
+                      },
+                      "defaults": {},
+                      "params": {}
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          -21,
+                          {
+                            "var": "p0"
+                          }
+                        ],
+                        "op": "add"
+                      },
+                      "defaults": {},
+                      "params": {
+                        "p0": "int"
+                      }
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "x": "int"
+      }
+    }
+  }
+}

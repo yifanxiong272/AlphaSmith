@@ -1,0 +1,45 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "recover",
+      "params": {},
+      "children": [
+        {
+          "op": "fail",
+          "params": {
+            "field": "x",
+            "predicate": "flag"
+          },
+          "children": [],
+          "uid": "r.0"
+        },
+        {
+          "op": "add",
+          "params": {
+            "field": "x",
+            "delta": 1
+          },
+          "children": [],
+          "uid": "r.1"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 7,
+        "flag": true
+      }
+    ],
+    "replies": {},
+    "config": {
+      "llamaindex.validation": false
+    }
+  }
+}

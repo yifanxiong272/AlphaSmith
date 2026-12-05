@@ -1,0 +1,491 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "text": "\u2603",
+          "text2": "\u2603\r\n</s>\\{\"a\": 1} a ba ba\n\tb\ud83d\ude00\u200b</s>\ud83d\ude00e\u0301null\r\n\u2603e\u0301\u001b[0m{\"a\": 1}e\u0301\u4e2d\u6587\r\n{x}\u0000e\u0301\u001b[0mhello\"\u001b[0m{\"a\": 1}</s></s>{x}a b\" a bnull \ud83d\ude00\\</s>\"\u200ba ba be\u0301\ud83d\ude00{x}hello\r\na\n\tb{\"a\": 1}\u001b[0m{\"a\": 1}hello\ud83d\ude00</s>\u001b[0mnullnullnull{\"a\": 1}\u001b[0ma b\u001b[0ma\n\tb\ud83d\ude00{\"a\": 1}\u001b[0m</s>\\\r\n{\"a\": 1}hello\ud83d\ude00\ud83d\ude00e\u0301a b\u4e2d\u6587\u200b\u001b[0m\u200b\\\u4e2d\u6587\u0000\u4e2d\u6587hello\\e\u0301e\u0301a\n\tb</s>\u4e2d\u6587\u2603\u001b[0m\u001b[0m\u200b\\\u4e2d\u6587\u2603\u001b[0m\r\na b\"hello\u200ba ba\n\tb\\\\a b\u0000\\</s>a\n\tb\\a\n\tb\u4e2d\u6587e\u0301\u001b[0m\u200b\\\u4e2d\u6587null\u0000\u001b[0m\u4e2d\u6587\u0000</s>a\n\tb\u001b[0m\u2603\u001b[0m\"null\u4e2d\u6587\u200bhello{\"a\": 1}a b\\\u4e2d\u6587a\n\tbhello\\\ud83d\ude00\\a b\"a ba\n\tb\u2603{\"a\": 1}{\"a\": 1}\r\n\\</s>\u200b\u001b[0m{x}hello\ud83d\ude00a b\u200b\u2603a\n\tba\n\tb\ud83d\ude00a\n\tb\u4e2d\u6587 </s>\u4e2d\u6587hello\\\u0000a\n\tb\u001b[0m\u001b[0m\r\n\u001b[0me\u0301\u200b\u4e2d\u6587e\u0301\u0000\r\na b  \r\n\\null hello\r\n\u200b\r\n\u2603\r\n{\"a\": 1}</s>\u2603\\\u200be\u0301\u2603\r\nhello \\ \"{x}a\n\tb\\\u2603\u200b{x} \\\u200b\u200b\ud83d\ude00\u4e2d\u6587\"\ud83d\ude00</s> nulla bnull</s>\u2603\u4e2d\u6587e\u0301hello\ud83d\ude00hello\r\n\u001b[0m\u0000\u001b[0m\u001b[0ma b\"{x}{\"a\": 1}\r\n\u200b\u001b[0m\ud83d\ude00nulle\u0301\u2603\u001b[0m\u200b\r\n\"\ud83d\ude00\u001b[0me\u0301\u4e2d\u6587\u001b[0m\\hello\ud83d\ude00a\n\tb\r\nhello</s>\"{x}\\e\u0301\u0000\u200b\r\n</s>{x}a b{\"a\": 1} a b\\\u001b[0mnull\u2603\r\n{\"a\": 1}\"a b\r\n\r\n</s>\\{x}\u200bhello\u200b</s>e\u0301\u0000e\u0301\"</s>\ud83d\ude00\r\n\ud83d\ude00\ud83d\ude00\"a b\"\"\u001b[0m\u0000\u2603{\"a\": 1}null\u001b[0m\ud83d\ude00\ud83d\ude00\r\n\u0000\\\u001b[0m\u001b[0m{x} \r\n\"\"a b{x}\u200b\"a b{x}\u2603a bnull\u001b[0ma b\u001b[0m\u2603\u4e2d\u6587\ud83d\ude00</s>a b \"\u0000 \r\nhello{\"a\": 1}\u4e2d\u6587a b\u001b[0m\u0000hello\u0000a b\r\n{\"a\": 1}null\u4e2d\u6587\u4e2d\u6587\r\nhellonull\u0000{\"a\": 1}\u001b[0m\"\u2603 a b</s> helloa\n\tb\r\n</s>   \ud83d\ude00</s> \u001b[0mnull \"\ud83d\ude00null  hello\u4e2d\u6587\u4e2d\u6587",
+          "x": 62
+        },
+        {
+          "flag": true,
+          "text": "\u2603",
+          "text2": "\u2603\r\n</s>\\{\"a\": 1} a ba ba\n\tb\ud83d\ude00\u200b</s>\ud83d\ude00e\u0301null\r\n\u2603e\u0301\u001b[0m{\"a\": 1}e\u0301\u4e2d\u6587\r\n{x}\u0000e\u0301\u001b[0mhello\"\u001b[0m{\"a\": 1}</s></s>{x}a b\" a bnull \ud83d\ude00\\</s>\"\u200ba ba be\u0301\ud83d\ude00{x}hello\r\na\n\tb{\"a\": 1}\u001b[0m{\"a\": 1}hello\ud83d\ude00</s>\u001b[0mnullnullnull{\"a\": 1}\u001b[0ma b\u001b[0ma\n\tb\ud83d\ude00{\"a\": 1}\u001b[0m</s>\\\r\n{\"a\": 1}hello\ud83d\ude00\ud83d\ude00e\u0301a b\u4e2d\u6587\u200b\u001b[0m\u200b\\\u4e2d\u6587\u0000\u4e2d\u6587hello\\e\u0301e\u0301a\n\tb</s>\u4e2d\u6587\u2603\u001b[0m\u001b[0m\u200b\\\u4e2d\u6587\u2603\u001b[0m\r\na b\"hello\u200ba ba\n\tb\\\\a b\u0000\\</s>a\n\tb\\a\n\tb\u4e2d\u6587e\u0301\u001b[0m\u200b\\\u4e2d\u6587null\u0000\u001b[0m\u4e2d\u6587\u0000</s>a\n\tb\u001b[0m\u2603\u001b[0m\"null\u4e2d\u6587\u200bhello{\"a\": 1}a b\\\u4e2d\u6587a\n\tbhello\\\ud83d\ude00\\a b\"a ba\n\tb\u2603{\"a\": 1}{\"a\": 1}\r\n\\</s>\u200b\u001b[0m{x}hello\ud83d\ude00a b\u200b\u2603a\n\tba\n\tb\ud83d\ude00a\n\tb\u4e2d\u6587 </s>\u4e2d\u6587hello\\\u0000a\n\tb\u001b[0m\u001b[0m\r\n\u001b[0me\u0301\u200b\u4e2d\u6587e\u0301\u0000\r\na b  \r\n\\null hello\r\n\u200b\r\n\u2603\r\n{\"a\": 1}</s>\u2603\\\u200be\u0301\u2603\r\nhello \\ \"{x}a\n\tb\\\u2603\u200b{x} \\\u200b\u200b\ud83d\ude00\u4e2d\u6587\"\ud83d\ude00</s> nulla bnull</s>\u2603\u4e2d\u6587e\u0301hello\ud83d\ude00hello\r\n\u001b[0m\u0000\u001b[0m\u001b[0ma b\"{x}{\"a\": 1}\r\n\u200b\u001b[0m\ud83d\ude00nulle\u0301\u2603\u001b[0m\u200b\r\n\"\ud83d\ude00\u001b[0me\u0301\u4e2d\u6587\u001b[0m\\hello\ud83d\ude00a\n\tb\r\nhello</s>\"{x}\\e\u0301\u0000\u200b\r\n</s>{x}a b{\"a\": 1} a b\\\u001b[0mnull\u2603\r\n{\"a\": 1}\"a b\r\n\r\n</s>\\{x}\u200bhello\u200b</s>e\u0301\u0000e\u0301\"</s>\ud83d\ude00\r\n\ud83d\ude00\ud83d\ude00\"a b\"\"\u001b[0m\u0000\u2603{\"a\": 1}null\u001b[0m\ud83d\ude00\ud83d\ude00\r\n\u0000\\\u001b[0m\u001b[0m{x} \r\n\"\"a b{x}\u200b\"a b{x}\u2603a bnull\u001b[0ma b\u001b[0m\u2603\u4e2d\u6587\ud83d\ude00</s>a b \"\u0000 \r\nhello{\"a\": 1}\u4e2d\u6587a b\u001b[0m\u0000hello\u0000a b\r\n{\"a\": 1}null\u4e2d\u6587\u4e2d\u6587\r\nhellonull\u0000{\"a\": 1}\u001b[0m\"\u2603 a b</s> helloa\n\tb\r\n</s>   \ud83d\ude00</s> \u001b[0mnull \"\ud83d\ude00null  hello\u4e2d\u6587\u4e2d\u6587",
+          "x": 62
+        },
+        {
+          "flag": true,
+          "text": "\u2603",
+          "text2": "\u2603\r\n</s>\\{\"a\": 1} a ba ba\n\tb\ud83d\ude00\u200b</s>\ud83d\ude00e\u0301null\r\n\u2603e\u0301\u001b[0m{\"a\": 1}e\u0301\u4e2d\u6587\r\n{x}\u0000e\u0301\u001b[0mhello\"\u001b[0m{\"a\": 1}</s></s>{x}a b\" a bnull \ud83d\ude00\\</s>\"\u200ba ba be\u0301\ud83d\ude00{x}hello\r\na\n\tb{\"a\": 1}\u001b[0m{\"a\": 1}hello\ud83d\ude00</s>\u001b[0mnullnullnull{\"a\": 1}\u001b[0ma b\u001b[0ma\n\tb\ud83d\ude00{\"a\": 1}\u001b[0m</s>\\\r\n{\"a\": 1}hello\ud83d\ude00\ud83d\ude00e\u0301a b\u4e2d\u6587\u200b\u001b[0m\u200b\\\u4e2d\u6587\u0000\u4e2d\u6587hello\\e\u0301e\u0301a\n\tb</s>\u4e2d\u6587\u2603\u001b[0m\u001b[0m\u200b\\\u4e2d\u6587\u2603\u001b[0m\r\na b\"hello\u200ba ba\n\tb\\\\a b\u0000\\</s>a\n\tb\\a\n\tb\u4e2d\u6587e\u0301\u001b[0m\u200b\\\u4e2d\u6587null\u0000\u001b[0m\u4e2d\u6587\u0000</s>a\n\tb\u001b[0m\u2603\u001b[0m\"null\u4e2d\u6587\u200bhello{\"a\": 1}a b\\\u4e2d\u6587a\n\tbhello\\\ud83d\ude00\\a b\"a ba\n\tb\u2603{\"a\": 1}{\"a\": 1}\r\n\\</s>\u200b\u001b[0m{x}hello\ud83d\ude00a b\u200b\u2603a\n\tba\n\tb\ud83d\ude00a\n\tb\u4e2d\u6587 </s>\u4e2d\u6587hello\\\u0000a\n\tb\u001b[0m\u001b[0m\r\n\u001b[0me\u0301\u200b\u4e2d\u6587e\u0301\u0000\r\na b  \r\n\\null hello\r\n\u200b\r\n\u2603\r\n{\"a\": 1}</s>\u2603\\\u200be\u0301\u2603\r\nhello \\ \"{x}a\n\tb\\\u2603\u200b{x} \\\u200b\u200b\ud83d\ude00\u4e2d\u6587\"\ud83d\ude00</s> nulla bnull</s>\u2603\u4e2d\u6587e\u0301hello\ud83d\ude00hello\r\n\u001b[0m\u0000\u001b[0m\u001b[0ma b\"{x}{\"a\": 1}\r\n\u200b\u001b[0m\ud83d\ude00nulle\u0301\u2603\u001b[0m\u200b\r\n\"\ud83d\ude00\u001b[0me\u0301\u4e2d\u6587\u001b[0m\\hello\ud83d\ude00a\n\tb\r\nhello</s>\"{x}\\e\u0301\u0000\u200b\r\n</s>{x}a b{\"a\": 1} a b\\\u001b[0mnull\u2603\r\n{\"a\": 1}\"a b\r\n\r\n</s>\\{x}\u200bhello\u200b</s>e\u0301\u0000e\u0301\"</s>\ud83d\ude00\r\n\ud83d\ude00\ud83d\ude00\"a b\"\"\u001b[0m\u0000\u2603{\"a\": 1}null\u001b[0m\ud83d\ude00\ud83d\ude00\r\n\u0000\\\u001b[0m\u001b[0m{x} \r\n\"\"a b{x}\u200b\"a b{x}\u2603a bnull\u001b[0ma b\u001b[0m\u2603\u4e2d\u6587\ud83d\ude00</s>a b \"\u0000 \r\nhello{\"a\": 1}\u4e2d\u6587a b\u001b[0m\u0000hello\u0000a b\r\n{\"a\": 1}null\u4e2d\u6587\u4e2d\u6587\r\nhellonull\u0000{\"a\": 1}\u001b[0m\"\u2603 a b</s> helloa\n\tb\r\n</s>   \ud83d\ude00</s> \u001b[0mnull \"\ud83d\ude00null  hello\u4e2d\u6587\u4e2d\u6587",
+          "x": 62
+        },
+        {
+          "flag": true,
+          "text": "\u2603",
+          "text2": "\u2603\r\n</s>\\{\"a\": 1} a ba ba\n\tb\ud83d\ude00\u200b</s>\ud83d\ude00e\u0301null\r\n\u2603e\u0301\u001b[0m{\"a\": 1}e\u0301\u4e2d\u6587\r\n{x}\u0000e\u0301\u001b[0mhello\"\u001b[0m{\"a\": 1}</s></s>{x}a b\" a bnull \ud83d\ude00\\</s>\"\u200ba ba be\u0301\ud83d\ude00{x}hello\r\na\n\tb{\"a\": 1}\u001b[0m{\"a\": 1}hello\ud83d\ude00</s>\u001b[0mnullnullnull{\"a\": 1}\u001b[0ma b\u001b[0ma\n\tb\ud83d\ude00{\"a\": 1}\u001b[0m</s>\\\r\n{\"a\": 1}hello\ud83d\ude00\ud83d\ude00e\u0301a b\u4e2d\u6587\u200b\u001b[0m\u200b\\\u4e2d\u6587\u0000\u4e2d\u6587hello\\e\u0301e\u0301a\n\tb</s>\u4e2d\u6587\u2603\u001b[0m\u001b[0m\u200b\\\u4e2d\u6587\u2603\u001b[0m\r\na b\"hello\u200ba ba\n\tb\\\\a b\u0000\\</s>a\n\tb\\a\n\tb\u4e2d\u6587e\u0301\u001b[0m\u200b\\\u4e2d\u6587null\u0000\u001b[0m\u4e2d\u6587\u0000</s>a\n\tb\u001b[0m\u2603\u001b[0m\"null\u4e2d\u6587\u200bhello{\"a\": 1}a b\\\u4e2d\u6587a\n\tbhello\\\ud83d\ude00\\a b\"a ba\n\tb\u2603{\"a\": 1}{\"a\": 1}\r\n\\</s>\u200b\u001b[0m{x}hello\ud83d\ude00a b\u200b\u2603a\n\tba\n\tb\ud83d\ude00a\n\tb\u4e2d\u6587 </s>\u4e2d\u6587hello\\\u0000a\n\tb\u001b[0m\u001b[0m\r\n\u001b[0me\u0301\u200b\u4e2d\u6587e\u0301\u0000\r\na b  \r\n\\null hello\r\n\u200b\r\n\u2603\r\n{\"a\": 1}</s>\u2603\\\u200be\u0301\u2603\r\nhello \\ \"{x}a\n\tb\\\u2603\u200b{x} \\\u200b\u200b\ud83d\ude00\u4e2d\u6587\"\ud83d\ude00</s> nulla bnull</s>\u2603\u4e2d\u6587e\u0301hello\ud83d\ude00hello\r\n\u001b[0m\u0000\u001b[0m\u001b[0ma b\"{x}{\"a\": 1}\r\n\u200b\u001b[0m\ud83d\ude00nulle\u0301\u2603\u001b[0m\u200b\r\n\"\ud83d\ude00\u001b[0me\u0301\u4e2d\u6587\u001b[0m\\hello\ud83d\ude00a\n\tb\r\nhello</s>\"{x}\\e\u0301\u0000\u200b\r\n</s>{x}a b{\"a\": 1} a b\\\u001b[0mnull\u2603\r\n{\"a\": 1}\"a b\r\n\r\n</s>\\{x}\u200bhello\u200b</s>e\u0301\u0000e\u0301\"</s>\ud83d\ude00\r\n\ud83d\ude00\ud83d\ude00\"a b\"\"\u001b[0m\u0000\u2603{\"a\": 1}null\u001b[0m\ud83d\ude00\ud83d\ude00\r\n\u0000\\\u001b[0m\u001b[0m{x} \r\n\"\"a b{x}\u200b\"a b{x}\u2603a bnull\u001b[0ma b\u001b[0m\u2603\u4e2d\u6587\ud83d\ude00</s>a b \"\u0000 \r\nhello{\"a\": 1}\u4e2d\u6587a b\u001b[0m\u0000hello\u0000a b\r\n{\"a\": 1}null\u4e2d\u6587\u4e2d\u6587\r\nhellonull\u0000{\"a\": 1}\u001b[0m\"\u2603 a b</s> helloa\n\tb\r\n</s>   \ud83d\ude00</s> \u001b[0mnull \"\ud83d\ude00null  hello\u4e2d\u6587\u4e2d\u6587",
+          "x": 62
+        },
+        {
+          "flag": true,
+          "text": "\u2603",
+          "text2": "\u2603\r\n</s>\\{\"a\": 1} a ba ba\n\tb\ud83d\ude00\u200b</s>\ud83d\ude00e\u0301null\r\n\u2603e\u0301\u001b[0m{\"a\": 1}e\u0301\u4e2d\u6587\r\n{x}\u0000e\u0301\u001b[0mhello\"\u001b[0m{\"a\": 1}</s></s>{x}a b\" a bnull \ud83d\ude00\\</s>\"\u200ba ba be\u0301\ud83d\ude00{x}hello\r\na\n\tb{\"a\": 1}\u001b[0m{\"a\": 1}hello\ud83d\ude00</s>\u001b[0mnullnullnull{\"a\": 1}\u001b[0ma b\u001b[0ma\n\tb\ud83d\ude00{\"a\": 1}\u001b[0m</s>\\\r\n{\"a\": 1}hello\ud83d\ude00\ud83d\ude00e\u0301a b\u4e2d\u6587\u200b\u001b[0m\u200b\\\u4e2d\u6587\u0000\u4e2d\u6587hello\\e\u0301e\u0301a\n\tb</s>\u4e2d\u6587\u2603\u001b[0m\u001b[0m\u200b\\\u4e2d\u6587\u2603\u001b[0m\r\na b\"hello\u200ba ba\n\tb\\\\a b\u0000\\</s>a\n\tb\\a\n\tb\u4e2d\u6587e\u0301\u001b[0m\u200b\\\u4e2d\u6587null\u0000\u001b[0m\u4e2d\u6587\u0000</s>a\n\tb\u001b[0m\u2603\u001b[0m\"null\u4e2d\u6587\u200bhello{\"a\": 1}a b\\\u4e2d\u6587a\n\tbhello\\\ud83d\ude00\\a b\"a ba\n\tb\u2603{\"a\": 1}{\"a\": 1}\r\n\\</s>\u200b\u001b[0m{x}hello\ud83d\ude00a b\u200b\u2603a\n\tba\n\tb\ud83d\ude00a\n\tb\u4e2d\u6587 </s>\u4e2d\u6587hello\\\u0000a\n\tb\u001b[0m\u001b[0m\r\n\u001b[0me\u0301\u200b\u4e2d\u6587e\u0301\u0000\r\na b  \r\n\\null hello\r\n\u200b\r\n\u2603\r\n{\"a\": 1}</s>\u2603\\\u200be\u0301\u2603\r\nhello \\ \"{x}a\n\tb\\\u2603\u200b{x} \\\u200b\u200b\ud83d\ude00\u4e2d\u6587\"\ud83d\ude00</s> nulla bnull</s>\u2603\u4e2d\u6587e\u0301hello\ud83d\ude00hello\r\n\u001b[0m\u0000\u001b[0m\u001b[0ma b\"{x}{\"a\": 1}\r\n\u200b\u001b[0m\ud83d\ude00nulle\u0301\u2603\u001b[0m\u200b\r\n\"\ud83d\ude00\u001b[0me\u0301\u4e2d\u6587\u001b[0m\\hello\ud83d\ude00a\n\tb\r\nhello</s>\"{x}\\e\u0301\u0000\u200b\r\n</s>{x}a b{\"a\": 1} a b\\\u001b[0mnull\u2603\r\n{\"a\": 1}\"a b\r\n\r\n</s>\\{x}\u200bhello\u200b</s>e\u0301\u0000e\u0301\"</s>\ud83d\ude00\r\n\ud83d\ude00\ud83d\ude00\"a b\"\"\u001b[0m\u0000\u2603{\"a\": 1}null\u001b[0m\ud83d\ude00\ud83d\ude00\r\n\u0000\\\u001b[0m\u001b[0m{x} \r\n\"\"a b{x}\u200b\"a b{x}\u2603a bnull\u001b[0ma b\u001b[0m\u2603\u4e2d\u6587\ud83d\ude00</s>a b \"\u0000 \r\nhello{\"a\": 1}\u4e2d\u6587a b\u001b[0m\u0000hello\u0000a b\r\n{\"a\": 1}null\u4e2d\u6587\u4e2d\u6587\r\nhellonull\u0000{\"a\": 1}\u001b[0m\"\u2603 a b</s> helloa\n\tb\r\n</s>   \ud83d\ude00</s> \u001b[0mnull \"\ud83d\ude00null  hello\u4e2d\u6587\u4e2d\u6587",
+          "x": 62
+        }
+      ],
+      "config": {
+        "microsoft.authoring": "functional",
+        "microsoft.checkpoint": "file",
+        "microsoft.heap": "collection",
+        "microsoft.identity": "explicit",
+        "microsoft.middleware": false,
+        "microsoft.model_stream": false,
+        "microsoft.outputs": "designated",
+        "microsoft.provider": false,
+        "microsoft.requests": "intercept",
+        "microsoft.resume": "restore-two-step",
+        "microsoft.routing": "conditional-edges",
+        "microsoft.schedule": "as-is",
+        "microsoft.session": "fresh",
+        "microsoft.storage": "slow",
+        "microsoft.stream": true,
+        "microsoft.surface": "workflow",
+        "microsoft.tool_approval": "none",
+        "microsoft.tool_arguments": "direct"
+      },
+      "replies": {
+        "r.0.0.1.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c3"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c4"
+              },
+              {
+                "field": "x"
+              },
+              {
+                "field": "x"
+              },
+              {
+                "call": "c5"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": 3
+                  },
+                  "id": "c2",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {
+                    "p0": "\u0000"
+                  },
+                  "id": "c3",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": 3
+                  },
+                  "id": "c4",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": 10
+                  },
+                  "id": "c5",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "field": "x"
+              },
+              {
+                "field": "flag"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": -31
+                  },
+                  "id": "c0",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "resumes": 2
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "length",
+                    "params": {
+                      "dst": "x",
+                      "src": "text"
+                    },
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "text",
+                                "interceptor": "forward",
+                                "prompt": [
+                                  "flag",
+                                  "x"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "length"
+                                      },
+                                      "defaults": {
+                                        "p0": "a\n\tb"
+                                      },
+                                      "params": {
+                                        "p0": "str"
+                                      }
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "render"
+                                      },
+                                      "defaults": {},
+                                      "params": {
+                                        "p0": "int"
+                                      }
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.0.0.1.0.0"
+                          }
+                        ],
+                        "op": "loop",
+                        "params": {
+                          "count": 1,
+                          "predicate": "flag"
+                        },
+                        "uid": "r.0.0.1.0"
+                      }
+                    ],
+                    "op": "loop",
+                    "params": {
+                      "count": 1,
+                      "predicate": "flag"
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "sequence",
+                "params": {},
+                "uid": "r.0.0"
+              }
+            ],
+            "op": "loop",
+            "params": {
+              "count": 2,
+              "predicate": "flag"
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "length",
+                            "params": {
+                              "dst": "j",
+                              "src": "text"
+                            },
+                            "uid": "r.1.0.0.0.0"
+                          },
+                          {
+                            "children": [],
+                            "op": "get",
+                            "params": {
+                              "default": 13,
+                              "dst": "k",
+                              "key": "a",
+                              "namespace": "other"
+                            },
+                            "uid": "r.1.0.0.0.1"
+                          }
+                        ],
+                        "op": "sequence",
+                        "params": {},
+                        "uid": "r.1.0.0.0"
+                      }
+                    ],
+                    "op": "map",
+                    "params": {
+                      "count": "k",
+                      "index": "j"
+                    },
+                    "uid": "r.1.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "fail",
+                    "params": {
+                      "field": "j",
+                      "predicate": "flag"
+                    },
+                    "uid": "r.1.0.1"
+                  }
+                ],
+                "op": "sequence",
+                "params": {},
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "map",
+            "params": {
+              "count": "x",
+              "index": "k"
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "text": "str",
+      "x": "int"
+    },
+    "memory": {
+      "reads": [
+        {
+          "address": [
+            "other",
+            "a"
+          ],
+          "type": "int"
+        }
+      ],
+      "writes": []
+    },
+    "outputs": {
+      "j": "int",
+      "k": "int",
+      "text": "str",
+      "x": "int"
+    },
+    "raises": [
+      "r.1.0.1:user"
+    ]
+  },
+  "contract_violations": [
+    "microsoft-agent-framework"
+  ],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "j": "int",
+    "k": "int",
+    "text": "str",
+    "text2": "str",
+    "x": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "microsoft-agent-framework": {
+      "config": {
+        "microsoft.authoring": "functional",
+        "microsoft.checkpoint": "file",
+        "microsoft.heap": null,
+        "microsoft.identity": "explicit",
+        "microsoft.middleware": false,
+        "microsoft.model_stream": false,
+        "microsoft.outputs": null,
+        "microsoft.provider": false,
+        "microsoft.requests": null,
+        "microsoft.resume": null,
+        "microsoft.routing": null,
+        "microsoft.schedule": "as-is",
+        "microsoft.session": "fresh",
+        "microsoft.storage": "slow",
+        "microsoft.stream": true,
+        "microsoft.surface": "workflow",
+        "microsoft.tool_approval": "none",
+        "microsoft.tool_arguments": null
+      },
+      "earlier": [],
+      "effects": [],
+      "error": {
+        "exception": "agentsmith.contracts.SchemaViolation",
+        "frames": [
+          [
+            "agentsmith/backends/microsoft/runtime.py",
+            "__call__",
+            139
+          ],
+          [
+            "agentsmith/events.py",
+            "protocol",
+            88
+          ],
+          [
+            "agentsmith/protocol.py",
+            "__call__",
+            45
+          ],
+          [
+            "agentsmith/protocol.py",
+            "report",
+            76
+          ]
+        ],
+        "message": "step runs of ['r.1.0.0.0.0'] reported complete more than once"
+      },
+      "failed_call": 0,
+      "heap": [],
+      "outputs": [],
+      "replies": {
+        "r.0.0.1.0.0": 2
+      },
+      "status": "schema_violation",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [
+      "r.1.0.1:user"
+    ],
+    "error": {
+      "exception": "agentsmith.contracts.InjectedFailure",
+      "frames": [
+        [
+          "agentsmith/backends/reference.py",
+          "_sequence",
+          91
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "eval",
+          205
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "run",
+          167
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "_fail",
+          56
+        ]
+      ],
+      "message": "r.1.0.1:user"
+    },
+    "failed_call": 0,
+    "heap": [],
+    "outputs": [],
+    "replies": {
+      "r.0.0.1.0.0": 2
+    },
+    "status": "declared_failure",
+    "waits": []
+  },
+  "reference_differential": {
+    "microsoft-agent-framework": "termination_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "microsoft-agent-framework": "1.23.0"
+  }
+}

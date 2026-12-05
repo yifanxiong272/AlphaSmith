@@ -1,0 +1,381 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "text": "null",
+          "x": 0,
+          "x2": 4,
+          "x3": 0
+        },
+        {
+          "flag": true,
+          "text": " {x}a\n\tbe\u0301\u2603\u001b[0me\u0301\u001b[0m\u0000\u0000a\n\tbhello\u0000{x}nullnulla\n\tb \u001b[0me\u0301{x}\u200b\\a b\u001b[0mhello\ud83d\ude00{\"a\": 1}\ud83d\ude00{\"a\": 1}\u4e2d\u6587\u200ba b\\e\u0301 \u2603\ud83d\ude00\u001b[0m\u4e2d\u6587\u001b[0m\u0000\"\"\ud83d\ude00\u4e2d\u6587\ud83d\ude00 \u0000e\u0301\u2603a ba\n\tb\\ a b\u001b[0m\"hello\\\u200b\u001b[0ma\n\tb\"{x}hellonull\u0000hello\u0000\"{x}e\u0301\u2603</s>\"a b \u2603\u4e2d\u6587\u4e2d\u6587\ud83d\ude00\u001b[0m \r\n\u0000\"</s>\"null</s>\u001b[0ma\n\tb\u001b[0m{x}\u200b\u0000a bnulle\u0301\ud83d\ude00\\\"\u2603{x}null\u0000a b \u2603\"\u4e2d\u6587\r\n \u4e2d\u6587\u200b\r\n e\u0301helloa\n\tb\u001b[0ma b\r\n\r\na b\ud83d\ude00\"hellohello\u0000hello\"e\u0301\u001b[0m\\a b\\\\ a\n\tb\u4e2d\u6587a b\u4e2d\u6587\u2603a\n\tb\u0000\r\n\\\u001b[0me\u0301</s>",
+          "x": -83,
+          "x2": 0,
+          "x3": 2
+        },
+        {
+          "flag": true,
+          "text": "null",
+          "x": 0,
+          "x2": 4,
+          "x3": 0
+        }
+      ],
+      "config": {
+        "crewai.api": "async",
+        "crewai.cache": false,
+        "crewai.checkpoint_events": "finished",
+        "crewai.checkpoint_provider": "json",
+        "crewai.feedback": "provider",
+        "crewai.max_checkpoints": null,
+        "crewai.methods": "sync",
+        "crewai.persist": true,
+        "crewai.persist_scope": "methods",
+        "crewai.persistence": "memory",
+        "crewai.restore": "checkpoint",
+        "crewai.schedule": "perturbed",
+        "crewai.state": "dict",
+        "crewai.storage": "as-is",
+        "crewai.stream": true,
+        "crewai.subgraph": "inline"
+      },
+      "replies": {
+        "r.0.1.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "call": "c2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": 9007199254740993
+                  },
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": -1
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {
+                    "p0": 9223372036854775807
+                  },
+                  "id": "c2",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": 3
+                  },
+                  "id": "c3",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "field": "flag"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": 2147483647
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": -9007199254740993
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "resumes": 2
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "op": "fail",
+                "params": {
+                  "field": "x2",
+                  "predicate": "flag"
+                },
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "slot",
+                        "interceptor": "forward",
+                        "prompt": [
+                          "flag",
+                          "x"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  -92,
+                                  {
+                                    "var": "p0"
+                                  }
+                                ],
+                                "op": "add"
+                              },
+                              "defaults": {},
+                              "params": {
+                                "p0": "int"
+                              }
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  },
+                                  -2
+                                ],
+                                "op": "add"
+                              },
+                              "defaults": {
+                                "p0": 9223372036854775807
+                              },
+                              "params": {
+                                "p0": "int"
+                              }
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 2
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          }
+        ],
+        "op": "repeat",
+        "params": {
+          "count": 1
+        },
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "x": "int",
+        "x2": "int",
+        "x3": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "x": "int",
+      "x2": "int"
+    },
+    "memory": {
+      "reads": [],
+      "writes": []
+    },
+    "outputs": {
+      "slot": "str",
+      "x2": "int"
+    },
+    "raises": [
+      "r.0.0:user"
+    ]
+  },
+  "contract_violations": [
+    "crewai"
+  ],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "slot": "str",
+    "text": "str",
+    "x": "int",
+    "x2": "int",
+    "x3": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "crewai": {
+      "config": {
+        "crewai.api": "async",
+        "crewai.cache": false,
+        "crewai.checkpoint_events": "finished",
+        "crewai.checkpoint_provider": "json",
+        "crewai.feedback": null,
+        "crewai.max_checkpoints": null,
+        "crewai.methods": "sync",
+        "crewai.persist": true,
+        "crewai.persist_scope": "methods",
+        "crewai.persistence": "memory",
+        "crewai.restore": "checkpoint",
+        "crewai.schedule": "perturbed",
+        "crewai.state": "dict",
+        "crewai.storage": "as-is",
+        "crewai.stream": true,
+        "crewai.subgraph": null
+      },
+      "earlier": [],
+      "effects": [],
+      "error": {
+        "exception": "agentsmith.contracts.SchemaViolation",
+        "frames": [
+          [
+            "agentsmith/backends/crewai/lowering.py",
+            "run",
+            269
+          ],
+          [
+            "contextlib.py",
+            "__enter__",
+            137
+          ],
+          [
+            "agentsmith/backends/native.py",
+            "checked_span",
+            31
+          ],
+          [
+            "agentsmith/backends/native.py",
+            "checked_inputs",
+            24
+          ]
+        ],
+        "message": "r.0.0: input schema mismatch"
+      },
+      "failed_call": 1,
+      "heap": [],
+      "outputs": [
+        {
+          "flag": true,
+          "text": "null",
+          "x": 0,
+          "x2": 4,
+          "x3": 0
+        }
+      ],
+      "replies": {},
+      "status": "schema_violation",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [
+      "r.0.0:user"
+    ],
+    "error": {
+      "exception": "agentsmith.contracts.InjectedFailure",
+      "frames": [
+        [
+          "agentsmith/backends/reference.py",
+          "_sequence",
+          90
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "eval",
+          205
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "run",
+          167
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "_fail",
+          56
+        ]
+      ],
+      "message": "r.0.0:user"
+    },
+    "failed_call": 0,
+    "heap": [],
+    "outputs": [],
+    "replies": {},
+    "status": "declared_failure",
+    "waits": []
+  },
+  "reference_differential": {
+    "crewai": "termination_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "crewai": "1.15.28"
+  }
+}

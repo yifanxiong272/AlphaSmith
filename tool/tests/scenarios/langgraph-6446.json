@@ -1,0 +1,94 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": false,
+        "flag2": true,
+        "text": "\\",
+        "x": 2,
+        "x2": -2147483648,
+        "x3": 4611686018427387904
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "text": "\\",
+        "x": 2,
+        "x2": -2147483648,
+        "x3": 4611686018427387904
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "text": "\\",
+        "x": 2,
+        "x2": -2147483648,
+        "x3": 4611686018427387904
+      }
+    ],
+    "config": {
+      "langgraph.api": "astream_events",
+      "langgraph.checkpointer": true
+    },
+    "replies": {}
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [],
+          "op": "assign",
+          "params": {
+            "dst": "x3",
+            "value": -7
+          },
+          "uid": "r.0"
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "op": "put",
+                  "params": {
+                    "key": "b",
+                    "namespace": "shared",
+                    "src": "flag2"
+                  },
+                  "uid": "r.1.0.0"
+                },
+                {
+                  "children": [],
+                  "op": "assign",
+                  "params": {
+                    "dst": "x",
+                    "value": 0
+                  },
+                  "uid": "r.1.0.1"
+                }
+              ],
+              "op": "parallel",
+              "params": {},
+              "uid": "r.1.0"
+            }
+          ],
+          "op": "subgraph",
+          "params": {},
+          "uid": "r.1"
+        }
+      ],
+      "op": "parallel",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "flag2": "bool",
+      "text": "str",
+      "x": "int",
+      "x2": "int",
+      "x3": "int"
+    }
+  }
+}

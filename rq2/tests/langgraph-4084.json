@@ -1,0 +1,422 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "text": "\u4e2d\u6587",
+          "text2": "\\",
+          "x": -36
+        },
+        {
+          "flag": true,
+          "text": "\u4e2d\u6587",
+          "text2": "\\",
+          "x": -36
+        },
+        {
+          "flag": true,
+          "text": "\u4e2d\u6587",
+          "text2": "\\",
+          "x": -36
+        },
+        {
+          "flag": true,
+          "text": "\u4e2d\u6587",
+          "text2": "\\",
+          "x": -36
+        }
+      ],
+      "config": {
+        "langgraph.agent": "create_agent",
+        "langgraph.answers": "one",
+        "langgraph.api": "astream_events",
+        "langgraph.authoring": "functional",
+        "langgraph.breakpoints": "none",
+        "langgraph.cache": false,
+        "langgraph.checkpoint": "id",
+        "langgraph.checkpointer": true,
+        "langgraph.collector": "delta",
+        "langgraph.defer": true,
+        "langgraph.durability": "sync",
+        "langgraph.interrupts": "result",
+        "langgraph.lowering": "structured",
+        "langgraph.max_concurrency": 1,
+        "langgraph.model_stream": true,
+        "langgraph.reset": "none",
+        "langgraph.resume": "restore",
+        "langgraph.routing": "command",
+        "langgraph.saver": "sqlite",
+        "langgraph.schedule": "as-is",
+        "langgraph.serde": "default",
+        "langgraph.step_timeout": 3600,
+        "langgraph.storage": "as-is",
+        "langgraph.stream_modes": "all",
+        "langgraph.subgraph_checkpointer": "per-thread",
+        "langgraph.timeout": null,
+        "langgraph.tool_approval": "none",
+        "langgraph.version": "v1"
+      },
+      "replies": {
+        "r.1.0.0": [
+          3,
+          -57
+        ],
+        "r.1.0.1": [
+          {
+            "answer": [
+              {
+                "field": "x"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "field": "x"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [],
+            "op": "store",
+            "params": {
+              "dst": "x",
+              "src": "x"
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "result"
+                    },
+                    "uid": "r.1.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "text2",
+                        "interceptor": "shift_int",
+                        "prompt": [
+                          "x"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  -33,
+                                  0
+                                ],
+                                "op": "lt"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  "\u0000",
+                                  "\r\n"
+                                ],
+                                "op": "concat"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.1.0.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "retry",
+            "params": {
+              "attempts": 3
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "parallel",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "x": "int"
+    },
+    "memory": {
+      "reads": [
+        {
+          "address": [
+            "r",
+            "0",
+            "value"
+          ],
+          "type": "int"
+        }
+      ],
+      "writes": [
+        {
+          "address": [
+            "r",
+            "0",
+            "value"
+          ],
+          "type": "int"
+        }
+      ]
+    },
+    "outputs": {
+      "result": "int",
+      "text2": "str",
+      "x": "int"
+    },
+    "raises": []
+  },
+  "contract_violations": [],
+  "crashes": [
+    "langgraph"
+  ],
+  "final_schema": {
+    "flag": "bool",
+    "result": "int",
+    "text": "str",
+    "text2": "str",
+    "x": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "langgraph": {
+      "config": {
+        "langgraph.agent": "create_agent",
+        "langgraph.answers": null,
+        "langgraph.api": "astream_events",
+        "langgraph.authoring": "functional",
+        "langgraph.breakpoints": "none",
+        "langgraph.cache": false,
+        "langgraph.checkpoint": "id",
+        "langgraph.checkpointer": true,
+        "langgraph.collector": null,
+        "langgraph.defer": null,
+        "langgraph.durability": "sync",
+        "langgraph.interrupts": "result",
+        "langgraph.lowering": null,
+        "langgraph.max_concurrency": null,
+        "langgraph.model_stream": true,
+        "langgraph.reset": null,
+        "langgraph.resume": "restore",
+        "langgraph.routing": null,
+        "langgraph.saver": "sqlite",
+        "langgraph.schedule": "as-is",
+        "langgraph.serde": "default",
+        "langgraph.step_timeout": 3600,
+        "langgraph.storage": "as-is",
+        "langgraph.stream_modes": null,
+        "langgraph.subgraph_checkpointer": null,
+        "langgraph.timeout": null,
+        "langgraph.tool_approval": null,
+        "langgraph.version": null
+      },
+      "earlier": [],
+      "effects": [],
+      "error": {
+        "exception": "builtins.AttributeError",
+        "frames": [
+          [
+            "agentsmith/backends/langgraph/functional.py",
+            "acomposite",
+            156
+          ],
+          [
+            "agentsmith/backends/langgraph/functional.py",
+            "_aresolve",
+            110
+          ],
+          [
+            "agentsmith/backends/langgraph/functional.py",
+            "run",
+            135
+          ],
+          [
+            "agentsmith/backends/langgraph/functional.py",
+            "_parallel",
+            35
+          ]
+        ],
+        "message": "'NoneType' object has no attribute 'items'"
+      },
+      "failed_call": 0,
+      "heap": [
+        {
+          "address": [
+            "r",
+            "0",
+            "value"
+          ],
+          "value": -36
+        }
+      ],
+      "outputs": [],
+      "replies": {
+        "r.1.0.0": 1,
+        "r.1.0.1": 1
+      },
+      "status": "unexpected_exception",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [
+      {
+        "address": [
+          "r",
+          "0",
+          "value"
+        ],
+        "value": -36
+      }
+    ],
+    "outputs": [
+      {
+        "flag": true,
+        "result": 3,
+        "text": "\u4e2d\u6587",
+        "text2": "[-36]",
+        "x": -36
+      },
+      {
+        "flag": true,
+        "result": -57,
+        "text": "\u4e2d\u6587",
+        "text2": "[true, true, \"\\u0000\\r\\n\", -36, \"\\u0000\\r\\n\"]",
+        "x": -36
+      },
+      {
+        "flag": true,
+        "result": 3,
+        "text": "\u4e2d\u6587",
+        "text2": "[true]",
+        "x": -36
+      },
+      {
+        "flag": true,
+        "result": -57,
+        "text": "\u4e2d\u6587",
+        "text2": "[-36]",
+        "x": -36
+      }
+    ],
+    "replies": {
+      "r.1.0.0": 4,
+      "r.1.0.1": 4
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "langgraph": "termination_mismatch"
+  },
+  "verdict": "crash",
+  "versions": {
+    "langgraph": "1.2.18"
+  }
+}

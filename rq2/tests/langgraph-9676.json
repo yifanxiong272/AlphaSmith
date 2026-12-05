@@ -1,0 +1,380 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "flag2": true,
+          "text": "\u0000",
+          "text2": "\u200b{x}a\n\tbhello\u200b\r\n\u001b[0m\u0000nulla\n\tb \u2603</s>\u200ba\n\tb\ud83d\ude00\u0000\u0000hello\u200b{x}a\n\tba b{\"a\": 1}a\n\tb\u200b\\a\n\tbe\u0301</s>nullnull\u2603null \u200ba b\u0000 a\n\tbhello\u4e2d\u6587null {x}\" a b\u0000a bhello{x}\u0000\u2603{\"a\": 1}\u0000a\n\tba\n\tb\u2603\r\n\r\n\u001b[0ma\n\tb\r\n\u4e2d\u6587\u0000\r\na\n\tb\u2603null\u4e2d\u6587\\e\u0301null\u2603\u200be\u0301nullhello\u200b\r\nhello</s></s>e\u0301\u4e2d\u6587{\"a\": 1}e\u0301a\n\tb\u2603\u200b  a\n\tb\r\na\n\tb{\"a\": 1}\r\n\"nullnull\\a\n\tb</s>nulle\u0301hello\ud83d\ude00\"\ud83d\ude00e\u0301</s>hello</s>e\u0301\u2603\u001b[0m\ud83d\ude00\"e\u0301\u001b[0ma\n\tb\u001b[0ma\n\tbnull\r\n\u001b[0mnullhelloa be\u0301\\a b\u001b[0m\u0000e\u0301\u200b\u2603e\u0301 \u4e2d\u6587\u001b[0m{\"a\": 1}a b\u0000{x}\u4e2d\u6587a bhellonulla\n\tbe\u0301{x}\"\u200bnulla b\u001b[0ma b\"e\u0301 {x}</s>{\"a\": 1}\ud83d\ude00 \"\u2603\u2603e\u0301\\</s>\u200b{\"a\": 1}\u0000hello\u2603{\"a\": 1}\u4e2d\u6587\ud83d\ude00\u4e2d\u6587\ud83d\ude00\ud83d\ude00hello a\n\tb{\"a\": 1}helloa b\u200b a\n\tb\u2603\"\ud83d\ude00hello\"\r\n\u0000\u2603a b\ud83d\ude00e\u0301\u4e2d\u6587\u2603{\"a\": 1}\u0000{\"a\": 1}e\u0301\" a b\ud83d\ude00 \"\u200b\u4e2d\u6587\u0000\\\"\u200be\u0301\"\u001b[0m\u200b\" \u2603  \u2603 </s></s></s>\u200b\u200b\u2603helloa\n\tba bnull\"\ud83d\ude00\u2603\ud83d\ude00\u200bnull</s>\\a\n\tb\u0000{x}\u200b\u0000null\"\ud83d\ude00\"\u4e2d\u6587a\n\tb{x}null{x}\u2603{\"a\": 1}\r\nhello\u4e2d\u6587\u0000{x}\ud83d\ude00\r\nhello \u200b\u200b\ud83d\ude00\u0000a b\u4e2d\u6587hello</s></s>\\hello\"\r\n</s>e\u0301\ud83d\ude00a\n\tb",
+          "x": 1,
+          "x2": 0
+        },
+        {
+          "flag": true,
+          "flag2": false,
+          "text": "\u001b[0m a b\r\nnulla\n\tbhellonullhello\u2603\r\n</s>\u2603null\u0000\r\nhello\u001b[0m\u001b[0m\r\na ba\n\tba b</s>{x}{x}a\n\tb\u001b[0mhellohellohello\u2603e\u0301\r\n\r\n\u0000\u001b[0me\u0301\u001b[0m{x}\r\nnull\r\nnull\u4e2d\u6587e\u0301null\r\n{\"a\": 1}\"{\"a\": 1}\\\r\n</s>\"</s>\u4e2d\u6587\u2603 helloa bnull\u0000\u2603\r\nnull </s>a ba\n\tbe\u0301\u200b\u2603e\u0301\u4e2d\u6587helloa b\u0000\u2603\" \r\na\n\tb\u0000\u0000 \u2603\\null\u200b\u200b e\u0301hello\u200b{x}a ba\n\tbe\u0301\u4e2d\u6587\r\n\u4e2d\u6587\u001b[0m\r\na b\u4e2d\u6587a\n\tb\ud83d\ude00 nullhello\u2603e\u0301 </s>\r\n\u0000null</s>hello\u4e2d\u6587\\\u200b\u4e2d\u6587\\\"\u200be\u0301e\u0301\u2603{\"a\": 1}\u4e2d\u6587\u200ba\n\tb\\\u2603\u4e2d\u6587\u0000\ud83d\ude00null\\e\u0301\r\n{\"a\": 1}e\u0301e\u0301\u200b hello\u001b[0ma\n\tb\u200b\u001b[0m\u001b[0m\u0000 \\\u0000a\n\tb\u4e2d\u6587{x}\r\n\r\n{x}\u200ba ba ba\n\tba\n\tb\r\n\u0000{x}helloa b\ud83d\ude00null\ud83d\ude00{x}\u0000\"\u4e2d\u6587\u001b[0m\r\n</s>e\u0301\u4e2d\u6587\u0000\u4e2d\u6587\u0000helloe\u0301\r\n\r\n\ud83d\ude00a\n\tb\ud83d\ude00\u4e2d\u6587e\u0301\u2603helloe\u0301\u001b[0m\u2603e\u0301 e\u0301\u200b hello\u001b[0ma\n\tb\ud83d\ude00{x}\"\u2603{x}\u4e2d\u6587null\u0000hello\u200b\u200b \u2603\u0000e\u0301\r\n{x} {x}a b</s>\u200b\u4e2d\u6587</s>a b\u0000\r\n\u200bhellonulla\n\tb\"\\\\a\n\tba\n\tb\u4e2d\u6587 {x} {x}</s>a\n\tb\u001b[0ma\n\tb{\"a\": 1}\ud83d\ude00\ud83d\ude00\r\n\u0000a\n\tb  null\u4e2d\u6587\u200b \u0000\u0000\r\n{x} \"nulle\u0301",
+          "text2": "",
+          "x": -55,
+          "x2": -90
+        },
+        {
+          "flag": true,
+          "flag2": true,
+          "text": "\u2603",
+          "text2": "\u4e2d\u6587",
+          "x": -99,
+          "x2": -3
+        }
+      ],
+      "config": {
+        "langgraph.agent": "create_agent",
+        "langgraph.answers": "one",
+        "langgraph.api": "stream_events",
+        "langgraph.authoring": "graph",
+        "langgraph.breakpoints": "after",
+        "langgraph.cache": false,
+        "langgraph.checkpoint": "thread",
+        "langgraph.checkpointer": true,
+        "langgraph.collector": "delta",
+        "langgraph.defer": true,
+        "langgraph.durability": "exit",
+        "langgraph.interrupts": "state",
+        "langgraph.lowering": "direct-return",
+        "langgraph.max_concurrency": 4,
+        "langgraph.model_stream": true,
+        "langgraph.reset": "overwrite",
+        "langgraph.resume": "restore",
+        "langgraph.routing": "command",
+        "langgraph.saver": "sqlite",
+        "langgraph.schedule": "as-is",
+        "langgraph.serde": "encrypted",
+        "langgraph.step_timeout": null,
+        "langgraph.storage": "as-is",
+        "langgraph.stream_modes": "values",
+        "langgraph.subgraph_checkpointer": "none",
+        "langgraph.timeout": "run",
+        "langgraph.tool_approval": "per_call",
+        "langgraph.version": "v2"
+      },
+      "replies": {
+        "r.0.0.0.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c4"
+              },
+              {
+                "call": "c5"
+              },
+              {
+                "field": "flag2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c4",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c5",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "flag3",
+                                "interceptor": "zero",
+                                "prompt": [
+                                  "flag2",
+                                  "text2"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          false
+                                        ],
+                                        "op": "not"
+                                      },
+                                      "defaults": {},
+                                      "params": {}
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          "</s>"
+                                        ],
+                                        "op": "length"
+                                      },
+                                      "defaults": {},
+                                      "params": {}
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.0.0.0.0.0"
+                          }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 1
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 3
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 2
+                },
+                "uid": "r.0.0"
+              }
+            ],
+            "op": "repeat",
+            "params": {
+              "count": 1
+            },
+            "uid": "r.0"
+          }
+        ],
+        "op": "repeat",
+        "params": {
+          "count": 3
+        },
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag2": "bool",
+      "text2": "str"
+    },
+    "memory": {
+      "reads": [],
+      "writes": []
+    },
+    "outputs": {
+      "flag3": "str"
+    },
+    "raises": []
+  },
+  "contract_violations": [
+    "langgraph"
+  ],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "flag2": "bool",
+    "flag3": "str",
+    "text": "str",
+    "text2": "str",
+    "x": "int",
+    "x2": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "langgraph": {
+      "config": {
+        "langgraph.agent": "create_agent",
+        "langgraph.answers": "one",
+        "langgraph.api": "stream_events",
+        "langgraph.authoring": "graph",
+        "langgraph.breakpoints": "after",
+        "langgraph.cache": false,
+        "langgraph.checkpoint": "thread",
+        "langgraph.checkpointer": true,
+        "langgraph.collector": null,
+        "langgraph.defer": true,
+        "langgraph.durability": "exit",
+        "langgraph.interrupts": "state",
+        "langgraph.lowering": null,
+        "langgraph.max_concurrency": 4,
+        "langgraph.model_stream": true,
+        "langgraph.reset": null,
+        "langgraph.resume": "restore",
+        "langgraph.routing": "command",
+        "langgraph.saver": "sqlite",
+        "langgraph.schedule": "as-is",
+        "langgraph.serde": "encrypted",
+        "langgraph.step_timeout": null,
+        "langgraph.storage": "as-is",
+        "langgraph.stream_modes": null,
+        "langgraph.subgraph_checkpointer": null,
+        "langgraph.timeout": null,
+        "langgraph.tool_approval": "per_call",
+        "langgraph.version": null
+      },
+      "earlier": [
+        "timeout"
+      ],
+      "effects": [],
+      "error": {
+        "exception": "agentsmith.contracts.SchemaViolation",
+        "frames": [
+          [
+            "agentsmith/backends/langgraph/runtime.py",
+            "answer",
+            375
+          ],
+          [
+            "agentsmith/events.py",
+            "protocol",
+            88
+          ],
+          [
+            "agentsmith/protocol.py",
+            "__call__",
+            45
+          ],
+          [
+            "agentsmith/protocol.py",
+            "pause",
+            59
+          ]
+        ],
+        "message": "r.0.0.0.0.0 paused anew 109 times in a call that runs it 108"
+      },
+      "failed_call": 0,
+      "heap": [],
+      "outputs": [],
+      "replies": {
+        "r.0.0.0.0.0": 17
+      },
+      "status": "schema_violation",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [],
+    "outputs": [
+      {
+        "flag": true,
+        "flag2": true,
+        "flag3": "[0, false, 0, 0, 0, 0, true]",
+        "text": "\u0000",
+        "text2": "\u200b{x}a\n\tbhello\u200b\r\n\u001b[0m\u0000nulla\n\tb \u2603</s>\u200ba\n\tb\ud83d\ude00\u0000\u0000hello\u200b{x}a\n\tba b{\"a\": 1}a\n\tb\u200b\\a\n\tbe\u0301</s>nullnull\u2603null \u200ba b\u0000 a\n\tbhello\u4e2d\u6587null {x}\" a b\u0000a bhello{x}\u0000\u2603{\"a\": 1}\u0000a\n\tba\n\tb\u2603\r\n\r\n\u001b[0ma\n\tb\r\n\u4e2d\u6587\u0000\r\na\n\tb\u2603null\u4e2d\u6587\\e\u0301null\u2603\u200be\u0301nullhello\u200b\r\nhello</s></s>e\u0301\u4e2d\u6587{\"a\": 1}e\u0301a\n\tb\u2603\u200b  a\n\tb\r\na\n\tb{\"a\": 1}\r\n\"nullnull\\a\n\tb</s>nulle\u0301hello\ud83d\ude00\"\ud83d\ude00e\u0301</s>hello</s>e\u0301\u2603\u001b[0m\ud83d\ude00\"e\u0301\u001b[0ma\n\tb\u001b[0ma\n\tbnull\r\n\u001b[0mnullhelloa be\u0301\\a b\u001b[0m\u0000e\u0301\u200b\u2603e\u0301 \u4e2d\u6587\u001b[0m{\"a\": 1}a b\u0000{x}\u4e2d\u6587a bhellonulla\n\tbe\u0301{x}\"\u200bnulla b\u001b[0ma b\"e\u0301 {x}</s>{\"a\": 1}\ud83d\ude00 \"\u2603\u2603e\u0301\\</s>\u200b{\"a\": 1}\u0000hello\u2603{\"a\": 1}\u4e2d\u6587\ud83d\ude00\u4e2d\u6587\ud83d\ude00\ud83d\ude00hello a\n\tb{\"a\": 1}helloa b\u200b a\n\tb\u2603\"\ud83d\ude00hello\"\r\n\u0000\u2603a b\ud83d\ude00e\u0301\u4e2d\u6587\u2603{\"a\": 1}\u0000{\"a\": 1}e\u0301\" a b\ud83d\ude00 \"\u200b\u4e2d\u6587\u0000\\\"\u200be\u0301\"\u001b[0m\u200b\" \u2603  \u2603 </s></s></s>\u200b\u200b\u2603helloa\n\tba bnull\"\ud83d\ude00\u2603\ud83d\ude00\u200bnull</s>\\a\n\tb\u0000{x}\u200b\u0000null\"\ud83d\ude00\"\u4e2d\u6587a\n\tb{x}null{x}\u2603{\"a\": 1}\r\nhello\u4e2d\u6587\u0000{x}\ud83d\ude00\r\nhello \u200b\u200b\ud83d\ude00\u0000a b\u4e2d\u6587hello</s></s>\\hello\"\r\n</s>e\u0301\ud83d\ude00a\n\tb",
+        "x": 1,
+        "x2": 0
+      },
+      {
+        "flag": true,
+        "flag2": false,
+        "flag3": "[0, false, 0, 0, 0, 0, false]",
+        "text": "\u001b[0m a b\r\nnulla\n\tbhellonullhello\u2603\r\n</s>\u2603null\u0000\r\nhello\u001b[0m\u001b[0m\r\na ba\n\tba b</s>{x}{x}a\n\tb\u001b[0mhellohellohello\u2603e\u0301\r\n\r\n\u0000\u001b[0me\u0301\u001b[0m{x}\r\nnull\r\nnull\u4e2d\u6587e\u0301null\r\n{\"a\": 1}\"{\"a\": 1}\\\r\n</s>\"</s>\u4e2d\u6587\u2603 helloa bnull\u0000\u2603\r\nnull </s>a ba\n\tbe\u0301\u200b\u2603e\u0301\u4e2d\u6587helloa b\u0000\u2603\" \r\na\n\tb\u0000\u0000 \u2603\\null\u200b\u200b e\u0301hello\u200b{x}a ba\n\tbe\u0301\u4e2d\u6587\r\n\u4e2d\u6587\u001b[0m\r\na b\u4e2d\u6587a\n\tb\ud83d\ude00 nullhello\u2603e\u0301 </s>\r\n\u0000null</s>hello\u4e2d\u6587\\\u200b\u4e2d\u6587\\\"\u200be\u0301e\u0301\u2603{\"a\": 1}\u4e2d\u6587\u200ba\n\tb\\\u2603\u4e2d\u6587\u0000\ud83d\ude00null\\e\u0301\r\n{\"a\": 1}e\u0301e\u0301\u200b hello\u001b[0ma\n\tb\u200b\u001b[0m\u001b[0m\u0000 \\\u0000a\n\tb\u4e2d\u6587{x}\r\n\r\n{x}\u200ba ba ba\n\tba\n\tb\r\n\u0000{x}helloa b\ud83d\ude00null\ud83d\ude00{x}\u0000\"\u4e2d\u6587\u001b[0m\r\n</s>e\u0301\u4e2d\u6587\u0000\u4e2d\u6587\u0000helloe\u0301\r\n\r\n\ud83d\ude00a\n\tb\ud83d\ude00\u4e2d\u6587e\u0301\u2603helloe\u0301\u001b[0m\u2603e\u0301 e\u0301\u200b hello\u001b[0ma\n\tb\ud83d\ude00{x}\"\u2603{x}\u4e2d\u6587null\u0000hello\u200b\u200b \u2603\u0000e\u0301\r\n{x} {x}a b</s>\u200b\u4e2d\u6587</s>a b\u0000\r\n\u200bhellonulla\n\tb\"\\\\a\n\tba\n\tb\u4e2d\u6587 {x} {x}</s>a\n\tb\u001b[0ma\n\tb{\"a\": 1}\ud83d\ude00\ud83d\ude00\r\n\u0000a\n\tb  null\u4e2d\u6587\u200b \u0000\u0000\r\n{x} \"nulle\u0301",
+        "text2": "",
+        "x": -55,
+        "x2": -90
+      },
+      {
+        "flag": true,
+        "flag2": true,
+        "flag3": "[0, false, 0, 0, 0, 0, true]",
+        "text": "\u2603",
+        "text2": "\u4e2d\u6587",
+        "x": -99,
+        "x2": -3
+      }
+    ],
+    "replies": {
+      "r.0.0.0.0.0": 54
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "langgraph": "termination_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "langgraph": "1.2.18"
+  }
+}

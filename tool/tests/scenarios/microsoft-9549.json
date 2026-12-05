@@ -1,0 +1,123 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": true,
+        "text": "{x}",
+        "x": 54
+      },
+      {
+        "flag": true,
+        "text": "{x}",
+        "x": 54
+      },
+      {
+        "flag": true,
+        "text": "{x}",
+        "x": 54
+      },
+      {
+        "flag": true,
+        "text": "{x}",
+        "x": 54
+      }
+    ],
+    "config": {
+      "microsoft.authoring": "graph",
+      "microsoft.checkpoint": "builder",
+      "microsoft.identity": "automatic",
+      "microsoft.resume": "restore-in-place",
+      "microsoft.routing": "conditional-edges",
+      "microsoft.stream": false,
+      "microsoft.tool_arguments": "model"
+    },
+    "replies": {
+      "r.0.1": [
+        2,
+        46,
+        -60
+      ],
+      "r.1.0.0": [
+        4611686018427387904,
+        -44
+      ]
+    }
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "op": "fail",
+                      "params": {
+                        "field": "x",
+                        "predicate": "flag"
+                      },
+                      "uid": "r.0.0.0.0"
+                    }
+                  ],
+                  "op": "map",
+                  "params": {
+                    "count": "x",
+                    "index": "j"
+                  },
+                  "uid": "r.0.0.0"
+                }
+              ],
+              "op": "subgraph",
+              "params": {},
+              "uid": "r.0.0"
+            },
+            {
+              "children": [],
+              "op": "request",
+              "params": {
+                "dst": "x"
+              },
+              "uid": "r.0.1"
+            }
+          ],
+          "op": "recover",
+          "params": {},
+          "uid": "r.0"
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "op": "request",
+                  "params": {
+                    "dst": "slot"
+                  },
+                  "uid": "r.1.0.0"
+                }
+              ],
+              "op": "subgraph",
+              "params": {},
+              "uid": "r.1.0"
+            }
+          ],
+          "op": "subgraph",
+          "params": {},
+          "uid": "r.1"
+        }
+      ],
+      "op": "parallel",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "text": "str",
+      "x": "int"
+    }
+  }
+}

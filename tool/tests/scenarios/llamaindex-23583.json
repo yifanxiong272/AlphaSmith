@@ -1,0 +1,54 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "y": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "parallel",
+      "params": {},
+      "children": [
+        {
+          "op": "request",
+          "params": {
+            "dst": "x"
+          },
+          "children": [],
+          "uid": "r.0"
+        },
+        {
+          "op": "request",
+          "params": {
+            "dst": "y"
+          },
+          "children": [],
+          "uid": "r.1"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 0,
+        "y": 0,
+        "flag": true
+      }
+    ],
+    "replies": {
+      "r.0": [
+        4
+      ],
+      "r.1": [
+        7
+      ]
+    },
+    "config": {
+      "llamaindex.join": "collect",
+      "llamaindex.resume": "restore",
+      "llamaindex.api": "stream"
+    }
+  }
+}

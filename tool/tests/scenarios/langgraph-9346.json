@@ -1,0 +1,46 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "repeat",
+      "params": {
+        "count": 2
+      },
+      "children": [
+        {
+          "op": "subgraph",
+          "params": {},
+          "children": [
+            {
+              "op": "add",
+              "params": {
+                "field": "x",
+                "delta": 1
+              },
+              "children": [],
+              "uid": "r.0.0"
+            }
+          ],
+          "uid": "r.0"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 3,
+        "flag": true
+      }
+    ],
+    "replies": {},
+    "config": {
+      "langgraph.subgraph_checkpointer": "per-thread",
+      "langgraph.breakpoints": "before"
+    }
+  }
+}

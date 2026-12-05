@@ -1,0 +1,498 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "text": " ",
+          "x": 0,
+          "x2": -9223372036854775808,
+          "x3": -52
+        }
+      ],
+      "config": {
+        "langgraph.agent": "graph",
+        "langgraph.answers": "one",
+        "langgraph.api": "astream",
+        "langgraph.authoring": "graph",
+        "langgraph.breakpoints": "after",
+        "langgraph.cache": true,
+        "langgraph.checkpoint": "thread",
+        "langgraph.checkpointer": true,
+        "langgraph.collector": "reducer",
+        "langgraph.defer": true,
+        "langgraph.durability": "exit",
+        "langgraph.interrupts": "state",
+        "langgraph.lowering": "direct-return",
+        "langgraph.max_concurrency": 4,
+        "langgraph.model_stream": true,
+        "langgraph.reset": "none",
+        "langgraph.resume": "live",
+        "langgraph.routing": "edges",
+        "langgraph.saver": "sqlite",
+        "langgraph.schedule": "perturbed",
+        "langgraph.serde": "default",
+        "langgraph.step_timeout": 3600,
+        "langgraph.storage": "as-is",
+        "langgraph.stream_modes": "values",
+        "langgraph.subgraph_checkpointer": "per-thread",
+        "langgraph.timeout": null,
+        "langgraph.tool_approval": "batched",
+        "langgraph.version": "v1"
+      },
+      "replies": {
+        "r.1.1": [
+          {
+            "answer": [
+              {
+                "field": "flag"
+              },
+              {
+                "field": "flag"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "field": "text"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": -3
+                  },
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": -81
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "children": [],
+                                    "op": "add",
+                                    "params": {
+                                      "delta": 1,
+                                      "field": "x3"
+                                    },
+                                    "uid": "r.0.0.0.0.0.0.0"
+                                  }
+                                ],
+                                "op": "repeat",
+                                "params": {
+                                  "count": 3
+                                },
+                                "uid": "r.0.0.0.0.0.0"
+                              }
+                            ],
+                            "op": "repeat",
+                            "params": {
+                              "count": 3
+                            },
+                            "uid": "r.0.0.0.0.0"
+                          }
+                        ],
+                        "op": "subgraph",
+                        "params": {},
+                        "uid": "r.0.0.0.0"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "children": [
+                                      {
+                                        "children": [
+                                          {
+                                            "children": [],
+                                            "op": "invoke",
+                                            "params": {
+                                              "call": {
+                                                "args": {
+                                                  "p0": {
+                                                    "var": "x3"
+                                                  }
+                                                },
+                                                "dst": "text",
+                                                "tool": {
+                                                  "body": {
+                                                    "args": [
+                                                      {
+                                                        "var": "p0"
+                                                      }
+                                                    ],
+                                                    "op": "render"
+                                                  },
+                                                  "defaults": {},
+                                                  "params": {
+                                                    "p0": "int"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "uid": "r.0.0.0.1.0.0.0.0.0"
+                                          }
+                                        ],
+                                        "op": "subgraph",
+                                        "params": {},
+                                        "uid": "r.0.0.0.1.0.0.0.0"
+                                      }
+                                    ],
+                                    "op": "subgraph",
+                                    "params": {},
+                                    "uid": "r.0.0.0.1.0.0.0"
+                                  }
+                                ],
+                                "op": "repeat",
+                                "params": {
+                                  "count": 1
+                                },
+                                "uid": "r.0.0.0.1.0.0"
+                              }
+                            ],
+                            "op": "subgraph",
+                            "params": {},
+                            "uid": "r.0.0.0.1.0"
+                          }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 2
+                        },
+                        "uid": "r.0.0.0.1"
+                      }
+                    ],
+                    "op": "recover",
+                    "params": {},
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "get",
+                    "params": {
+                      "default": "",
+                      "dst": "text",
+                      "key": "b",
+                      "namespace": "shared"
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "recover",
+                "params": {},
+                "uid": "r.0.0"
+              }
+            ],
+            "op": "repeat",
+            "params": {
+              "count": 3
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "store",
+                    "params": {
+                      "dst": "x2",
+                      "src": "x2"
+                    },
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.1.0"
+              },
+              {
+                "children": [],
+                "op": "model",
+                "params": {
+                  "agent": {
+                    "dst": "text",
+                    "interceptor": "shift_int",
+                    "prompt": [
+                      "flag",
+                      "text"
+                    ],
+                    "tools": [
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              true
+                            ],
+                            "op": "not"
+                          },
+                          "defaults": {},
+                          "params": {}
+                        },
+                        "name": "t0"
+                      },
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              1,
+                              {
+                                "var": "p0"
+                              }
+                            ],
+                            "op": "add"
+                          },
+                          "defaults": {
+                            "p0": -99
+                          },
+                          "params": {
+                            "p0": "int"
+                          }
+                        },
+                        "name": "t1"
+                      }
+                    ]
+                  }
+                },
+                "uid": "r.1.1"
+              }
+            ],
+            "op": "choice",
+            "params": {
+              "predicate": "flag"
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "choice",
+        "params": {
+          "predicate": "flag"
+        },
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "x": "int",
+        "x2": "int",
+        "x3": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "text": "str",
+      "x2": "int",
+      "x3": "int"
+    },
+    "memory": {
+      "reads": [
+        {
+          "address": [
+            "r",
+            "1",
+            "0",
+            "0",
+            "value"
+          ],
+          "type": "int"
+        },
+        {
+          "address": [
+            "shared",
+            "b"
+          ],
+          "type": "str"
+        }
+      ],
+      "writes": [
+        {
+          "address": [
+            "r",
+            "1",
+            "0",
+            "0",
+            "value"
+          ],
+          "type": "int"
+        }
+      ]
+    },
+    "outputs": {
+      "text": "str",
+      "x2": "int",
+      "x3": "int"
+    },
+    "raises": []
+  },
+  "contract_violations": [],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "text": "str",
+    "x": "int",
+    "x2": "int",
+    "x3": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "langgraph": {
+      "config": {
+        "langgraph.agent": "graph",
+        "langgraph.answers": null,
+        "langgraph.api": "astream",
+        "langgraph.authoring": "graph",
+        "langgraph.breakpoints": "after",
+        "langgraph.cache": true,
+        "langgraph.checkpoint": null,
+        "langgraph.checkpointer": true,
+        "langgraph.collector": null,
+        "langgraph.defer": true,
+        "langgraph.durability": "exit",
+        "langgraph.interrupts": null,
+        "langgraph.lowering": "direct-return",
+        "langgraph.max_concurrency": 4,
+        "langgraph.model_stream": true,
+        "langgraph.reset": null,
+        "langgraph.resume": "live",
+        "langgraph.routing": "edges",
+        "langgraph.saver": "sqlite",
+        "langgraph.schedule": "perturbed",
+        "langgraph.serde": "default",
+        "langgraph.step_timeout": 3600,
+        "langgraph.storage": "as-is",
+        "langgraph.stream_modes": "values",
+        "langgraph.subgraph_checkpointer": "per-thread",
+        "langgraph.timeout": null,
+        "langgraph.tool_approval": null,
+        "langgraph.version": "v1"
+      },
+      "earlier": [],
+      "effects": [],
+      "error": null,
+      "failed_call": null,
+      "heap": [],
+      "outputs": [
+        {
+          "flag": true,
+          "text": " ",
+          "x": 0,
+          "x2": -9223372036854775808,
+          "x3": -43
+        }
+      ],
+      "replies": {},
+      "status": "ok",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [],
+    "outputs": [
+      {
+        "flag": true,
+        "text": " ",
+        "x": 0,
+        "x2": -9223372036854775808,
+        "x3": -25
+      }
+    ],
+    "replies": {},
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "langgraph": "output_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "langgraph": "1.2.18"
+  }
+}

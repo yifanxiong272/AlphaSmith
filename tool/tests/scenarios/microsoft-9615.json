@@ -1,0 +1,125 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": true,
+        "flag2": false,
+        "flag3": true,
+        "x": -3,
+        "x2": 2147483647
+      },
+      {
+        "flag": true,
+        "flag2": false,
+        "flag3": true,
+        "x": 9223372036854775807,
+        "x2": 2147483647
+      },
+      {
+        "flag": false,
+        "flag2": false,
+        "flag3": true,
+        "x": -2,
+        "x2": 3
+      },
+      {
+        "flag": false,
+        "flag2": false,
+        "flag3": true,
+        "x": -2,
+        "x2": 3
+      }
+    ],
+    "config": {
+      "microsoft.authoring": "functional",
+      "microsoft.checkpoint": "file",
+      "microsoft.identity": "explicit",
+      "microsoft.model_stream": true,
+      "microsoft.requests": "intercept",
+      "microsoft.resume": "restore-two-step",
+      "microsoft.routing": "targeted",
+      "microsoft.schedule": "as-is",
+      "microsoft.storage": "slow",
+      "microsoft.stream": true,
+      "microsoft.tool_approval": "auto",
+      "microsoft.tool_arguments": "direct"
+    },
+    "replies": {
+      "r.1": [
+        true,
+        false,
+        true
+      ]
+    },
+    "resumes": 1
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "op": "assign",
+                  "params": {
+                    "dst": "text",
+                    "value": 0
+                  },
+                  "uid": "r.0.0.0"
+                },
+                {
+                  "children": [],
+                  "op": "get",
+                  "params": {
+                    "default": false,
+                    "dst": "flag3",
+                    "key": "a",
+                    "namespace": "other"
+                  },
+                  "uid": "r.0.0.1"
+                }
+              ],
+              "op": "parallel",
+              "params": {},
+              "uid": "r.0.0"
+            },
+            {
+              "children": [],
+              "op": "get",
+              "params": {
+                "default": false,
+                "dst": "slot",
+                "key": "b",
+                "namespace": "other"
+              },
+              "uid": "r.0.1"
+            }
+          ],
+          "op": "parallel",
+          "params": {},
+          "uid": "r.0"
+        },
+        {
+          "children": [],
+          "op": "flaky",
+          "params": {
+            "field": "x2"
+          },
+          "uid": "r.1"
+        }
+      ],
+      "op": "parallel",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "flag2": "bool",
+      "flag3": "bool",
+      "x": "int",
+      "x2": "int"
+    }
+  }
+}

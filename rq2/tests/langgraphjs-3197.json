@@ -1,0 +1,411 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "flag2": false,
+          "x": 1
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "x": 13
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "x": 83
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "x": 13
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "x": 13
+        }
+      ],
+      "config": {
+        "langgraphjs.agent": "react",
+        "langgraphjs.answers": "one",
+        "langgraphjs.api": "stream_events_v2",
+        "langgraphjs.authoring": "functional",
+        "langgraphjs.breakpoints": "none",
+        "langgraphjs.cache": true,
+        "langgraphjs.cache_key": "reads",
+        "langgraphjs.checkpointer": true,
+        "langgraphjs.collector": "reducer",
+        "langgraphjs.defer": false,
+        "langgraphjs.durability": "async",
+        "langgraphjs.interrupts": "state",
+        "langgraphjs.max_concurrency": 4,
+        "langgraphjs.model_stream": false,
+        "langgraphjs.reset": "none",
+        "langgraphjs.resume": "restore",
+        "langgraphjs.routing": "edges",
+        "langgraphjs.saver": "sqlite",
+        "langgraphjs.schedule": "perturbed",
+        "langgraphjs.step_timeout": 3600,
+        "langgraphjs.storage": "slow",
+        "langgraphjs.stream_modes": "values",
+        "langgraphjs.subgraph_checkpointer": "none",
+        "langgraphjs.timeout": "idle"
+      },
+      "replies": {
+        "r.0.1.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.0.1.1": [
+          -2147483648
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "invoke",
+                        "params": {
+                          "call": {
+                            "args": {},
+                            "dst": "flag2",
+                            "tool": {
+                              "body": {
+                                "args": [
+                                  false
+                                ],
+                                "op": "not"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            }
+                          }
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "map",
+                    "params": {
+                      "count": "j",
+                      "index": "k"
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "map",
+                "params": {
+                  "count": "x",
+                  "index": "j"
+                },
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "result",
+                        "interceptor": "shift_int",
+                        "prompt": [
+                          "flag"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  "\"",
+                                  "e\u0301"
+                                ],
+                                "op": "eq"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  "\u200ba\n\tbe\u0301e\u0301\u4e2d\u6587e\u0301\r\n\u4e2d\u6587hello\u4e2d\u6587hello\\\u4e2d\u6587hello\u0000\u4e2d\u6587\u4e2d\u6587{\"a\": 1}\r\n\\hellonulla ba b\\\u4e2d\u6587\u001b[0m\r\ne\u0301a\n\tb{x}\u2603\u200ba b{x}{x}hello \u001b[0ma b\u0000\u0000\u4e2d\u6587\u200b\u2603\\\u2603\u4e2d\u6587{\"a\": 1}</s>e\u0301\u2603{\"a\": 1}\u0000</s>\r\ne\u0301 e\u0301 hello\u2603{x}\u2603e\u0301a bhello{x}\u0000{x}hello\u001b[0m\r\n{\"a\": 1}\u200bhelloe\u0301{x}\r\n\\hello\u001b[0m{\"a\": 1}a b\u2603\u4e2d\u6587e\u0301\" </s>\ud83d\ude00helloe\u0301</s>a b\u0000 e\u0301\u0000\u200b\\{\"a\": 1}a b\u2603\u200b\u2603\"\"\u0000{\"a\": 1}a\n\tba\n\tb\u2603</s>hello</s>a b\u001b[0mhello\"hello{\"a\": 1}a b\\\"e\u0301nulla\n\tb\"hello\u001b[0m\u200be\u0301</s>null\ud83d\ude00hello\u001b[0m\u4e2d\u6587 \ud83d\ude00\ud83d\ude00{x}a ba b{x}\\</s>\u0000\u001b[0m\r\n \u001b[0m\u001b[0m null\u4e2d\u6587\u4e2d\u6587\u200ba\n\tb\u001b[0mhello \u4e2d\u6587</s></s>a\n\tbe\u0301 \u001b[0m\u2603a b \u4e2d\u6587null\"hello\u2603\r\n{\"a\": 1}\u0000a\n\tb {x}\"\u0000\"\ud83d\ude00\u001b[0ma ba\n\tbe\u0301\ud83d\ude00\u001b[0m\u4e2d\u6587\"{\"a\": 1}\u200bhello\u001b[0m\u0000nullhello\u4e2d\u6587\u0000a be\u0301\u2603hello\"\\\\e\u0301\u2603 a b \\\u2603\ud83d\ude00\r\n\u001b[0m\"a\n\tb \u001b[0m\ud83d\ude00\r\n\u4e2d\u6587e\u0301\u0000a\n\tb</s>\ud83d\ude00{x}helloe\u0301</s>e\u0301a be\u0301\r\n\"\u4e2d\u6587\u200bhello\u2603{\"a\": 1}\r\nhello\u200b \r\n\u0000\ud83d\ude00\\\u0000 \u200be\u0301 \u200b{x}\"\r\na b{\"a\": 1}\u200b\\a b\u001b[0m \r\na\n\tba\n\tbnull\\hello{\"a\": 1}\ud83d\ude00\r\n</s>hello\u200b\r\n\u0000\r\n\u200ba b{x}helloa b\u200b\r\nhello\\a\n\tb\u2603\u001b[0m{x}\u0000</s>\r\na\n\tbhelloa b{x}hello\u0000\r\n\\null\u001b[0ma b\ud83d\ude00\u2603</s> </s>a b\u2603\r\n\u001b[0m \r\na bhello\\\u0000\ud83d\ude00\r\n\u2603 e\u0301\r\ne\u0301{x}\u0000null{x}\r\n\u4e2d\u6587\u4e2d\u6587{\"a\": 1}\u0000\u2603\u4e2d\u6587\\\u200bhello \u4e2d\u6587\u200b\u0000\"\u001b[0mhellohello{\"a\": 1}\u4e2d\u6587e\u0301\u0000null\r\n\u001b[0mnulle\u0301a\n\tb \u001b[0mhello\r\n\"  {x}{\"a\": 1} \u200b\u200be\u0301{x}\u0000null\u001b[0m\r\n\r\n\ud83d\ude00\u2603hello\u001b[0m{x}\u0000\ud83d\ude00{x}a\n\tb\u001b[0m{\"a\": 1}\r\n{x} </s>\u2603\u2603\u001b[0m\" a\n\tb \u001b[0m\u200b",
+                                  {
+                                    "var": "p0"
+                                  }
+                                ],
+                                "op": "concat"
+                              },
+                              "defaults": {},
+                              "params": {
+                                "p0": "str"
+                              }
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.0.1.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "text"
+                    },
+                    "uid": "r.0.1.1"
+                  }
+                ],
+                "op": "sequence",
+                "params": {},
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "parallel",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "add",
+                    "params": {
+                      "delta": 1,
+                      "field": "x"
+                    },
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "map",
+                "params": {
+                  "count": "x",
+                  "index": "i"
+                },
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "map",
+            "params": {
+              "count": "x",
+              "index": "k"
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "x": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "x": "int"
+    },
+    "memory": {
+      "reads": [],
+      "writes": []
+    },
+    "outputs": {
+      "flag2": "bool",
+      "result": "str",
+      "text": "int",
+      "x": "int"
+    },
+    "raises": []
+  },
+  "contract_violations": [],
+  "crashes": [
+    "langgraphjs"
+  ],
+  "final_schema": {
+    "flag": "bool",
+    "flag2": "bool",
+    "result": "str",
+    "text": "int",
+    "x": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "langgraphjs": {
+      "config": {
+        "langgraphjs.agent": "react",
+        "langgraphjs.answers": null,
+        "langgraphjs.api": "stream_events_v2",
+        "langgraphjs.authoring": "functional",
+        "langgraphjs.breakpoints": "none",
+        "langgraphjs.cache": true,
+        "langgraphjs.cache_key": "reads",
+        "langgraphjs.checkpointer": true,
+        "langgraphjs.collector": null,
+        "langgraphjs.defer": null,
+        "langgraphjs.durability": "async",
+        "langgraphjs.interrupts": "state",
+        "langgraphjs.max_concurrency": 4,
+        "langgraphjs.model_stream": false,
+        "langgraphjs.reset": null,
+        "langgraphjs.resume": "restore",
+        "langgraphjs.routing": null,
+        "langgraphjs.saver": "sqlite",
+        "langgraphjs.schedule": "perturbed",
+        "langgraphjs.step_timeout": 3600,
+        "langgraphjs.storage": "slow",
+        "langgraphjs.stream_modes": null,
+        "langgraphjs.subgraph_checkpointer": null,
+        "langgraphjs.timeout": "idle"
+      },
+      "earlier": [],
+      "effects": [],
+      "error": {
+        "exception": "agentsmith.backends.langgraphjs.bridge.JsError.Error",
+        "frames": [
+          [
+            "agentsmith/backends/langgraphjs/runtime.py",
+            "execute",
+            380
+          ],
+          [
+            "agentsmith/backends/langgraphjs/runtime.py",
+            "invoke",
+            370
+          ],
+          [
+            "agentsmith/backends/langgraphjs/runtime.py",
+            "call",
+            313
+          ],
+          [
+            "agentsmith/backends/langgraphjs/bridge.py",
+            "call",
+            102
+          ]
+        ],
+        "message": "Error: BUG: multiple returns found for task r_0_0_0_0_node__75b28076-ee87-5cb9-8647-6be734349002"
+      },
+      "failed_call": 2,
+      "heap": [],
+      "outputs": [
+        {
+          "flag": false,
+          "flag2": false,
+          "result": "[false]",
+          "text": -2147483648,
+          "x": 2
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "result": "[false]",
+          "text": -2147483648,
+          "x": 126
+        }
+      ],
+      "replies": {
+        "r.0.1.0": 3,
+        "r.0.1.1": 2
+      },
+      "status": "unexpected_exception",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [],
+    "outputs": [
+      {
+        "flag": false,
+        "flag2": false,
+        "result": "[false]",
+        "text": -2147483648,
+        "x": 2
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "result": "[false]",
+        "text": -2147483648,
+        "x": 126
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "result": "[false]",
+        "text": -2147483648,
+        "x": 756
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "result": "[false]",
+        "text": -2147483648,
+        "x": 126
+      },
+      {
+        "flag": false,
+        "flag2": true,
+        "result": "[false]",
+        "text": -2147483648,
+        "x": 126
+      }
+    ],
+    "replies": {
+      "r.0.1.0": 5,
+      "r.0.1.1": 5
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "langgraphjs": "termination_mismatch"
+  },
+  "verdict": "crash",
+  "versions": {
+    "langgraphjs": "1.5.3"
+  }
+}

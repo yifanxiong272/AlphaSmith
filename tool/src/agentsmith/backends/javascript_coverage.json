@@ -1,0 +1,16 @@
+{
+  "langgraphjs": {
+    "packages": ["@langchain/langgraph", "@langchain/langgraph-checkpoint", "@langchain/langgraph-checkpoint-sqlite", "@langchain/core"],
+    "scopes": {
+      "langgraphjs.langgraph": ["@langchain/langgraph/", "@langchain/langgraph-checkpoint/", "@langchain/langgraph-checkpoint-sqlite/"],
+      "langgraphjs.core": ["@langchain/core/"]
+    }
+  },
+  "mastra": {
+    "packages": ["@mastra/core", "@mastra/libsql"],
+    "scopes": {
+      "mastra.core": ["@mastra/core/"],
+      "mastra.libsql": ["@mastra/libsql/"]
+    }
+  }
+}

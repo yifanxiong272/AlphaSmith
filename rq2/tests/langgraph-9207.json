@@ -1,0 +1,339 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "flag2": false,
+          "text": "{x}",
+          "text2": "\r\n \u200ba bnull\\ \u2603\u2603\u001b[0mhellonull{\"a\": 1}a\n\tb\u001b[0m\u2603\u2603\"\u4e2d\u6587helloa\n\tbe\u0301a\n\tbhello\u200ba b null\u001b[0m\u200b\u200be\u0301hello\u0000\"\u200be\u0301e\u0301\u001b[0m\u4e2d\u6587\u200b\\\ud83d\ude00{x}\u200ba\n\tb \u001b[0m</s></s>\r\n\\\u2603</s>helloa\n\tb\ud83d\ude00 \ud83d\ude00a\n\tbhello\u001b[0me\u0301null\u200b\u001b[0mnull{x}{\"a\": 1}</s>\ud83d\ude00\"\u001b[0m\\\u001b[0m\u2603\u0000hello{x}a b{x}\"\u0000\\</s>{x}e\u0301\"\ud83d\ude00hello\u4e2d\u6587a\n\tb\"\"\\hello\r\na b\u0000e\u0301\r\ne\u0301\u4e2d\u6587 \u0000\ud83d\ude00\ud83d\ude00\u4e2d\u6587\u4e2d\u6587\\\"helloa b\r\n\u001b[0m\"a\n\tba b\ud83d\ude00{\"a\": 1}\u4e2d\u6587e\u0301{\"a\": 1}\u200b\u001b[0m\\</s>\u0000hello{x}\\\ud83d\ude00e\u0301\\a\n\tb\u2603</s>\u2603hello\u2603\u2603\"\ud83d\ude00{x}\"\u001b[0m\u0000\u0000\u4e2d\u6587{\"a\": 1}helloa\n\tb\u0000helloe\u0301\u2603\"\ud83d\ude00a b\u001b[0ma be\u0301\\\u001b[0m\r\ne\u0301\ud83d\ude00\u2603\u0000\"\u200b\\{\"a\": 1}\u4e2d\u6587\\e\u0301e\u0301hellohelloa\n\tb\r\n</s>{x}a b\u0000\\\u001b[0m\u2603\u4e2d\u6587\u0000a\n\tb{\"a\": 1}\u2603\u200bhello\u0000a\n\tba\n\tbnull\u0000\u2603a bhello  \u001b[0ma b</s>null\u001b[0ma b\u001b[0m\u0000 \u001b[0me\u0301\u4e2d\u6587\u4e2d\u6587 \u200b\r\ne\u0301\u4e2d\u6587hello\u4e2d\u6587e\u0301\r\n a bnull",
+          "x": 0,
+          "x2": -9007199254740993
+        },
+        {
+          "flag": true,
+          "flag2": false,
+          "text": "{x}",
+          "text2": "\r\n \u200ba bnull\\ \u2603\u2603\u001b[0mhellonull{\"a\": 1}a\n\tb\u001b[0m\u2603\u2603\"\u4e2d\u6587helloa\n\tbe\u0301a\n\tbhello\u200ba b null\u001b[0m\u200b\u200be\u0301hello\u0000\"\u200be\u0301e\u0301\u001b[0m\u4e2d\u6587\u200b\\\ud83d\ude00{x}\u200ba\n\tb \u001b[0m</s></s>\r\n\\\u2603</s>helloa\n\tb\ud83d\ude00 \ud83d\ude00a\n\tbhello\u001b[0me\u0301null\u200b\u001b[0mnull{x}{\"a\": 1}</s>\ud83d\ude00\"\u001b[0m\\\u001b[0m\u2603\u0000hello{x}a b{x}\"\u0000\\</s>{x}e\u0301\"\ud83d\ude00hello\u4e2d\u6587a\n\tb\"\"\\hello\r\na b\u0000e\u0301\r\ne\u0301\u4e2d\u6587 \u0000\ud83d\ude00\ud83d\ude00\u4e2d\u6587\u4e2d\u6587\\\"helloa b\r\n\u001b[0m\"a\n\tba b\ud83d\ude00{\"a\": 1}\u4e2d\u6587e\u0301{\"a\": 1}\u200b\u001b[0m\\</s>\u0000hello{x}\\\ud83d\ude00e\u0301\\a\n\tb\u2603</s>\u2603hello\u2603\u2603\"\ud83d\ude00{x}\"\u001b[0m\u0000\u0000\u4e2d\u6587{\"a\": 1}helloa\n\tb\u0000helloe\u0301\u2603\"\ud83d\ude00a b\u001b[0ma be\u0301\\\u001b[0m\r\ne\u0301\ud83d\ude00\u2603\u0000\"\u200b\\{\"a\": 1}\u4e2d\u6587\\e\u0301e\u0301hellohelloa\n\tb\r\n</s>{x}a b\u0000\\\u001b[0m\u2603\u4e2d\u6587\u0000a\n\tb{\"a\": 1}\u2603\u200bhello\u0000a\n\tba\n\tbnull\u0000\u2603a bhello  \u001b[0ma b</s>null\u001b[0ma b\u001b[0m\u0000 \u001b[0me\u0301\u4e2d\u6587\u4e2d\u6587 \u200b\r\ne\u0301\u4e2d\u6587hello\u4e2d\u6587e\u0301\r\n a bnull",
+          "x": 0,
+          "x2": -9007199254740993
+        },
+        {
+          "flag": true,
+          "flag2": true,
+          "text": "\r\n",
+          "text2": "\u2603",
+          "x": -9223372036854775808,
+          "x2": 21
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "text": "\\",
+          "text2": "",
+          "x": -3,
+          "x2": -9007199254740993
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "text": "\\",
+          "text2": "",
+          "x": -3,
+          "x2": -9007199254740993
+        }
+      ],
+      "config": {
+        "langgraph.agent": "graph",
+        "langgraph.answers": "one",
+        "langgraph.api": "astream_events",
+        "langgraph.authoring": "graph",
+        "langgraph.breakpoints": "none",
+        "langgraph.cache": false,
+        "langgraph.checkpoint": "thread",
+        "langgraph.checkpointer": true,
+        "langgraph.collector": "reducer",
+        "langgraph.defer": true,
+        "langgraph.durability": "sync",
+        "langgraph.interrupts": "state",
+        "langgraph.lowering": "structured",
+        "langgraph.max_concurrency": null,
+        "langgraph.model_stream": true,
+        "langgraph.reset": "none",
+        "langgraph.resume": "live",
+        "langgraph.routing": "command",
+        "langgraph.saver": "sqlite",
+        "langgraph.schedule": "perturbed",
+        "langgraph.serde": "default",
+        "langgraph.step_timeout": null,
+        "langgraph.storage": "slow",
+        "langgraph.stream_modes": "values",
+        "langgraph.subgraph_checkpointer": "inherit",
+        "langgraph.timeout": null,
+        "langgraph.tool_approval": "per_call",
+        "langgraph.version": "v1"
+      },
+      "replies": {
+        "r.0": [
+          {
+            "answer": [
+              {
+                "field": "text"
+              },
+              {
+                "field": "text"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "field": "x2"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "field": "x2"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": "\"",
+                    "p1": "\\"
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": "\r\n",
+                    "p1": "\r\n"
+                  },
+                  "id": "c1",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "text",
+                "interceptor": "zero",
+                "prompt": [
+                  "text",
+                  "x2"
+                ],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          {
+                            "var": "p0"
+                          },
+                          {
+                            "var": "p1"
+                          }
+                        ],
+                        "op": "concat"
+                      },
+                      "defaults": {
+                        "p0": "\u200b",
+                        "p1": "\""
+                      },
+                      "params": {
+                        "p0": "str",
+                        "p1": "str"
+                      }
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          4611686018427387904,
+                          31
+                        ],
+                        "op": "lt"
+                      },
+                      "defaults": {},
+                      "params": {}
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [],
+                                "op": "fail",
+                                "params": {
+                                  "field": "x2",
+                                  "predicate": "flag2"
+                                },
+                                "uid": "r.1.0.0.0.0.0"
+                              }
+                            ],
+                            "op": "retry",
+                            "params": {
+                              "attempts": 1
+                            },
+                            "uid": "r.1.0.0.0.0"
+                          },
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "children": [
+                                      {
+                                        "children": [
+                                          {
+                                            "children": [],
+                                            "op": "fail",
+                                            "params": {
+                                              "field": "x",
+                                              "predicate": "flag2"
+                                            },
+                                            "uid": "r.1.0.0.0.1.0.0.0.0"
+                                          }
+                                        ],
+                                        "op": "retry",
+                                        "params": {
+                                          "attempts": 2
+                                        },
+                                        "uid": "r.1.0.0.0.1.0.0.0"
+                                      }
+                                    ],
+                                    "op": "retry",
+                                    "params": {
+                                      "attempts": 1
+                                    },
+                                    "uid": "r.1.0.0.0.1.0.0"
+                                  }
+                                ],
+                                "op": "retry",
+                                "params": {
+                                  "attempts": 2
+                                },
+                                "uid": "r.1.0.0.0.1.0"
+                              }
+                            ],
+                            "op": "retry",
+                            "params": {
+                              "attempts": 1
+                            },
+                            "uid": "r.1.0.0.0.1"
+                          }
+                        ],
+                        "op": "recover",
+                        "params": {},
+                        "uid": "r.1.0.0.0"
+                      }
+                    ],
+                    "op": "retry",
+                    "params": {
+                      "attempts": 2
+                    },
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "retry",
+                "params": {
+                  "attempts": 2
+                },
+                "uid": "r.1.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "fail",
+                    "params": {
+                      "field": "x",
+                      "predicate": "flag2"
+                    },
+                    "uid": "r.1.1.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "put",
+                    "params": {
+                      "key": "a",
+                      "namespace": "other",
+                      "src": "flag"
+                    },
+                    "uid": "r.1.1.1"
+                  }
+                ],
+                "op": "recover",
+                "params": {},
+                "uid": "r.1.1"
+              }
+            ],
+            "op": "recover",
+            "params": {},
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  },
+  "draw": 2,
+  "index": 11277,
+  "known_stall": null,
+  "position": "before"
+}

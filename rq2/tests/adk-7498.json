@@ -1,0 +1,328 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "text": "{x}",
+          "text2": "\u001b[0m",
+          "x": -3,
+          "x2": 3,
+          "x3": -2147483648
+        }
+      ],
+      "config": {
+        "adk.agent_callbacks": true,
+        "adk.answers": "all",
+        "adk.api": "sync",
+        "adk.authoring": "graph",
+        "adk.binding": "state",
+        "adk.concurrency": null,
+        "adk.emit": "context",
+        "adk.functions": "generator",
+        "adk.heap": "state",
+        "adk.interrupt_ids": "reused",
+        "adk.model_stream": true,
+        "adk.output_key": true,
+        "adk.plugin": true,
+        "adk.request": "rerun",
+        "adk.resume": "live",
+        "adk.retry": "node",
+        "adk.retry_delay": "backoff",
+        "adk.schedule": "as-is",
+        "adk.scope": "app",
+        "adk.sessions": "memory",
+        "adk.storage": "slow",
+        "adk.timeout": 3600.0,
+        "adk.tool_approval": true,
+        "adk.tool_threads": 4
+      },
+      "replies": {
+        "r.0.1.0": [
+          {
+            "answer": [
+              {
+                "call": "c2"
+              },
+              {
+                "field": "text"
+              },
+              {
+                "field": "text"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "add",
+                        "params": {
+                          "delta": 5,
+                          "field": "x3"
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "map",
+                    "params": {
+                      "count": "x",
+                      "index": "k"
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "map",
+                "params": {
+                  "count": "x3",
+                  "index": "i"
+                },
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "text2",
+                        "interceptor": "shift_int",
+                        "prompt": [
+                          "text",
+                          "x"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  },
+                                  17
+                                ],
+                                "op": "lt"
+                              },
+                              "defaults": {
+                                "p0": -1
+                              },
+                              "params": {
+                                "p0": "int"
+                              }
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  "e\u0301"
+                                ],
+                                "op": "length"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "loop",
+                "params": {
+                  "count": 1,
+                  "predicate": "flag"
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "parallel",
+            "params": {},
+            "uid": "r.0"
+          }
+        ],
+        "op": "repeat",
+        "params": {
+          "count": 2
+        },
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int",
+        "x2": "int",
+        "x3": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "text": "str",
+      "text2": "str",
+      "x": "int",
+      "x3": "int"
+    },
+    "memory": {
+      "reads": [],
+      "writes": []
+    },
+    "outputs": {
+      "text2": "str",
+      "x3": "int"
+    },
+    "raises": []
+  },
+  "contract_violations": [
+    "adk"
+  ],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "text": "str",
+    "text2": "str",
+    "x": "int",
+    "x2": "int",
+    "x3": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "adk": {
+      "config": {
+        "adk.agent_callbacks": true,
+        "adk.answers": "all",
+        "adk.api": "sync",
+        "adk.authoring": "graph",
+        "adk.binding": "state",
+        "adk.concurrency": null,
+        "adk.emit": "context",
+        "adk.functions": "generator",
+        "adk.heap": null,
+        "adk.interrupt_ids": null,
+        "adk.model_stream": true,
+        "adk.output_key": true,
+        "adk.plugin": true,
+        "adk.request": null,
+        "adk.resume": "live",
+        "adk.retry": null,
+        "adk.retry_delay": null,
+        "adk.schedule": "as-is",
+        "adk.scope": null,
+        "adk.sessions": "memory",
+        "adk.storage": "slow",
+        "adk.timeout": 3600.0,
+        "adk.tool_approval": true,
+        "adk.tool_threads": 4
+      },
+      "earlier": [],
+      "effects": [],
+      "error": {
+        "exception": "agentsmith.contracts.SchemaViolation",
+        "frames": [
+          [
+            "google/adk/workflow/_function_node.py",
+            "_run_impl",
+            853
+          ],
+          [
+            "google/adk/workflow/_function_node.py",
+            "_invoke_callable",
+            242
+          ],
+          [
+            "agentsmith/backends/adk/lowering.py",
+            "merge",
+            193
+          ],
+          [
+            "agentsmith/backends/native.py",
+            "joined",
+            105
+          ]
+        ],
+        "message": "r.0: branches disagree on fields neither writes"
+      },
+      "failed_call": 0,
+      "heap": [],
+      "outputs": [],
+      "replies": {},
+      "status": "schema_violation",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [],
+    "outputs": [
+      {
+        "flag": false,
+        "text": "{x}",
+        "text2": "\u001b[0m",
+        "x": -3,
+        "x2": 3,
+        "x3": 0
+      }
+    ],
+    "replies": {},
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "adk": "termination_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "adk": "2.12.0"
+  }
+}

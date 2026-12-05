@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentsmith"
+version = "0"  # Research prototype; not released or versioned.
+description = "Executable workflow specifications with reference and framework differential testing"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain-core==1.7.3",
+  "langgraph==1.2.18",
+  "langchain==1.4.7",  # create_agent, the langgraph.agent option's alternative agent loop.
+  "langgraph-checkpoint-sqlite==3.1.2",  # SqliteSaver, the langgraph.saver option's durable checkpointer.
+  "pydantic==2.12.5",  # CrewAI supports pydantic below 2.13.
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+measurement = ["coverage==7.16.2"]
+microsoft = ["agent-framework-core==1.23.0"]
+adk = ["google-adk==2.13.0", "sqlalchemy[asyncio]==2.1.6"]
+llamaindex = ["llama-index-workflows==2.26.1", "llama-index-core==0.14.25"]
+crewai = ["crewai==1.15.28"]  # Locked apart, in requirements-crewai.lock, not to move the other frameworks' dependencies.
+
+[project.scripts]
+agentsmith = "agentsmith.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentsmith"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["requires(*projects): frameworks needed by a test with no project parameter"]

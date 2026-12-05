@@ -1,0 +1,358 @@
+{
+  "of": "tests/langgraphjs-3150.json",
+  "of_sha256": "20798779b82058728668612d2422be142104f8b0e0430d329579618698bbd59d",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "flag2": false,
+          "flag3": false,
+          "text": "a\n\tb</s>中文é😀{x}\u0000a\n\tb{\"a\": 1}中文\r\n\"\u0000\\{\"a\": 1}{x}\u0000\r\n中文\u0000\\a\n\tbnull\r\né☃</s>a b​\r\n☃\r\n \u0000\"☃é\\a\n\tbhello☃中文</s>\u001b[0m{x}☃ a b\"\u001b[0m中文中文​\u001b[0m{\"a\": 1}中文null☃\u0000\u001b[0m{x}helloa bé中文☃hello{x}\"\\</s>{x}a\n\tb\"☃hello\u001b[0m\\{x}a\n\tba\n\tb中文null\"null😀\u0000{\"a\": 1}\r\n</s>​☃é\"​☃\"</s>\u0000</s>null\\a bhello\r\n​</s>​a b​中文中文\r\n</s>\r\nnull{\"a\": 1}😀\r\n😀nullnullé\u0000😀a\n\tba b\\​</s></s>😀\u001b[0mhello\\😀\"中文\u0000\\",
+          "text2": "\r\nhello\u0000😀null☃​éhello{\"a\": 1} hello 中文{x}a b☃☃\r\n\"a\n\tbhello{\"a\": 1}\u001b[0m\u001b[0m\r\n ☃☃☃ \r\n\\\"\r\n </s>null​a\n\tba\n\tb</s>\u0000hellohello \\ a b中文中文a\n\tb\r\n\\\r\n\u001b[0m😀</s>a\n\tb\r\n​​é{x}\u0000\r\n \u0000a\n\tb☃hello😀\"</s>\r\nhello\u001b[0m{\"a\": 1}中文\u0000a\n\tb中文a\n\tb☃\u0000{\"a\": 1}helloa\n\tb\"\\ 中文\r\n😀\u0000 é</s>a\n\tbnull\u0000\"😀\r\nhello☃é</s> 中文a\n\tbhello\u001b[0m☃\u001b[0mnull ​a\n\tb nulléhello\u001b[0m\"</s>\u001b[0mhello☃中文a\n\tb☃☃a\n\tb  中文☃\r\nhellonull ☃a\n\tba\n\tb☃\u001b[0m \u0000\\{\"a\": 1}\\ \u001b[0m😀\\hello中文\u001b[0mnull\\ ​\u001b[0m\"\r\n😀a\n\tbnull \u001b[0m中文\r\n\"hellohello 中文\u001b[0m😀\\\u001b[0ma\n\tbnull中文\u001b[0ma\n\tb☃{x}</s>☃</s>{\"a\": 1}\r\n</s>\\\r\n \u0000null{x}a b</s>​\"{\"a\": 1}é​☃\u0000\r\n{x}hello☃a\n\tb​​☃\\ \r\n 😀😀hello \r\n</s></s>\u001b[0m☃a b​",
+          "x": 1,
+          "x2": 2147483647,
+          "x3": 2
+        },
+        {
+          "flag": true,
+          "flag2": false,
+          "flag3": true,
+          "text": "{\"a\": 1}",
+          "text2": "中文\\\u0000\u001b[0m​helloé\r\n\u0000a\n\tb\u001b[0m\u0000\u0000\u0000中文\u0000null\u0000\u0000​a\n\tbhello中文☃😀☃</s>😀a\n\tb \\​a\n\tb{x}\r\né\r\na\n\tb\u0000a\n\tb{x}😀中文☃\u0000\r\né\u001b[0m{\"a\": 1}​a b{x}hello😀{x}a b a b</s>nulla b\r\n中文helloa b😀\u0000\"\"☃</s>\u001b[0m\u0000a b\\null 😀hello 中文</s>\u001b[0ma b{x}😀é{\"a\": 1}😀\\\"</s>{\"a\": 1}</s>{x}\\a ba b{x}☃{x}\u0000\u001b[0m\u0000😀中文\\😀a\n\tb\u001b[0m\u001b[0m​a b{x}中文\"😀\u001b[0m\\☃😀\\ a\n\tb\r\nnull\u0000{\"a\": 1}\u001b[0m\u001b[0mnull​中文a ba\n\tbé\u001b[0m\r\n\u0000hello😀 ☃中文null😀​😀​\u001b[0mhello\\☃\r\n\u001b[0m\\\"\"é \"{\"a\": 1}</s>\u001b[0m{x}\"a\n\tb\u0000\r\n\u0000\r\n\r\n😀😀a\n\tba\n\tbé​\"a b中文\\{x}\r\n{x}a béa\n\tba b\u0000\\​☃😀☃☃\u001b[0m☃null</s>😀\"\u0000 a b☃hello中文nulla ba b☃helloé\\ a\n\tb{\"a\": 1}{x} \u0000hellonull​​a\n\tb\u001b[0m</s>\u001b[0ma\n\tb</s>a b\\\u001b[0m{\"a\": 1}\r\n☃\u001b[0ma b\u001b[0m{\"a\": 1}\u0000\"😀helloa\n\tb{x}\u0000é</s>énull\r\n\u0000hello\u0000é\u001b[0mhello​null\u0000\"é​ \u0000 a b\u001b[0ma\n\tbéa b😀​a\n\tbhello中文a\n\tb\\a b\u001b[0mhello\"éhello\u0000\u001b[0mnull\r\n😀\u0000 \u0000null😀​\u001b[0m☃☃\u0000null😀hello{\"a\": 1}\\a b{\"a\": 1}</s>​a bnullhello</s>hellohello​hello {x}a\n\tb\r\n</s>a b中文hello{\"a\": 1}☃\u001b[0m \r\n ééhelloa\n\tb\u001b[0ma bnull😀</s></s>hello\r\né☃\r\n\u0000\u001b[0mhello</s>a\n\tb​a b\u001b[0m\r\na\n\tb\r\néé </s>{x} \r\na\n\tbhello\"\"​\u001b[0m\u0000</s>☃\u0000{\"a\": 1}</s>😀 😀\u001b[0m😀{x}null\r\nnullnull​a\n\tb​é中文\"中文null\u001b[0m</s>\u0000 hello{x}\r\n☃éa\n\tb\u001b[0m\u0000hello{\"a\": 1}a\n\tb中文\u0000☃</s>{x}null中文☃\u0000\u001b[0m</s>a\n\tbnulla\n\tb</s>{\"a\": 1}a\n\tb a b😀</s>☃a\n\tb​ \\a\n\tb\r\n{\"a\": 1}hello😀☃\"{x}a b中文</s>\r\na\n\tb \u001b[0m{\"a\": 1}\\\u001b[0m☃😀a\n\tbhello\u0000{\"a\": 1}\"énulla\n\tb</s>{\"a\": 1}中文hello\u0000",
+          "x": 88,
+          "x2": -2,
+          "x3": 0
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "flag3": false,
+          "text": "{\"a\": 1}",
+          "text2": "\u0000",
+          "x": 3,
+          "x2": -9007199254740991,
+          "x3": -1
+        },
+        {
+          "flag": true,
+          "flag2": true,
+          "flag3": false,
+          "text": "😀é \u0000​null中文\r\n☃​\\中文a\n\tba b\u001b[0m☃hello\u0000é\r\n{\"a\": 1}</s>a\n\tb\u0000\\{x}{\"a\": 1}a b\\\r\n\u0000​hello😀é中文{x}{\"a\": 1}\u0000</s>null\"a\n\tb\u001b[0m​helloéhello\u001b[0m\\{\"a\": 1}\\😀a\n\tb{\"a\": 1}\\\"\u0000hello</s>{x}☃\"\r\n ​ \u0000\u0000中文\r\n\u001b[0m{\"a\": 1}a\n\tbhello{x}</s>\u0000中文null☃\r\n\u001b[0mnullnulla\n\tbé\"\r\n\"a b\u0000é\"\u001b[0m</s>\u001b[0m\u0000中文é​a b中文a b​\u001b[0m{x}☃\u0000\"hello☃{x}</s>a\n\tb\u001b[0m</s>​null\r\n​😀\"nulléa\n\tb{x}é{x} a\n\tb​☃😀\r\n\r\n\\ \r\n</s>é 中文 éa\n\tb中文{x}hello\\\\\r\na\n\tb{\"a\": 1}​é{x}\r\n{\"a\": 1}\r\n\"a\n\tbnullé\r\n{x}{\"a\": 1}a\n\tb{\"a\": 1}\\中文helloa\n\tb\"a ba\n\tb​\u0000\\😀😀</s>null\"a bhello \r\na\n\tba ba b​\r\nhelloa\n\tb\"😀\u0000{\"a\": 1}{x}</s>hello \u0000é",
+          "text2": "\r\n",
+          "x": -11,
+          "x2": 9007199254740991,
+          "x3": 2147483647
+        },
+        {
+          "flag": true,
+          "flag2": false,
+          "flag3": false,
+          "text": "a\n\tb</s>中文é😀{x}\u0000a\n\tb{\"a\": 1}中文\r\n\"\u0000\\{\"a\": 1}{x}\u0000\r\n中文\u0000\\a\n\tbnull\r\né☃</s>a b​\r\n☃\r\n \u0000\"☃é\\a\n\tbhello☃中文</s>\u001b[0m{x}☃ a b\"\u001b[0m中文中文​\u001b[0m{\"a\": 1}中文null☃\u0000\u001b[0m{x}helloa bé中文☃hello{x}\"\\</s>{x}a\n\tb\"☃hello\u001b[0m\\{x}a\n\tba\n\tb中文null\"null😀\u0000{\"a\": 1}\r\n</s>​☃é\"​☃\"</s>\u0000</s>null\\a bhello\r\n​</s>​a b​中文中文\r\n</s>\r\nnull{\"a\": 1}😀\r\n😀nullnullé\u0000😀a\n\tba b\\​</s></s>😀\u001b[0mhello\\😀\"中文\u0000\\",
+          "text2": "\r\nhello\u0000😀null☃​éhello{\"a\": 1} hello 中文{x}a b☃☃\r\n\"a\n\tbhello{\"a\": 1}\u001b[0m\u001b[0m\r\n ☃☃☃ \r\n\\\"\r\n </s>null​a\n\tba\n\tb</s>\u0000hellohello \\ a b中文中文a\n\tb\r\n\\\r\n\u001b[0m😀</s>a\n\tb\r\n​​é{x}\u0000\r\n \u0000a\n\tb☃hello😀\"</s>\r\nhello\u001b[0m{\"a\": 1}中文\u0000a\n\tb中文a\n\tb☃\u0000{\"a\": 1}helloa\n\tb\"\\ 中文\r\n😀\u0000 é</s>a\n\tbnull\u0000\"😀\r\nhello☃é</s> 中文a\n\tbhello\u001b[0m☃\u001b[0mnull ​a\n\tb nulléhello\u001b[0m\"</s>\u001b[0mhello☃中文a\n\tb☃☃a\n\tb  中文☃\r\nhellonull ☃a\n\tba\n\tb☃\u001b[0m \u0000\\{\"a\": 1}\\ \u001b[0m😀\\hello中文\u001b[0mnull\\ ​\u001b[0m\"\r\n😀a\n\tbnull \u001b[0m中文\r\n\"hellohello 中文\u001b[0m😀\\\u001b[0ma\n\tbnull中文\u001b[0ma\n\tb☃{x}</s>☃</s>{\"a\": 1}\r\n</s>\\\r\n \u0000null{x}a b</s>​\"{\"a\": 1}é​☃\u0000\r\n{x}hello☃a\n\tb​​☃\\ \r\n 😀😀hello \r\n</s></s>\u001b[0m☃a b​",
+          "x": 1,
+          "x2": 2147483647,
+          "x3": 2
+        }
+      ],
+      "config": {
+        "langgraphjs.agent": "react",
+        "langgraphjs.answers": "one",
+        "langgraphjs.api": "stream_events_v2",
+        "langgraphjs.authoring": "graph",
+        "langgraphjs.breakpoints": "after",
+        "langgraphjs.cache": false,
+        "langgraphjs.cache_key": "reads",
+        "langgraphjs.checkpointer": true,
+        "langgraphjs.collector": "delta",
+        "langgraphjs.defer": true,
+        "langgraphjs.durability": "exit",
+        "langgraphjs.interrupts": "state",
+        "langgraphjs.max_concurrency": null,
+        "langgraphjs.model_stream": true,
+        "langgraphjs.reset": "overwrite",
+        "langgraphjs.resume": "restore",
+        "langgraphjs.routing": "edges",
+        "langgraphjs.saver": "sqlite",
+        "langgraphjs.schedule": "as-is",
+        "langgraphjs.step_timeout": 3600,
+        "langgraphjs.storage": "slow",
+        "langgraphjs.stream_modes": "values",
+        "langgraphjs.subgraph_checkpointer": "per-thread",
+        "langgraphjs.timeout": null
+      },
+      "replies": {
+        "r.0.0.0": [
+          true,
+          false,
+          true
+        ],
+        "r.0.1.0.0.0.0": [
+          -68,
+          -2147483648
+        ],
+        "r.0.1.0.0.1": [
+          {
+            "answer": [],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "field": "flag"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.0.1.1.0.1": [
+          31,
+          -45
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "flaky",
+                    "params": {
+                      "field": "x2"
+                    },
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "assign",
+                    "params": {
+                      "dst": "size",
+                      "value": 0
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [],
+                                "op": "request",
+                                "params": {
+                                  "dst": "slot"
+                                },
+                                "uid": "r.0.1.0.0.0.0"
+                              }
+                            ],
+                            "op": "repeat",
+                            "params": {
+                              "count": 3
+                            },
+                            "uid": "r.0.1.0.0.0"
+                          },
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "result",
+                                "interceptor": "shift_int",
+                                "prompt": [
+                                  "flag",
+                                  "flag2"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          },
+                                          "☃"
+                                        ],
+                                        "op": "concat"
+                                      },
+                                      "defaults": {
+                                        "p0": ""
+                                      },
+                                      "params": {
+                                        "p0": "str"
+                                      }
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          2147483647
+                                        ],
+                                        "op": "guard"
+                                      },
+                                      "defaults": {},
+                                      "params": {}
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.0.1.0.0.1"
+                          }
+                        ],
+                        "op": "parallel",
+                        "params": {},
+                        "uid": "r.0.1.0.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 2
+                    },
+                    "uid": "r.0.1.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "length",
+                            "params": {
+                              "dst": "label",
+                              "src": "result"
+                            },
+                            "uid": "r.0.1.1.0.0"
+                          },
+                          {
+                            "children": [],
+                            "op": "request",
+                            "params": {
+                              "dst": "y"
+                            },
+                            "uid": "r.0.1.1.0.1"
+                          }
+                        ],
+                        "op": "parallel",
+                        "params": {},
+                        "uid": "r.0.1.1.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "add",
+                        "params": {
+                          "delta": 0,
+                          "field": "x2"
+                        },
+                        "uid": "r.0.1.1.1"
+                      }
+                    ],
+                    "op": "sequence",
+                    "params": {},
+                    "uid": "r.0.1.1"
+                  }
+                ],
+                "op": "sequence",
+                "params": {},
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          }
+        ],
+        "op": "retry",
+        "params": {
+          "attempts": 2
+        },
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "flag3": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int",
+        "x2": "int",
+        "x3": "int"
+      }
+    }
+  }
+}

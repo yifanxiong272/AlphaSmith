@@ -1,0 +1,61 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": true,
+        "x": 3,
+        "x2": 1
+      }
+    ],
+    "config": {
+      "microsoft.authoring": "functional",
+      "microsoft.schedule": "perturbed"
+    },
+    "replies": {
+      "r.1": [
+        5
+      ]
+    }
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "op": "fail",
+              "params": {
+                "field": "x2",
+                "predicate": "flag"
+              },
+              "uid": "r.0.0"
+            }
+          ],
+          "op": "map",
+          "params": {
+            "count": "x",
+            "index": "j"
+          },
+          "uid": "r.0"
+        },
+        {
+          "children": [],
+          "op": "request",
+          "params": {
+            "dst": "x2"
+          },
+          "uid": "r.1"
+        }
+      ],
+      "op": "recover",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "x": "int",
+      "x2": "int"
+    }
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "text": "null",
+          "x": 0
+        }
+      ],
+      "config": {
+        "microsoft.authoring": "graph",
+        "microsoft.checkpoint": "file",
+        "microsoft.heap": "state",
+        "microsoft.identity": "explicit",
+        "microsoft.middleware": true,
+        "microsoft.model_stream": false,
+        "microsoft.outputs": "designated",
+        "microsoft.provider": false,
+        "microsoft.requests": "propagate",
+        "microsoft.resume": "restore-in-place",
+        "microsoft.routing": "switch-case",
+        "microsoft.schedule": "perturbed",
+        "microsoft.session": "fresh",
+        "microsoft.storage": "as-is",
+        "microsoft.stream": false,
+        "microsoft.surface": "workflow",
+        "microsoft.tool_approval": "auto",
+        "microsoft.tool_arguments": "model"
+      },
+      "replies": {
+        "r.0.0": [
+          1
+        ],
+        "r.0.1.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "field": "text"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "field": "text"
+              },
+              {
+                "field": "x"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.0.1.1": [
+          -71,
+          4611686018427387904
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "op": "request",
+                "params": {
+                  "dst": "x3"
+                },
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "model",
+                        "params": {
+                          "agent": {
+                            "dst": "slot",
+                            "interceptor": "shift_int",
+                            "prompt": [
+                              "text",
+                              "x"
+                            ],
+                            "tools": [
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      -66
+                                    ],
+                                    "op": "guard"
+                                  },
+                                  "defaults": {},
+                                  "params": {}
+                                },
+                                "name": "t0"
+                              },
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      9223372036854775807
+                                    ],
+                                    "op": "render"
+                                  },
+                                  "defaults": {},
+                                  "params": {}
+                                },
+                                "name": "t1"
+                              }
+                            ]
+                          }
+                        },
+                        "uid": "r.0.1.0.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 3
+                    },
+                    "uid": "r.0.1.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "x"
+                    },
+                    "uid": "r.0.1.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "parallel",
+            "params": {},
+            "uid": "r.0"
+          }
+        ],
+        "op": "subgraph",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "x": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "text": "str",
+      "x": "int"
+    },
+    "memory": {
+      "reads": [],
+      "writes": []
+    },
+    "outputs": {
+      "slot": "str",
+      "x": "int",
+      "x3": "int"
+    },
+    "raises": []
+  },
+  "contract_violations": [
+    "microsoft-agent-framework"
+  ],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "slot": "str",
+    "text": "str",
+    "x": "int",
+    "x3": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "microsoft-agent-framework": {
+      "config": {
+        "microsoft.authoring": "graph",
+        "microsoft.checkpoint": "file",
+        "microsoft.heap": null,
+        "microsoft.identity": null,
+        "microsoft.middleware": true,
+        "microsoft.model_stream": false,
+        "microsoft.outputs": "designated",
+        "microsoft.provider": false,
+        "microsoft.requests": "propagate",
+        "microsoft.resume": "restore-in-place",
+        "microsoft.routing": null,
+        "microsoft.schedule": "perturbed",
+        "microsoft.session": "fresh",
+        "microsoft.storage": "as-is",
+        "microsoft.stream": false,
+        "microsoft.surface": "workflow",
+        "microsoft.tool_approval": null,
+        "microsoft.tool_arguments": null
+      },
+      "earlier": [],
+      "effects": [],
+      "error": {
+        "exception": "agentsmith.contracts.SchemaViolation",
+        "frames": [
+          [
+            "agentsmith/backends/microsoft/runtime.py",
+            "invoke_all",
+            415
+          ],
+          [
+            "agentsmith/events.py",
+            "protocol",
+            88
+          ],
+          [
+            "agentsmith/protocol.py",
+            "__call__",
+            45
+          ],
+          [
+            "agentsmith/protocol.py",
+            "end",
+            81
+          ]
+        ],
+        "message": "the call returned with its run unfinished"
+      },
+      "failed_call": 0,
+      "heap": [],
+      "outputs": [],
+      "replies": {
+        "r.0.0": 1,
+        "r.0.1.0.0": 3,
+        "r.0.1.1": 1
+      },
+      "status": "schema_violation",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [],
+    "outputs": [
+      {
+        "flag": false,
+        "slot": "[\"9223372036854775807\", \"null\", null, \"9223372036854775807\", null]",
+        "text": "null",
+        "x": -71,
+        "x3": 1
+      }
+    ],
+    "replies": {
+      "r.0.0": 1,
+      "r.0.1.0.0": 3,
+      "r.0.1.1": 1
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "microsoft-agent-framework": "termination_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "microsoft-agent-framework": "1.20.0"
+  }
+}

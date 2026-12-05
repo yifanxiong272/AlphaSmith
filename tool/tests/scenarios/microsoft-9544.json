@@ -1,0 +1,102 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": false,
+        "text": "\u0000e\u0301a b{\"a\": 1}e\u0301\\\u0000null\ud83d\ude00\u0000\\\ud83d\ude00 helloa b{\"a\": 1}\u2603\u4e2d\u6587\u200bnull\u001b[0m\u0000{x}a b\u001b[0m\u001b[0m\r\na b\"\u4e2d\u6587</s>\u2603\u4e2d\u6587null{x}\u0000{x} \ud83d\ude00a ba\n\tbnull\u0000\u001b[0m\\a b{\"a\": 1}</s>\"\u001b[0m\"{\"a\": 1}null \r\n e\u0301\ud83d\ude00\r\n\u4e2d\u6587 {\"a\": 1}null\u4e2d\u6587null</s>\u2603{x}</s>{x}\u2603\r\n</s>null{x}{x}\\</s>{\"a\": 1}{x}a\n\tb</s>\u001b[0m\u200b\"\u0000\ud83d\ude00 {x}</s>e\u0301\r\n\u2603\u200b\\a\n\tbe\u0301\u200b\u0000\u2603\\\\e\u0301\"</s> a\n\tba b</s>a\n\tb\u001b[0m\u2603nulla\n\tb \u0000\ud83d\ude00\r\n\u2603\u001b[0m\u0000hello \u200b{\"a\": 1}</s></s>\ud83d\ude00\u001b[0m\u001b[0m</s></s>e\u0301a b\\\u0000e\u0301\\null\u0000hello\u001b[0m\u4e2d\u6587\u0000 \u2603\u2603\r\n\u001b[0m\\\u2603\u001b[0m\u4e2d\u6587a bhello{\"a\": 1} a\n\tb{\"a\": 1}\" a b</s> \u001b[0m\r\n\r\n\r\n a\n\tb\u001b[0m{\"a\": 1}\" \r\na b\r\na\n\tb\u2603e\u0301\ud83d\ude00\u0000a b\\\u001b[0m\u4e2d\u6587a bhelloe\u0301\u4e2d\u6587\u200b{\"a\": 1}\\a\n\tb\u200b</s>{\"a\": 1}\r\na\n\tb\u4e2d\u6587\u2603\r\n \u0000\r\n</s>\"hello\r\n\u2603a b\ud83d\ude00{\"a\": 1}\\\u4e2d\u6587a ba\n\tba\n\tb\u2603hello\u4e2d\u6587 \u200be\u0301{\"a\": 1}\u001b[0m\"\u001b[0m hello{x}a\n\tb\u001b[0mnulla b \"\\a b\\e\u0301 a ba\n\tb</s>\u4e2d\u6587a\n\tb{\"a\": 1}hello{\"a\": 1}a b\u001b[0m a be\u0301hello\u0000 \u200b\u200b\"\r\nhello a\n\tba\n\tb\\\r\n\\e\u0301a\n\tba b\u4e2d\u6587\u0000\u2603\r\nhello\u001b[0m\ud83d\ude00</s>\u200ba b\r\n\\ </s>\ud83d\ude00</s>\\a be\u0301\u4e2d\u6587a b\ud83d\ude00\u0000e\u0301\u2603\r\nhello{\"a\": 1}{\"a\": 1}\u0000hello\u001b[0ma b\u2603\u2603nulla\n\tb\u0000\u001b[0ma b\u4e2d\u6587e\u0301\u4e2d\u6587a b \u4e2d\u6587\u200b </s>{\"a\": 1}\u4e2d\u6587{x}{x}\u001b[0m{\"a\": 1}\"{\"a\": 1}{x}\"e\u0301\u001b[0ma b\u4e2d\u6587\ud83d\ude00\r\nhellonull\u001b[0mhellonulle\u0301\u200b a b\u4e2d\u6587a ba ba b</s>\u001b[0m\\\"\u001b[0m\u4e2d\u6587a\n\tb</s>\u200b</s>\u0000\u2603\\\u200b\u200b\u0000null\u2603\\hello{x}\u001b[0m\u0000\u4e2d\u6587\"{\"a\": 1}\ud83d\ude00null",
+        "x": -2,
+        "x2": 0,
+        "x3": 4611686018427387904
+      },
+      {
+        "flag": false,
+        "text": "\u0000e\u0301a b{\"a\": 1}e\u0301\\\u0000null\ud83d\ude00\u0000\\\ud83d\ude00 helloa b{\"a\": 1}\u2603\u4e2d\u6587\u200bnull\u001b[0m\u0000{x}a b\u001b[0m\u001b[0m\r\na b\"\u4e2d\u6587</s>\u2603\u4e2d\u6587null{x}\u0000{x} \ud83d\ude00a ba\n\tbnull\u0000\u001b[0m\\a b{\"a\": 1}</s>\"\u001b[0m\"{\"a\": 1}null \r\n e\u0301\ud83d\ude00\r\n\u4e2d\u6587 {\"a\": 1}null\u4e2d\u6587null</s>\u2603{x}</s>{x}\u2603\r\n</s>null{x}{x}\\</s>{\"a\": 1}{x}a\n\tb</s>\u001b[0m\u200b\"\u0000\ud83d\ude00 {x}</s>e\u0301\r\n\u2603\u200b\\a\n\tbe\u0301\u200b\u0000\u2603\\\\e\u0301\"</s> a\n\tba b</s>a\n\tb\u001b[0m\u2603nulla\n\tb \u0000\ud83d\ude00\r\n\u2603\u001b[0m\u0000hello \u200b{\"a\": 1}</s></s>\ud83d\ude00\u001b[0m\u001b[0m</s></s>e\u0301a b\\\u0000e\u0301\\null\u0000hello\u001b[0m\u4e2d\u6587\u0000 \u2603\u2603\r\n\u001b[0m\\\u2603\u001b[0m\u4e2d\u6587a bhello{\"a\": 1} a\n\tb{\"a\": 1}\" a b</s> \u001b[0m\r\n\r\n\r\n a\n\tb\u001b[0m{\"a\": 1}\" \r\na b\r\na\n\tb\u2603e\u0301\ud83d\ude00\u0000a b\\\u001b[0m\u4e2d\u6587a bhelloe\u0301\u4e2d\u6587\u200b{\"a\": 1}\\a\n\tb\u200b</s>{\"a\": 1}\r\na\n\tb\u4e2d\u6587\u2603\r\n \u0000\r\n</s>\"hello\r\n\u2603a b\ud83d\ude00{\"a\": 1}\\\u4e2d\u6587a ba\n\tba\n\tb\u2603hello\u4e2d\u6587 \u200be\u0301{\"a\": 1}\u001b[0m\"\u001b[0m hello{x}a\n\tb\u001b[0mnulla b \"\\a b\\e\u0301 a ba\n\tb</s>\u4e2d\u6587a\n\tb{\"a\": 1}hello{\"a\": 1}a b\u001b[0m a be\u0301hello\u0000 \u200b\u200b\"\r\nhello a\n\tba\n\tb\\\r\n\\e\u0301a\n\tba b\u4e2d\u6587\u0000\u2603\r\nhello\u001b[0m\ud83d\ude00</s>\u200ba b\r\n\\ </s>\ud83d\ude00</s>\\a be\u0301\u4e2d\u6587a b\ud83d\ude00\u0000e\u0301\u2603\r\nhello{\"a\": 1}{\"a\": 1}\u0000hello\u001b[0ma b\u2603\u2603nulla\n\tb\u0000\u001b[0ma b\u4e2d\u6587e\u0301\u4e2d\u6587a b \u4e2d\u6587\u200b </s>{\"a\": 1}\u4e2d\u6587{x}{x}\u001b[0m{\"a\": 1}\"{\"a\": 1}{x}\"e\u0301\u001b[0ma b\u4e2d\u6587\ud83d\ude00\r\nhellonull\u001b[0mhellonulle\u0301\u200b a b\u4e2d\u6587a ba ba b</s>\u001b[0m\\\"\u001b[0m\u4e2d\u6587a\n\tb</s>\u200b</s>\u0000\u2603\\\u200b\u200b\u0000null\u2603\\hello{x}\u001b[0m\u0000\u4e2d\u6587\"{\"a\": 1}\ud83d\ude00null",
+        "x": -2,
+        "x2": 0,
+        "x3": 4611686018427387904
+      },
+      {
+        "flag": false,
+        "text": "\u0000e\u0301a b{\"a\": 1}e\u0301\\\u0000null\ud83d\ude00\u0000\\\ud83d\ude00 helloa b{\"a\": 1}\u2603\u4e2d\u6587\u200bnull\u001b[0m\u0000{x}a b\u001b[0m\u001b[0m\r\na b\"\u4e2d\u6587</s>\u2603\u4e2d\u6587null{x}\u0000{x} \ud83d\ude00a ba\n\tbnull\u0000\u001b[0m\\a b{\"a\": 1}</s>\"\u001b[0m\"{\"a\": 1}null \r\n e\u0301\ud83d\ude00\r\n\u4e2d\u6587 {\"a\": 1}null\u4e2d\u6587null</s>\u2603{x}</s>{x}\u2603\r\n</s>null{x}{x}\\</s>{\"a\": 1}{x}a\n\tb</s>\u001b[0m\u200b\"\u0000\ud83d\ude00 {x}</s>e\u0301\r\n\u2603\u200b\\a\n\tbe\u0301\u200b\u0000\u2603\\\\e\u0301\"</s> a\n\tba b</s>a\n\tb\u001b[0m\u2603nulla\n\tb \u0000\ud83d\ude00\r\n\u2603\u001b[0m\u0000hello \u200b{\"a\": 1}</s></s>\ud83d\ude00\u001b[0m\u001b[0m</s></s>e\u0301a b\\\u0000e\u0301\\null\u0000hello\u001b[0m\u4e2d\u6587\u0000 \u2603\u2603\r\n\u001b[0m\\\u2603\u001b[0m\u4e2d\u6587a bhello{\"a\": 1} a\n\tb{\"a\": 1}\" a b</s> \u001b[0m\r\n\r\n\r\n a\n\tb\u001b[0m{\"a\": 1}\" \r\na b\r\na\n\tb\u2603e\u0301\ud83d\ude00\u0000a b\\\u001b[0m\u4e2d\u6587a bhelloe\u0301\u4e2d\u6587\u200b{\"a\": 1}\\a\n\tb\u200b</s>{\"a\": 1}\r\na\n\tb\u4e2d\u6587\u2603\r\n \u0000\r\n</s>\"hello\r\n\u2603a b\ud83d\ude00{\"a\": 1}\\\u4e2d\u6587a ba\n\tba\n\tb\u2603hello\u4e2d\u6587 \u200be\u0301{\"a\": 1}\u001b[0m\"\u001b[0m hello{x}a\n\tb\u001b[0mnulla b \"\\a b\\e\u0301 a ba\n\tb</s>\u4e2d\u6587a\n\tb{\"a\": 1}hello{\"a\": 1}a b\u001b[0m a be\u0301hello\u0000 \u200b\u200b\"\r\nhello a\n\tba\n\tb\\\r\n\\e\u0301a\n\tba b\u4e2d\u6587\u0000\u2603\r\nhello\u001b[0m\ud83d\ude00</s>\u200ba b\r\n\\ </s>\ud83d\ude00</s>\\a be\u0301\u4e2d\u6587a b\ud83d\ude00\u0000e\u0301\u2603\r\nhello{\"a\": 1}{\"a\": 1}\u0000hello\u001b[0ma b\u2603\u2603nulla\n\tb\u0000\u001b[0ma b\u4e2d\u6587e\u0301\u4e2d\u6587a b \u4e2d\u6587\u200b </s>{\"a\": 1}\u4e2d\u6587{x}{x}\u001b[0m{\"a\": 1}\"{\"a\": 1}{x}\"e\u0301\u001b[0ma b\u4e2d\u6587\ud83d\ude00\r\nhellonull\u001b[0mhellonulle\u0301\u200b a b\u4e2d\u6587a ba ba b</s>\u001b[0m\\\"\u001b[0m\u4e2d\u6587a\n\tb</s>\u200b</s>\u0000\u2603\\\u200b\u200b\u0000null\u2603\\hello{x}\u001b[0m\u0000\u4e2d\u6587\"{\"a\": 1}\ud83d\ude00null",
+        "x": -2,
+        "x2": 0,
+        "x3": 4611686018427387904
+      },
+      {
+        "flag": false,
+        "text": "\u0000e\u0301a b{\"a\": 1}e\u0301\\\u0000null\ud83d\ude00\u0000\\\ud83d\ude00 helloa b{\"a\": 1}\u2603\u4e2d\u6587\u200bnull\u001b[0m\u0000{x}a b\u001b[0m\u001b[0m\r\na b\"\u4e2d\u6587</s>\u2603\u4e2d\u6587null{x}\u0000{x} \ud83d\ude00a ba\n\tbnull\u0000\u001b[0m\\a b{\"a\": 1}</s>\"\u001b[0m\"{\"a\": 1}null \r\n e\u0301\ud83d\ude00\r\n\u4e2d\u6587 {\"a\": 1}null\u4e2d\u6587null</s>\u2603{x}</s>{x}\u2603\r\n</s>null{x}{x}\\</s>{\"a\": 1}{x}a\n\tb</s>\u001b[0m\u200b\"\u0000\ud83d\ude00 {x}</s>e\u0301\r\n\u2603\u200b\\a\n\tbe\u0301\u200b\u0000\u2603\\\\e\u0301\"</s> a\n\tba b</s>a\n\tb\u001b[0m\u2603nulla\n\tb \u0000\ud83d\ude00\r\n\u2603\u001b[0m\u0000hello \u200b{\"a\": 1}</s></s>\ud83d\ude00\u001b[0m\u001b[0m</s></s>e\u0301a b\\\u0000e\u0301\\null\u0000hello\u001b[0m\u4e2d\u6587\u0000 \u2603\u2603\r\n\u001b[0m\\\u2603\u001b[0m\u4e2d\u6587a bhello{\"a\": 1} a\n\tb{\"a\": 1}\" a b</s> \u001b[0m\r\n\r\n\r\n a\n\tb\u001b[0m{\"a\": 1}\" \r\na b\r\na\n\tb\u2603e\u0301\ud83d\ude00\u0000a b\\\u001b[0m\u4e2d\u6587a bhelloe\u0301\u4e2d\u6587\u200b{\"a\": 1}\\a\n\tb\u200b</s>{\"a\": 1}\r\na\n\tb\u4e2d\u6587\u2603\r\n \u0000\r\n</s>\"hello\r\n\u2603a b\ud83d\ude00{\"a\": 1}\\\u4e2d\u6587a ba\n\tba\n\tb\u2603hello\u4e2d\u6587 \u200be\u0301{\"a\": 1}\u001b[0m\"\u001b[0m hello{x}a\n\tb\u001b[0mnulla b \"\\a b\\e\u0301 a ba\n\tb</s>\u4e2d\u6587a\n\tb{\"a\": 1}hello{\"a\": 1}a b\u001b[0m a be\u0301hello\u0000 \u200b\u200b\"\r\nhello a\n\tba\n\tb\\\r\n\\e\u0301a\n\tba b\u4e2d\u6587\u0000\u2603\r\nhello\u001b[0m\ud83d\ude00</s>\u200ba b\r\n\\ </s>\ud83d\ude00</s>\\a be\u0301\u4e2d\u6587a b\ud83d\ude00\u0000e\u0301\u2603\r\nhello{\"a\": 1}{\"a\": 1}\u0000hello\u001b[0ma b\u2603\u2603nulla\n\tb\u0000\u001b[0ma b\u4e2d\u6587e\u0301\u4e2d\u6587a b \u4e2d\u6587\u200b </s>{\"a\": 1}\u4e2d\u6587{x}{x}\u001b[0m{\"a\": 1}\"{\"a\": 1}{x}\"e\u0301\u001b[0ma b\u4e2d\u6587\ud83d\ude00\r\nhellonull\u001b[0mhellonulle\u0301\u200b a b\u4e2d\u6587a ba ba b</s>\u001b[0m\\\"\u001b[0m\u4e2d\u6587a\n\tb</s>\u200b</s>\u0000\u2603\\\u200b\u200b\u0000null\u2603\\hello{x}\u001b[0m\u0000\u4e2d\u6587\"{\"a\": 1}\ud83d\ude00null",
+        "x": -2,
+        "x2": 0,
+        "x3": 4611686018427387904
+      }
+    ],
+    "config": {
+      "microsoft.authoring": "functional",
+      "microsoft.checkpoint": "file",
+      "microsoft.identity": "automatic",
+      "microsoft.requests": "propagate",
+      "microsoft.resume": "live",
+      "microsoft.routing": "conditional-edges",
+      "microsoft.stream": false,
+      "microsoft.tool_arguments": "model"
+    },
+    "replies": {
+      "r.0.0": [
+        -9007199254740993
+      ],
+      "r.1.0": [
+        -43,
+        9007199254740993,
+        2
+      ]
+    }
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "op": "request",
+              "params": {
+                "dst": "x"
+              },
+              "uid": "r.0.0"
+            }
+          ],
+          "op": "repeat",
+          "params": {
+            "count": 2
+          },
+          "uid": "r.0"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "op": "request",
+              "params": {
+                "dst": "x2"
+              },
+              "uid": "r.1.0"
+            }
+          ],
+          "op": "subgraph",
+          "params": {},
+          "uid": "r.1"
+        }
+      ],
+      "op": "parallel",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "text": "str",
+      "x": "int",
+      "x2": "int",
+      "x3": "int"
+    }
+  }
+}

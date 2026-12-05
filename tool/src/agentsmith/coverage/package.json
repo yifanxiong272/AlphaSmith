@@ -1,0 +1,9 @@
+{
+  "name": "agentsmith-js-coverage",
+  "private": true,
+  "type": "module",
+  "description": "Instruments the JavaScript frameworks' packages with Istanbul for isolated coverage replay.",
+  "dependencies": {
+    "istanbul-lib-instrument": "6.0.3"
+  }
+}

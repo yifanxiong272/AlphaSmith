@@ -1,0 +1,424 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "flag2": false,
+          "text": "a b",
+          "x": -3,
+          "x2": -9007199254740991,
+          "x3": 28
+        },
+        {
+          "flag": true,
+          "flag2": false,
+          "text": "a b",
+          "x": -3,
+          "x2": -9007199254740991,
+          "x3": 28
+        },
+        {
+          "flag": true,
+          "flag2": false,
+          "text": "a b",
+          "x": -3,
+          "x2": -9007199254740991,
+          "x3": 28
+        }
+      ],
+      "config": {
+        "mastra.api": "start",
+        "mastra.concurrency": 4,
+        "mastra.conditions": "declarative",
+        "mastra.definition": "code",
+        "mastra.engine": "default",
+        "mastra.heap": "state",
+        "mastra.latency": "as-is",
+        "mastra.model_step": "agent_step",
+        "mastra.model_stream": false,
+        "mastra.outcome": "callbacks",
+        "mastra.pause_schemas": true,
+        "mastra.pauses": "labels",
+        "mastra.persistence": "every",
+        "mastra.processors": true,
+        "mastra.resume": "restore",
+        "mastra.retry": "step",
+        "mastra.retry_delay": 5,
+        "mastra.schedule": "as-is",
+        "mastra.schemas": "open",
+        "mastra.sleep": "none",
+        "mastra.storage": "libsql",
+        "mastra.subgraph": "inline",
+        "mastra.tool_approval": false,
+        "mastra.tool_concurrency": 1,
+        "mastra.validation": true,
+        "mastra.writer": false
+      },
+      "replies": {
+        "r.0.1.0.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "field": "x2"
+              },
+              {
+                "field": "x2"
+              }
+            ],
+            "turns": []
+          }
+        ],
+        "r.0.1.0.1.0.0.0": [
+          true
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "put",
+                    "params": {
+                      "key": "a",
+                      "namespace": "shared",
+                      "src": "flag2"
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "flag3",
+                                "interceptor": "forward",
+                                "prompt": [
+                                  "flag2",
+                                  "x2"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          -2147483648,
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "lt"
+                                      },
+                                      "defaults": {
+                                        "p0": -3
+                                      },
+                                      "params": {
+                                        "p0": "int"
+                                      }
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          true,
+                                          false
+                                        ],
+                                        "op": "eq"
+                                      },
+                                      "defaults": {},
+                                      "params": {}
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.0.1.0.0.0"
+                          }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 2
+                        },
+                        "uid": "r.0.1.0.0"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "children": [],
+                                    "op": "flaky",
+                                    "params": {
+                                      "field": "x"
+                                    },
+                                    "uid": "r.0.1.0.1.0.0.0"
+                                  }
+                                ],
+                                "op": "repeat",
+                                "params": {
+                                  "count": 3
+                                },
+                                "uid": "r.0.1.0.1.0.0"
+                              }
+                            ],
+                            "op": "subgraph",
+                            "params": {},
+                            "uid": "r.0.1.0.1.0"
+                          }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 1
+                        },
+                        "uid": "r.0.1.0.1"
+                      }
+                    ],
+                    "op": "sequence",
+                    "params": {},
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          }
+        ],
+        "op": "repeat",
+        "params": {
+          "count": 3
+        },
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "text": "str",
+        "x": "int",
+        "x2": "int",
+        "x3": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag2": "bool",
+      "x": "int",
+      "x2": "int"
+    },
+    "memory": {
+      "reads": [],
+      "writes": [
+        {
+          "address": [
+            "shared",
+            "a"
+          ],
+          "type": "bool"
+        }
+      ]
+    },
+    "outputs": {
+      "flag3": "str",
+      "x": "int"
+    },
+    "raises": [
+      "r.0.1.0.1.0.0.0:user"
+    ]
+  },
+  "contract_violations": [],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "flag2": "bool",
+    "flag3": "str",
+    "text": "str",
+    "x": "int",
+    "x2": "int",
+    "x3": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "mastra": {
+      "config": {
+        "mastra.api": "start",
+        "mastra.concurrency": null,
+        "mastra.conditions": null,
+        "mastra.definition": "code",
+        "mastra.engine": "default",
+        "mastra.heap": "state",
+        "mastra.latency": "as-is",
+        "mastra.model_step": "agent_step",
+        "mastra.model_stream": null,
+        "mastra.outcome": "callbacks",
+        "mastra.pause_schemas": null,
+        "mastra.pauses": null,
+        "mastra.persistence": "every",
+        "mastra.processors": true,
+        "mastra.resume": null,
+        "mastra.retry": null,
+        "mastra.retry_delay": null,
+        "mastra.schedule": "as-is",
+        "mastra.schemas": null,
+        "mastra.sleep": "none",
+        "mastra.storage": null,
+        "mastra.subgraph": "inline",
+        "mastra.tool_approval": null,
+        "mastra.tool_concurrency": 1,
+        "mastra.validation": true,
+        "mastra.writer": false
+      },
+      "earlier": [],
+      "effects": [
+        "r.0.1.0.1.0.0.0:user"
+      ],
+      "error": {
+        "exception": "agentsmith.contracts.InjectedFailure",
+        "frames": [
+          [
+            "agentsmith/backends/langgraphjs/bridge.py",
+            "call",
+            102
+          ],
+          [
+            "agentsmith/backends/langgraphjs/bridge.py",
+            "answer",
+            115
+          ],
+          [
+            "agentsmith/backends/mastra/runtime.py",
+            "handle",
+            232
+          ],
+          [
+            "agentsmith/backends/langgraphjs/runtime.py",
+            "_flaky",
+            39
+          ]
+        ],
+        "message": "r.0.1.0.1.0.0.0:user"
+      },
+      "failed_call": 0,
+      "heap": [],
+      "outputs": [],
+      "replies": {
+        "r.0.1.0.0.0": 2,
+        "r.0.1.0.1.0.0.0": 1
+      },
+      "status": "declared_failure",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [
+      "r.0.1.0.1.0.0.0:user"
+    ],
+    "error": {
+      "exception": "agentsmith.contracts.InjectedFailure",
+      "frames": [
+        [
+          "agentsmith/backends/reference.py",
+          "_repeat",
+          137
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "eval",
+          205
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "run",
+          167
+        ],
+        [
+          "agentsmith/backends/reference.py",
+          "_flaky",
+          62
+        ]
+      ],
+      "message": "r.0.1.0.1.0.0.0:user"
+    },
+    "failed_call": 0,
+    "heap": [
+      {
+        "address": [
+          "shared",
+          "a"
+        ],
+        "value": false
+      }
+    ],
+    "outputs": [],
+    "replies": {
+      "r.0.1.0.0.0": 2,
+      "r.0.1.0.1.0.0.0": 1
+    },
+    "status": "declared_failure",
+    "waits": []
+  },
+  "reference_differential": {
+    "mastra": "heap_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "mastra": "1.80.0"
+  }
+}

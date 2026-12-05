@@ -1,0 +1,60 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": true,
+        "text": "SwEu",
+        "text2": "",
+        "x": 1
+      },
+      {
+        "flag": true,
+        "text": "other",
+        "text2": "",
+        "x": 1
+      }
+    ],
+    "config": {
+      "llamaindex.context": "shared",
+      "llamaindex.heap": "context",
+      "llamaindex.serializer": "pickle"
+    },
+    "replies": {}
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [],
+          "op": "get",
+          "params": {
+            "default": "",
+            "dst": "text2",
+            "key": "a",
+            "namespace": "shared"
+          },
+          "uid": "r.0"
+        },
+        {
+          "children": [],
+          "op": "put",
+          "params": {
+            "key": "a",
+            "namespace": "shared",
+            "src": "text"
+          },
+          "uid": "r.1"
+        }
+      ],
+      "op": "sequence",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "text": "str",
+      "text2": "str",
+      "x": "int"
+    }
+  }
+}

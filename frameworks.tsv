@@ -1,0 +1,8 @@
+framework	language	packages	version	code_lines	stars	stars_date
+langgraph	Python	langgraph, langgraph-checkpoint, langgraph-prebuilt	1.2.18	24223	45377	2026-11-24
+microsoft	Python	agent-framework-core	1.23.0	43266	13800	2026-11 (last count before the repository went private in November 2026)
+adk	Python	google-adk	2.13.0	117196	22342	2026-11-24
+llamaindex	Python	llama-index-workflows, llama-index-core	2.26.1	54371	52996	2026-11-24
+crewai	Python	crewai	1.15.28	74690	61234	2026-11-24
+langgraphjs	TypeScript	@langchain/langgraph (langgraph-core), @langchain/langgraph-checkpoint	1.5.3	18871	3426	2026-11-24
+mastra	TypeScript	@mastra/core, @mastra/libsql	1.80.0	191766	29797	2026-11-24

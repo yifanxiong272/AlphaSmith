@@ -1,0 +1,111 @@
+{
+  "inputs": {
+    "calls": [
+      {
+        "flag": true,
+        "x": 7
+      }
+    ],
+    "config": {
+      "adk.tool_approval": true
+    },
+    "replies": {
+      "r.1": [
+        {
+          "answer": [
+            {
+              "call": "a"
+            }
+          ],
+          "turns": [
+            [
+              {
+                "args": {
+                  "p0": 1
+                },
+                "id": "a",
+                "name": "t0"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "program": {
+    "root": {
+      "children": [
+        {
+          "children": [],
+          "op": "add",
+          "params": {
+            "delta": 1,
+            "field": "x"
+          },
+          "uid": "r.0"
+        },
+        {
+          "children": [],
+          "op": "model",
+          "params": {
+            "agent": {
+              "dst": "label",
+              "interceptor": "none",
+              "prompt": [
+                "x"
+              ],
+              "tools": [
+                {
+                  "definition": {
+                    "body": {
+                      "args": [
+                        {
+                          "var": "p0"
+                        },
+                        5
+                      ],
+                      "op": "add"
+                    },
+                    "defaults": {
+                      "p0": 4
+                    },
+                    "params": {
+                      "p0": "int"
+                    }
+                  },
+                  "name": "t0"
+                },
+                {
+                  "definition": {
+                    "body": {
+                      "args": [
+                        {
+                          "var": "p0"
+                        },
+                        0
+                      ],
+                      "op": "lt"
+                    },
+                    "defaults": {},
+                    "params": {
+                      "p0": "int"
+                    }
+                  },
+                  "name": "t1"
+                }
+              ]
+            }
+          },
+          "uid": "r.1"
+        }
+      ],
+      "op": "sequence",
+      "params": {},
+      "uid": "r"
+    },
+    "schema": {
+      "flag": "bool",
+      "x": "int"
+    }
+  }
+}

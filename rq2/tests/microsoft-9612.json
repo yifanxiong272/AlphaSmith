@@ -1,0 +1,449 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "text": "\u2603",
+          "text2": "{\"a\": 1}",
+          "x": -2147483648,
+          "x2": 3
+        },
+        {
+          "flag": true,
+          "text": "hello",
+          "text2": "a b",
+          "x": 4611686018427387904,
+          "x2": -1
+        },
+        {
+          "flag": true,
+          "text": "hello",
+          "text2": "a b",
+          "x": 4611686018427387904,
+          "x2": -1
+        }
+      ],
+      "config": {
+        "microsoft.authoring": "functional",
+        "microsoft.checkpoint": "none",
+        "microsoft.heap": "state",
+        "microsoft.identity": "explicit",
+        "microsoft.middleware": true,
+        "microsoft.model_stream": true,
+        "microsoft.outputs": "designated",
+        "microsoft.provider": true,
+        "microsoft.requests": "intercept",
+        "microsoft.resume": "restore",
+        "microsoft.routing": "switch-case",
+        "microsoft.schedule": "perturbed",
+        "microsoft.session": "per-call",
+        "microsoft.storage": "as-is",
+        "microsoft.stream": true,
+        "microsoft.surface": "workflow",
+        "microsoft.tool_approval": "none",
+        "microsoft.tool_arguments": "direct"
+      },
+      "replies": {
+        "r.0.1.0": [
+          -2147483648
+        ],
+        "r.1.0.0.1.0": [
+          {
+            "answer": [],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "field": "x2"
+              },
+              {
+                "field": "x2"
+              }
+            ],
+            "turns": []
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "fail",
+                        "params": {
+                          "field": "x2",
+                          "predicate": "flag"
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "retry",
+                    "params": {
+                      "attempts": 3
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "map",
+                "params": {
+                  "count": "x",
+                  "index": "i"
+                },
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "x2"
+                    },
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "loop",
+                "params": {
+                  "count": 3,
+                  "predicate": "flag"
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "recover",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "add",
+                            "params": {
+                              "delta": -1,
+                              "field": "x2"
+                            },
+                            "uid": "r.1.0.0.0.0"
+                          }
+                        ],
+                        "op": "map",
+                        "params": {
+                          "count": "x2",
+                          "index": "j"
+                        },
+                        "uid": "r.1.0.0.0"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "text",
+                                "interceptor": "zero",
+                                "prompt": [
+                                  "x2"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "render"
+                                      },
+                                      "defaults": {
+                                        "p0": 2147483647
+                                      },
+                                      "params": {
+                                        "p0": "int"
+                                      }
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          },
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "add"
+                                      },
+                                      "defaults": {},
+                                      "params": {
+                                        "p0": "int"
+                                      }
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.1.0.0.1.0"
+                          }
+                        ],
+                        "op": "loop",
+                        "params": {
+                          "count": 3,
+                          "predicate": "flag"
+                        },
+                        "uid": "r.1.0.0.1"
+                      }
+                    ],
+                    "op": "recover",
+                    "params": {},
+                    "uid": "r.1.0.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "fail",
+                        "params": {
+                          "field": "x",
+                          "predicate": "flag"
+                        },
+                        "uid": "r.1.0.1.0"
+                      }
+                    ],
+                    "op": "retry",
+                    "params": {
+                      "attempts": 2
+                    },
+                    "uid": "r.1.0.1"
+                  }
+                ],
+                "op": "choice",
+                "params": {
+                  "predicate": "flag"
+                },
+                "uid": "r.1.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "add",
+                        "params": {
+                          "delta": -3,
+                          "field": "x"
+                        },
+                        "uid": "r.1.1.0.0"
+                      }
+                    ],
+                    "op": "loop",
+                    "params": {
+                      "count": 3,
+                      "predicate": "flag"
+                    },
+                    "uid": "r.1.1.0"
+                  }
+                ],
+                "op": "map",
+                "params": {
+                  "count": "x",
+                  "index": "k"
+                },
+                "uid": "r.1.1"
+              }
+            ],
+            "op": "choice",
+            "params": {
+              "predicate": "flag"
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "choice",
+        "params": {
+          "predicate": "flag"
+        },
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "text": "str",
+      "x": "int",
+      "x2": "int"
+    },
+    "memory": {
+      "reads": [],
+      "writes": []
+    },
+    "outputs": {
+      "text": "str",
+      "x": "int",
+      "x2": "int"
+    },
+    "raises": [
+      "r.1.0.1.0:user"
+    ]
+  },
+  "contract_violations": [
+    "microsoft-agent-framework"
+  ],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "text": "str",
+    "text2": "str",
+    "x": "int",
+    "x2": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "microsoft-agent-framework": {
+      "config": {
+        "microsoft.authoring": "functional",
+        "microsoft.checkpoint": "memory",
+        "microsoft.heap": null,
+        "microsoft.identity": "explicit",
+        "microsoft.middleware": true,
+        "microsoft.model_stream": true,
+        "microsoft.outputs": null,
+        "microsoft.provider": true,
+        "microsoft.requests": null,
+        "microsoft.resume": "restore",
+        "microsoft.routing": null,
+        "microsoft.schedule": "perturbed",
+        "microsoft.session": "per-call",
+        "microsoft.storage": "as-is",
+        "microsoft.stream": true,
+        "microsoft.surface": "workflow",
+        "microsoft.tool_approval": null,
+        "microsoft.tool_arguments": null
+      },
+      "earlier": [],
+      "effects": [
+        "r.0.0.0.0:user"
+      ],
+      "error": {
+        "exception": "agentsmith.contracts.InjectedFailure",
+        "frames": [
+          [
+            "agentsmith/backends/microsoft/functional.py",
+            "function",
+            134
+          ],
+          [
+            "agentsmith/backends/microsoft/lowering.py",
+            "checked",
+            250
+          ],
+          [
+            "agentsmith/backends/microsoft/actions.py",
+            "payload",
+            34
+          ],
+          [
+            "agentsmith/functions.py",
+            "function",
+            36
+          ]
+        ],
+        "message": "r.0.0.0.0:user"
+      },
+      "failed_call": 1,
+      "heap": [],
+      "outputs": [
+        {
+          "flag": true,
+          "text": "\u2603",
+          "text2": "{\"a\": 1}",
+          "x": -2147483648,
+          "x2": 0
+        }
+      ],
+      "replies": {
+        "r.0.1.0": 2
+      },
+      "status": "unexpected_exception",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [],
+    "outputs": [
+      {
+        "flag": true,
+        "text": "\u2603",
+        "text2": "{\"a\": 1}",
+        "x": -2147483648,
+        "x2": 0
+      },
+      {
+        "flag": true,
+        "text": "hello",
+        "text2": "a b",
+        "x": 4611686018427387904,
+        "x2": -2147483648
+      },
+      {
+        "flag": true,
+        "text": "hello",
+        "text2": "a b",
+        "x": 4611686018427387904,
+        "x2": -2147483648
+      }
+    ],
+    "replies": {
+      "r.0.1.0": 6
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "microsoft-agent-framework": "termination_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "microsoft-agent-framework": "1.23.0"
+  }
+}

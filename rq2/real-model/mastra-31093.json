@@ -1,0 +1,371 @@
+{
+  "of": "tests/mastra-31093.json",
+  "of_sha256": "d9e104361669b01db2cbf8cdee4e26cc41e5bbd917c93f803309e168e70e947b",
+  "model": "deepseek-flash",
+  "run": "deepseek-6",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "flag2": false,
+          "flag3": false,
+          "x": 100,
+          "x2": -9007199254740991
+        },
+        {
+          "flag": true,
+          "flag2": false,
+          "flag3": true,
+          "x": -21,
+          "x2": 0
+        }
+      ],
+      "config": {
+        "mastra.api": "stream",
+        "mastra.concurrency": 1,
+        "mastra.conditions": "declarative",
+        "mastra.definition": "code",
+        "mastra.engine": "default",
+        "mastra.heap": "state",
+        "mastra.latency": "slow",
+        "mastra.model_step": "call",
+        "mastra.model_stream": false,
+        "mastra.outcome": "stored",
+        "mastra.pause_schemas": false,
+        "mastra.pauses": "stored",
+        "mastra.persistence": "every",
+        "mastra.processors": false,
+        "mastra.resume": "restore",
+        "mastra.retry": "step",
+        "mastra.retry_delay": 0,
+        "mastra.schedule": "perturbed",
+        "mastra.schemas": "exported",
+        "mastra.sleep": "function",
+        "mastra.storage": "memory",
+        "mastra.subgraph": "nested",
+        "mastra.tool_approval": true,
+        "mastra.tool_concurrency": 1,
+        "mastra.validation": false,
+        "mastra.writer": true
+      },
+      "replies": {
+        "r.0": [
+          {
+            "answer": [
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c5"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c4"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "field": "flag"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p1": true
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c4",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": 72
+                  },
+                  "id": "c5",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [],
+            "turns": []
+          }
+        ],
+        "r.1.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "field": "flag2"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": -46
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": 9007199254740991
+                  },
+                  "id": "c3",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "x3",
+                "interceptor": "shift_int",
+                "prompt": [
+                  "flag"
+                ],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          {
+                            "var": "p0"
+                          },
+                          {
+                            "var": "p1"
+                          }
+                        ],
+                        "op": "eq"
+                      },
+                      "defaults": {
+                        "p0": true
+                      },
+                      "params": {
+                        "p0": "bool",
+                        "p1": "bool"
+                      }
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          47,
+                          {
+                            "var": "p0"
+                          }
+                        ],
+                        "op": "sub"
+                      },
+                      "defaults": {
+                        "p0": 2147483647
+                      },
+                      "params": {
+                        "p0": "int"
+                      }
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "x3",
+                        "interceptor": "forward",
+                        "prompt": [
+                          "flag2",
+                          "x"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  "</s>",
+                                  "a\n\tb"
+                                ],
+                                "op": "eq"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  },
+                                  {
+                                    "var": "p0"
+                                  }
+                                ],
+                                "op": "lt"
+                              },
+                              "defaults": {
+                                "p0": 29
+                              },
+                              "params": {
+                                "p0": "int"
+                              }
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.1.0.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "fail",
+                        "params": {
+                          "field": "x",
+                          "predicate": "flag3"
+                        },
+                        "uid": "r.1.0.1.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 2
+                    },
+                    "uid": "r.1.0.1"
+                  }
+                ],
+                "op": "sequence",
+                "params": {},
+                "uid": "r.1.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "put",
+                    "params": {
+                      "key": "b",
+                      "namespace": "shared",
+                      "src": "x"
+                    },
+                    "uid": "r.1.1.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "put",
+                    "params": {
+                      "key": "a",
+                      "namespace": "shared",
+                      "src": "flag"
+                    },
+                    "uid": "r.1.1.1"
+                  }
+                ],
+                "op": "recover",
+                "params": {},
+                "uid": "r.1.1"
+              }
+            ],
+            "op": "recover",
+            "params": {},
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "flag3": "bool",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  }
+}

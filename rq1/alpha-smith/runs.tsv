@@ -1,0 +1,8 @@
+framework	version	hours	max_nodes	generated_test_cases	failing_test_cases	signatures	crash_signatures	hang_signatures	finding_signatures
+langgraph	1.2.18	24.0	30	37446	4003	47	24	0	23
+microsoft	1.23.0	24.0	30	123108	1813	16	4	0	12
+adk	2.13.0	24.0	30	29982	7902	19	2	0	17
+llamaindex	2.26.1	24.0	30	61026	1124	14	8	0	6
+crewai	1.15.28	24.0	30	22111	1096	43	4	0	39
+langgraphjs	1.5.3	24.0	30	46219	4824	73	5	0	68
+mastra	1.80.0	24.0	30	17193	2939	40	2	1	37

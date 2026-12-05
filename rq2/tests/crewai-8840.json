@@ -1,0 +1,408 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "flag2": true,
+          "flag3": false,
+          "text": " ",
+          "x": 3,
+          "x2": 9007199254740993
+        }
+      ],
+      "config": {
+        "crewai.api": "async",
+        "crewai.cache": true,
+        "crewai.checkpoint_events": "finished",
+        "crewai.checkpoint_provider": "sqlite",
+        "crewai.feedback": "pause",
+        "crewai.max_checkpoints": null,
+        "crewai.methods": "async",
+        "crewai.persist": true,
+        "crewai.persist_scope": "class",
+        "crewai.persistence": "sqlite",
+        "crewai.restore": "fork",
+        "crewai.schedule": "as-is",
+        "crewai.state": "model",
+        "crewai.storage": "slow",
+        "crewai.stream": false,
+        "crewai.subgraph": "nested"
+      },
+      "replies": {
+        "r.0.0.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {
+                    "p0": -9223372036854775808
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": -2
+                  },
+                  "id": "c2",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.1.0": [
+          -9223372036854775808
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "model",
+                        "params": {
+                          "agent": {
+                            "dst": "text",
+                            "interceptor": "zero",
+                            "prompt": [
+                              "flag",
+                              "flag2"
+                            ],
+                            "tools": [
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      0,
+                                      {
+                                        "var": "p0"
+                                      }
+                                    ],
+                                    "op": "sub"
+                                  },
+                                  "defaults": {
+                                    "p0": -2
+                                  },
+                                  "params": {
+                                    "p0": "int"
+                                  }
+                                },
+                                "name": "t0"
+                              },
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      8,
+                                      {
+                                        "var": "p0"
+                                      }
+                                    ],
+                                    "op": "sub"
+                                  },
+                                  "defaults": {},
+                                  "params": {
+                                    "p0": "int"
+                                  }
+                                },
+                                "name": "t1"
+                              }
+                            ]
+                          }
+                        },
+                        "uid": "r.0.0.0.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "store",
+                        "params": {
+                          "dst": "x",
+                          "src": "x2"
+                        },
+                        "uid": "r.0.0.0.1"
+                      }
+                    ],
+                    "op": "choice",
+                    "params": {
+                      "predicate": "flag"
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "store",
+                            "params": {
+                              "dst": "x2",
+                              "src": "x2"
+                            },
+                            "uid": "r.0.1.0.0.0"
+                          }
+                        ],
+                        "op": "subgraph",
+                        "params": {},
+                        "uid": "r.0.1.0.0"
+                      }
+                    ],
+                    "op": "subgraph",
+                    "params": {},
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "loop",
+                "params": {
+                  "count": 1,
+                  "predicate": "flag"
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "choice",
+            "params": {
+              "predicate": "flag2"
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "op": "request",
+                "params": {
+                  "dst": "result"
+                },
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "subgraph",
+            "params": {},
+            "uid": "r.1"
+          }
+        ],
+        "op": "parallel",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "flag3": "bool",
+        "text": "str",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  },
+  "checks": [
+    "contract",
+    "reference"
+  ],
+  "contract": {
+    "inputs": {
+      "flag": "bool",
+      "flag2": "bool",
+      "text": "str",
+      "x": "int",
+      "x2": "int"
+    },
+    "memory": {
+      "reads": [
+        {
+          "address": [
+            "r",
+            "0",
+            "0",
+            "0",
+            "1",
+            "value"
+          ],
+          "type": "int"
+        },
+        {
+          "address": [
+            "r",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "value"
+          ],
+          "type": "int"
+        }
+      ],
+      "writes": [
+        {
+          "address": [
+            "r",
+            "0",
+            "0",
+            "0",
+            "1",
+            "value"
+          ],
+          "type": "int"
+        },
+        {
+          "address": [
+            "r",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "value"
+          ],
+          "type": "int"
+        }
+      ]
+    },
+    "outputs": {
+      "result": "int",
+      "text": "str",
+      "x": "int",
+      "x2": "int"
+    },
+    "raises": []
+  },
+  "contract_violations": [],
+  "crashes": [],
+  "final_schema": {
+    "flag": "bool",
+    "flag2": "bool",
+    "flag3": "bool",
+    "result": "int",
+    "text": "str",
+    "x": "int",
+    "x2": "int"
+  },
+  "framework_differential": {},
+  "hangs": [],
+  "natives": {
+    "crewai": {
+      "config": {
+        "crewai.api": "async",
+        "crewai.cache": true,
+        "crewai.checkpoint_events": null,
+        "crewai.checkpoint_provider": null,
+        "crewai.feedback": "pause",
+        "crewai.max_checkpoints": null,
+        "crewai.methods": "async",
+        "crewai.persist": true,
+        "crewai.persist_scope": "class",
+        "crewai.persistence": "sqlite",
+        "crewai.restore": null,
+        "crewai.schedule": "as-is",
+        "crewai.state": "model",
+        "crewai.storage": "slow",
+        "crewai.stream": false,
+        "crewai.subgraph": "nested"
+      },
+      "earlier": [],
+      "effects": [],
+      "error": null,
+      "failed_call": null,
+      "heap": [],
+      "outputs": [
+        {
+          "flag": false,
+          "flag2": true,
+          "flag3": false,
+          "result": -9223372036854775808,
+          "text": " ",
+          "x": 3,
+          "x2": 9007199254740993
+        }
+      ],
+      "replies": {
+        "r.1.0": 1
+      },
+      "status": "ok",
+      "waits": []
+    }
+  },
+  "reason": null,
+  "reference": {
+    "config": {},
+    "earlier": [],
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [
+      {
+        "address": [
+          "r",
+          "0",
+          "0",
+          "0",
+          "1",
+          "value"
+        ],
+        "value": 9007199254740993
+      }
+    ],
+    "outputs": [
+      {
+        "flag": false,
+        "flag2": true,
+        "flag3": false,
+        "result": -9223372036854775808,
+        "text": " ",
+        "x": 9007199254740993,
+        "x2": 9007199254740993
+      }
+    ],
+    "replies": {
+      "r.1.0": 1
+    },
+    "status": "ok",
+    "waits": []
+  },
+  "reference_differential": {
+    "crewai": "output_mismatch"
+  },
+  "verdict": "finding",
+  "versions": {
+    "crewai": "1.15.28"
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "flag2": false,
+          "text": "",
+          "text2": "\ud83d\ude00\u2603\r\n\"a b\u200b \r\n\u2603\u4e2d\u6587hello</s>\ud83d\ude00\" {x}hellohello\r\nnull{\"a\": 1}\r\n\r\nhello\u200b\u2603\u2603\u0000a ba ba\n\tb\u200b{x}a b\u4e2d\u6587a\n\tba\n\tb\u0000\ud83d\ude00\u001b[0m\ud83d\ude00null \u4e2d\u6587e\u0301\r\nhello\u0000e\u0301\r\nhello\r\n\ud83d\ude00a\n\tbnullnull</s>\u4e2d\u6587\r\n\ud83d\ude00helloa\n\tb{x}\u0000helloa b\ud83d\ude00null\"\ud83d\ude00{x}\r\n\u2603\u2603\u0000a b\u2603\u0000\r\n\u0000 \ud83d\ude00\"a be\u0301\u001b[0ma bnull\ud83d\ude00a\n\tb</s>\u0000\u001b[0m\"\u200b\u001b[0m\u0000\u0000\u2603null\u200b\\{x}a b</s></s>\u001b[0m\ud83d\ude00 \"\u2603e\u0301\\\u4e2d\u6587\\ \"a bhello</s>helloa bnulla b </s>\\\u200b{x}\u4e2d\u6587\u4e2d\u6587\u001b[0m\u001b[0ma b\ud83d\ude00\u2603\u4e2d\u6587\u200bhello\ud83d\ude00\\e\u0301 </s>\"{x}a\n\tb\"</s>\"\u001b[0m\"a\n\tb\"a b\u2603{x}hellohello\u200b\u0000a\n\tb\u4e2d\u6587a\n\tb\r\n</s> \u2603\u2603a\n\tb{x}{\"a\": 1}hello\u4e2d\u6587\r\n{x}a\n\tb\r\nhello\u4e2d\u6587\ud83d\ude00\ud83d\ude00 \\\r\n\u2603\ud83d\ude00{x}a\n\tb\r\n\\\u0000\u001b[0m\u0000\r\n \u2603a b\u001b[0m</s>\u4e2d\u6587\ud83d\ude00\u2603\u4e2d\u6587\u0000 {x}\\ \\\u4e2d\u6587\u0000\u001b[0m null \"{x}</s>\u4e2d\u6587\u200b</s>e\u0301\u001b[0m\u200b\u4e2d\u6587{x}\\a\n\tb \u2603null a\n\tb  {\"a\": 1}e\u0301e\u0301\u001b[0m\u001b[0m\r\n\r\n\u0000hellonull\u001b[0m\u200b\r\n\u2603\u001b[0ma b\\\u200b\u0000\r\na\n\tb\r\n\"a\n\tba be\u0301 \u200b\u200b\u200b\u2603{x}{x}</s>\u0000\u4e2d\u6587\\</s>\u4e2d\u6587a b\\\u0000helloe\u0301\\a\n\tb{x}\ud83d\ude00\u0000nulla\n\tb\r\n\\\u4e2d\u6587\u001b[0m\u4e2d\u6587\u0000hello\u001b[0ma\n\tb\u2603hello{x}\u0000{\"a\": 1}\u200b\\nullnulla\n\tb\u2603\\a b\u4e2d\u6587\u200b{\"a\": 1} {\"a\": 1}nullhello\ud83d\ude00\"\u2603\u2603a\n\tb{\"a\": 1}{\"a\": 1}\u0000hello\u0000\u200b</s>\u200b\u200b\u001b[0m{\"a\": 1}{\"a\": 1}\ud83d\ude00 \r\na b a\n\tb\ud83d\ude00helloe\u0301 \u0000\u0000\u4e2d\u6587null\u0000a\n\tbhelloa\n\tb\u001b[0m\r\nhello\r\n\"{x}\r\nhello\r\nhello\"e\u0301 {x}a b{x}{\"a\": 1}\u0000a\n\tb\u001b[0ma\n\tbnull\u2603</s>{\"a\": 1}helloa ba b\u4e2d\u6587{\"a\": 1}null\u0000hello\u0000{x}{\"a\": 1}\u001b[0m\u2603\u200b\u4e2d\u6587\u001b[0m\u4e2d\u6587\u200b \u001b[0m\u001b[0m a\n\tb </s>\u0000\u2603 nulla\n\tb\\a b\u2603{\"a\": 1}\r\n\u0000hello\\ \ud83d\ude00 \u0000\u0000\u0000a\n\tba b\\null\u200b\r\n\u001b[0m \u4e2d\u6587</s>\u4e2d\u6587",
+          "x": -96
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "text": "\u200b",
+          "text2": "\r\n",
+          "x": -3
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "text": "\u200b",
+          "text2": "\r\n",
+          "x": -3
+        }
+      ],
+      "config": {
+        "llamaindex.agent": "function",
+        "llamaindex.api": "run",
+        "llamaindex.context": "fresh",
+        "llamaindex.events": "plain",
+        "llamaindex.heap": "resource",
+        "llamaindex.join": "collect",
+        "llamaindex.progress": false,
+        "llamaindex.recovery": "inline",
+        "llamaindex.requests": "steps",
+        "llamaindex.resource": "async",
+        "llamaindex.resume": "journal",
+        "llamaindex.retry": "none",
+        "llamaindex.runs": null,
+        "llamaindex.schedule": "as-is",
+        "llamaindex.serializer": "pickle",
+        "llamaindex.streaming": true,
+        "llamaindex.subgraph": "inline",
+        "llamaindex.timeout": null,
+        "llamaindex.validation": "graph",
+        "llamaindex.workers": 4
+      },
+      "replies": {
+        "r.0.0.0.0.0": [
+          24,
+          -60
+        ],
+        "r.0.1.0": [
+          3,
+          90,
+          0
+        ],
+        "r.1.0.1": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": 9007199254740993
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "request",
+                            "params": {
+                              "dst": "y"
+                            },
+                            "uid": "r.0.0.0.0.0"
+                          }
+                        ],
+                        "op": "subgraph",
+                        "params": {},
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "subgraph",
+                    "params": {},
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "length",
+                            "params": {
+                              "dst": "x2",
+                              "src": "text2"
+                            },
+                            "uid": "r.0.0.1.0.0"
+                          }
+                        ],
+                        "op": "subgraph",
+                        "params": {},
+                        "uid": "r.0.0.1.0"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "store",
+                            "params": {
+                              "dst": "flag3",
+                              "src": "x"
+                            },
+                            "uid": "r.0.0.1.1.0"
+                          }
+                        ],
+                        "op": "subgraph",
+                        "params": {},
+                        "uid": "r.0.0.1.1"
+                      }
+                    ],
+                    "op": "parallel",
+                    "params": {},
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "label"
+                    },
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "subgraph",
+                "params": {},
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "parallel",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "render",
+                            "params": {
+                              "dst": "text2",
+                              "src": "x"
+                            },
+                            "uid": "r.1.0.0.0.0"
+                          }
+                        ],
+                        "op": "subgraph",
+                        "params": {},
+                        "uid": "r.1.0.0.0"
+                      }
+                    ],
+                    "op": "subgraph",
+                    "params": {},
+                    "uid": "r.1.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "text",
+                        "interceptor": "forward",
+                        "prompt": [
+                          "text",
+                          "x"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  }
+                                ],
+                                "op": "render"
+                              },
+                              "defaults": {
+                                "p0": 76
+                              },
+                              "params": {
+                                "p0": "int"
+                              }
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  -2,
+                                  1
+                                ],
+                                "op": "eq"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.1.0.1"
+                  }
+                ],
+                "op": "recover",
+                "params": {},
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "subgraph",
+            "params": {},
+            "uid": "r.1"
+          }
+        ],
+        "op": "parallel",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int"
+      }
+    }
+  },
+  "draw": 1,
+  "index": 46600,
+  "known_stall": null,
+  "position": "replace r.1.0.1 (render)"
+}

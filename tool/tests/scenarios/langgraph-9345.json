@@ -1,0 +1,48 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "recover",
+      "params": {},
+      "children": [
+        {
+          "op": "fail",
+          "params": {
+            "field": "x",
+            "predicate": "flag"
+          },
+          "children": [],
+          "uid": "r.0"
+        },
+        {
+          "op": "request",
+          "params": {
+            "dst": "x"
+          },
+          "children": [],
+          "uid": "r.1"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 3,
+        "flag": true
+      }
+    ],
+    "replies": {
+      "r.1": [
+        5
+      ]
+    },
+    "config": {
+      "langgraph.interrupts": "state"
+    }
+  }
+}

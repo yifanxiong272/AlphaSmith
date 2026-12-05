@@ -1,0 +1,41 @@
+{
+  "program": {
+    "schema": {
+      "x": "int",
+      "flag": "bool"
+    },
+    "root": {
+      "op": "map",
+      "params": {
+        "count": "x",
+        "index": "i"
+      },
+      "children": [
+        {
+          "op": "get",
+          "params": {
+            "namespace": "shared",
+            "key": "a",
+            "default": 0,
+            "dst": "y"
+          },
+          "children": [],
+          "uid": "r.0"
+        }
+      ],
+      "uid": "r"
+    }
+  },
+  "inputs": {
+    "calls": [
+      {
+        "x": 2,
+        "flag": true
+      }
+    ],
+    "replies": {},
+    "config": {
+      "llamaindex.resource": "async"
+    }
+  }
+}

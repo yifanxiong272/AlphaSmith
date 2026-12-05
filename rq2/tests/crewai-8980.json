@@ -1,0 +1,302 @@
+{
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "flag2": false,
+          "text": "\"",
+          "x": 26,
+          "x2": 68,
+          "x3": -1
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "text": "\"",
+          "x": 26,
+          "x2": 68,
+          "x3": -1
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "text": "\"",
+          "x": 26,
+          "x2": 68,
+          "x3": -1
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "text": "\"",
+          "x": 26,
+          "x2": 68,
+          "x3": -1
+        }
+      ],
+      "config": {
+        "crewai.api": "sync",
+        "crewai.cache": false,
+        "crewai.checkpoint_events": "finished",
+        "crewai.checkpoint_provider": "sqlite",
+        "crewai.feedback": "provider",
+        "crewai.max_checkpoints": null,
+        "crewai.methods": "async",
+        "crewai.persist": false,
+        "crewai.persist_scope": "class",
+        "crewai.persistence": "memory",
+        "crewai.restore": "fork",
+        "crewai.schedule": "as-is",
+        "crewai.state": "model",
+        "crewai.storage": "slow",
+        "crewai.stream": false,
+        "crewai.subgraph": "nested"
+      },
+      "replies": {
+        "r.0.0.0.0.1": [
+          2
+        ],
+        "r.0.0.1": [
+          false,
+          true,
+          false
+        ],
+        "r.0.1.0.0.0": [
+          true,
+          true,
+          true
+        ],
+        "r.0.1.0.0.1": [
+          57
+        ],
+        "r.0.1.1": [
+          88,
+          -1
+        ],
+        "r.1": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "field": "x2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": 0
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "field": "flag3"
+              }
+            ],
+            "turns": []
+          }
+        ]
+      },
+      "resumes": 1
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "length",
+                            "params": {
+                              "dst": "result",
+                              "src": "text"
+                            },
+                            "uid": "r.0.0.0.0.0"
+                          },
+                          {
+                            "children": [],
+                            "op": "request",
+                            "params": {
+                              "dst": "x3"
+                            },
+                            "uid": "r.0.0.0.0.1"
+                          }
+                        ],
+                        "op": "sequence",
+                        "params": {},
+                        "uid": "r.0.0.0.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "length",
+                        "params": {
+                          "dst": "y",
+                          "src": "text"
+                        },
+                        "uid": "r.0.0.0.1"
+                      }
+                    ],
+                    "op": "sequence",
+                    "params": {},
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "flaky",
+                    "params": {
+                      "field": "y"
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "sequence",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "flaky",
+                            "params": {
+                              "field": "x2"
+                            },
+                            "uid": "r.0.1.0.0.0"
+                          },
+                          {
+                            "children": [],
+                            "op": "request",
+                            "params": {
+                              "dst": "flag3"
+                            },
+                            "uid": "r.0.1.0.0.1"
+                          }
+                        ],
+                        "op": "sequence",
+                        "params": {},
+                        "uid": "r.0.1.0.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "put",
+                        "params": {
+                          "key": "b",
+                          "namespace": "other",
+                          "src": "x3"
+                        },
+                        "uid": "r.0.1.0.1"
+                      }
+                    ],
+                    "op": "sequence",
+                    "params": {},
+                    "uid": "r.0.1.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "flag3"
+                    },
+                    "uid": "r.0.1.1"
+                  }
+                ],
+                "op": "sequence",
+                "params": {},
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "size",
+                "interceptor": "forward",
+                "prompt": [
+                  "flag3",
+                  "x2"
+                ],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          {
+                            "var": "p0"
+                          }
+                        ],
+                        "op": "guard"
+                      },
+                      "defaults": {},
+                      "params": {
+                        "p0": "int"
+                      }
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          -3,
+                          {
+                            "var": "p0"
+                          }
+                        ],
+                        "op": "add"
+                      },
+                      "defaults": {},
+                      "params": {
+                        "p0": "int"
+                      }
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "text": "str",
+        "x": "int",
+        "x2": "int",
+        "x3": "int"
+      }
+    }
+  },
+  "draw": 2,
+  "index": 21857,
+  "known_stall": null,
+  "position": "after"
+}

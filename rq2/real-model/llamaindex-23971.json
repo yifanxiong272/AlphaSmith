@@ -1,0 +1,796 @@
+{
+  "of": "tests/llamaindex-23971.json",
+  "of_sha256": "39592fd792cafe5940ee86ea7a3380a636bcf7aafcc842f2841e4284790556e5",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "flag2": true,
+          "text": "a b😀☃ a b</s> a b中文​☃\u0000\"\\{x}中文</s></s>{x}​</s>{\"a\": 1}{x}\u001b[0ma\n\tb😀☃\u0000nulla\n\tb\u0000\u001b[0m\r\nhello中文☃{\"a\": 1}{\"a\": 1}é{x}hello中文\u001b[0m\u001b[0ma\n\tb​\\ null</s>a ba béhello😀😀a ba bhello\u0000é\u0000\u0000a\n\tbhello{x}\u001b[0ma\n\tb\u001b[0m{\"a\": 1}{\"a\": 1}\r\n😀</s>\\{x}😀\\{x}{x}\"中文\\</s>中文 é\u001b[0m{x}</s>☃\u0000\u0000\u001b[0m  \r\na ba\n\tb\u001b[0m\" {x}\u0000null\u0000中文\"a b\u0000\u001b[0m\\ \r\n\u001b[0m{\"a\": 1}​😀中文\u001b[0m☃helloa\n\tb☃null \r\n\u0000\"\\null{\"a\": 1}{x}​\"​\r\n​\u0000​hello😀😀\u0000 中文​​{x}hello\"a b\r\n\r\nnull中文{\"a\": 1} \u001b[0mé\\中文 \r\na\n\tb中文\"\\a b中文中文\r\nhelloé\u001b[0m\"\r\na bé null\"中文a\n\tb{\"a\": 1}null\\{\"a\": 1}{\"a\": 1}😀\u0000{x}a\n\tb\u001b[0m😀\u001b[0mhello\u001b[0m​中文\"a b{x}\\😀a\n\tbé​☃a\n\tba b中文\r\n😀​☃​a\n\tb\u0000a b{\"a\": 1}a b{x}​ \u001b[0m null\u001b[0m\u001b[0m\u001b[0ma ba b\u001b[0m中文​\r\nhello\r\n </s>中文😀😀nullhello \r\n  ​{\"a\": 1}hello\r\n☃\\☃\u0000中文a\n\tb\u0000\u001b[0mhello\r\n\\\r\nhello\u001b[0m{x}a\n\tb\\\u001b[0ma b\r\nnull中文{x}中文éa bhello\\\"\r\n\u001b[0m中文中文helloa\n\tb\\éhelloa\n\tba b​a ba\n\tbé 中文​\"\u0000helloa\n\tb\"{x}\u001b[0m😀\\\"</s>\"a b hello{\"a\": 1}null\u001b[0m😀😀a\n\tb​ éa\n\tb\\​é\r\n{\"a\": 1}a bhelloa b\r\n\u0000hello\"\u0000a\n\tb\u001b[0mnull\\\"{\"a\": 1}\u001b[0ménullhello​中文",
+          "text2": " ",
+          "x": 47,
+          "x2": 2147483647,
+          "x3": 9007199254740993
+        },
+        {
+          "flag": true,
+          "flag2": true,
+          "text": "\"",
+          "text2": "é",
+          "x": 9007199254740993,
+          "x2": -2,
+          "x3": 54
+        },
+        {
+          "flag": true,
+          "flag2": true,
+          "text": "\"",
+          "text2": "é",
+          "x": 9007199254740993,
+          "x2": -2,
+          "x3": 54
+        }
+      ],
+      "config": {
+        "llamaindex.agent": "workflow",
+        "llamaindex.api": "run",
+        "llamaindex.context": "fresh",
+        "llamaindex.events": "plain",
+        "llamaindex.heap": "context",
+        "llamaindex.join": "slots",
+        "llamaindex.progress": true,
+        "llamaindex.recovery": "inline",
+        "llamaindex.requests": "wait",
+        "llamaindex.resource": "async",
+        "llamaindex.resume": "journal",
+        "llamaindex.retry": "backoff",
+        "llamaindex.runs": 1,
+        "llamaindex.schedule": "as-is",
+        "llamaindex.serializer": "json",
+        "llamaindex.streaming": true,
+        "llamaindex.subgraph": "nested",
+        "llamaindex.timeout": null,
+        "llamaindex.validation": "graph",
+        "llamaindex.workers": 4
+      },
+      "replies": {
+        "r.0.0.0.0.0": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": true
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": true
+                  },
+                  "id": "c1",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "field": "flag"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": true
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {
+                    "p0": -1
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": false
+                  },
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": -39
+                  },
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": -9007199254740993
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.0.0.0.0.1.0": [
+          true,
+          false
+        ],
+        "r.0.0.0.1": [
+          false,
+          true
+        ],
+        "r.0.0.1.1.0": [
+          {
+            "answer": [
+              {
+                "field": "x2"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "field": "x2"
+              },
+              {
+                "field": "text"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.1.0": [
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "field": "flag2"
+              },
+              {
+                "call": "c2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": -9223372036854775808
+                  },
+                  "id": "c1",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": -31
+                  },
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "call": "c5"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c4"
+              },
+              {
+                "call": "c2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": -3
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": 2
+                  },
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": 9223372036854775807
+                  },
+                  "id": "c4",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c5",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "field": "flag2"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c3"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": 0
+                  },
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.1.1": [
+          {
+            "answer": [
+              {
+                "field": "flag2"
+              },
+              {
+                "field": "flag"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "field": "flag2"
+              },
+              {
+                "field": "flag2"
+              }
+            ],
+            "turns": []
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "text2",
+                                "interceptor": "none",
+                                "prompt": [
+                                  "flag",
+                                  "text2"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "not"
+                                      },
+                                      "defaults": {},
+                                      "params": {
+                                        "p0": "bool"
+                                      }
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "guard"
+                                      },
+                                      "defaults": {},
+                                      "params": {
+                                        "p0": "int"
+                                      }
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.0.0.0.0.0"
+                          },
+                          {
+                            "children": [
+                              {
+                                "children": [],
+                                "op": "flaky",
+                                "params": {
+                                  "field": "x"
+                                },
+                                "uid": "r.0.0.0.0.1.0"
+                              }
+                            ],
+                            "op": "repeat",
+                            "params": {
+                              "count": 1
+                            },
+                            "uid": "r.0.0.0.0.1"
+                          }
+                        ],
+                        "op": "sequence",
+                        "params": {},
+                        "uid": "r.0.0.0.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "flaky",
+                        "params": {
+                          "field": "x"
+                        },
+                        "uid": "r.0.0.0.1"
+                      }
+                    ],
+                    "op": "sequence",
+                    "params": {},
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "put",
+                            "params": {
+                              "key": "a",
+                              "namespace": "other",
+                              "src": "flag2"
+                            },
+                            "uid": "r.0.0.1.0.0"
+                          }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 1
+                        },
+                        "uid": "r.0.0.1.0"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "text2",
+                                "interceptor": "forward",
+                                "prompt": [
+                                  "text",
+                                  "x2"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          true
+                                        ],
+                                        "op": "not"
+                                      },
+                                      "defaults": {},
+                                      "params": {}
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          },
+                                          {
+                                            "var": "p1"
+                                          }
+                                        ],
+                                        "op": "concat"
+                                      },
+                                      "defaults": {
+                                        "p0": "helloa\n\tba\n\tb{\"a\": 1} \u0000\"a b中文\"</s>\"\r\na b☃{x}</s></s>\\中文é{x}{x}☃é☃null\u0000 é😀\r\nhelloé\\中文 é😀nullnulla ba\n\tb😀\r\n😀中文☃\u0000 null éa b😀\u0000{\"a\": 1}é\u0000\u0000hello😀 \u001b[0m\u0000é☃{x}null{x}  中文a\n\tbhellohello😀 ☃helloa\n\tb\u001b[0mé{\"a\": 1}中文☃helloa bé😀☃hellohelloa ba b\r\n中文\u0000</s>\"\\a ba\n\tb\u001b[0ma\n\tb​☃\u0000</s>a b\u001b[0m{x}nullé</s>☃\u001b[0m☃ \u0000{\"a\": 1}☃\u001b[0ma b\u001b[0m{x}​\r\n\u0000中文 hello\\ \u0000\"\"a\n\tbhello\u001b[0m\u0000é中文{\"a\": 1}éa\n\tb {x}a\n\tb😀​\u001b[0ma\n\tbhello☃☃☃null\u001b[0m​ \u001b[0m\r\nnulla\n\tbhello{x}a b☃😀\u001b[0m\r\n\r\n </s>a bhello中文éhello</s>😀{x}中文\\\u001b[0m\u0000☃{\"a\": 1}​​null😀a\n\tb\u001b[0mnull\\\u001b[0ma b null</s>\u001b[0m\u001b[0m中文\u0000é\u0000a\n\tb中文a\n\tb\r\nnulla\n\tba bhello☃{x}\u0000</s>a\n\tb{\"a\": 1}中文 \\​</s>\"\u001b[0m{x}☃中文中文\r\na b☃{\"a\": 1} a\n\tb\"☃\u0000\u0000\r\na b\r\n{\"a\": 1}null{x}{x}a b😀中文{\"a\": 1}éhelloa\n\tba b😀\r\n​\\​\"a b☃a\n\tba ba b</s>\r\nhello中文a b😀\u0000nullnull </s>{\"a\": 1}{\"a\": 1}hello\u0000\u001b[0m​\r\na\n\tb{\"a\": 1}é☃ a b\u0000nulla\n\tb</s>hello</s>😀 hellohello\r\nnull\u0000{\"a\": 1}é {x}null {\"a\": 1}helloa b\u001b[0ma b\u0000​\r\n\u001b[0ma ba\n\tb\u001b[0m\r\n\r\n\"helloa\n\tb​\u001b[0m中文\u0000hello​😀é\r\n☃helloé中文\u0000é\r\n\\​helloé",
+                                        "p1": "a b"
+                                      },
+                                      "params": {
+                                        "p0": "str",
+                                        "p1": "str"
+                                      }
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.0.0.1.1.0"
+                          }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 3
+                        },
+                        "uid": "r.0.0.1.1"
+                      }
+                    ],
+                    "op": "parallel",
+                    "params": {},
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "recover",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [],
+                                "op": "get",
+                                "params": {
+                                  "default": true,
+                                  "dst": "flag3",
+                                  "key": "a",
+                                  "namespace": "other"
+                                },
+                                "uid": "r.0.1.0.0.0.0"
+                              },
+                              {
+                                "children": [],
+                                "op": "get",
+                                "params": {
+                                  "default": -7,
+                                  "dst": "result",
+                                  "key": "a",
+                                  "namespace": "shared"
+                                },
+                                "uid": "r.0.1.0.0.0.1"
+                              }
+                            ],
+                            "op": "parallel",
+                            "params": {},
+                            "uid": "r.0.1.0.0.0"
+                          }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 1
+                        },
+                        "uid": "r.0.1.0.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "render",
+                        "params": {
+                          "dst": "size",
+                          "src": "result"
+                        },
+                        "uid": "r.0.1.0.1"
+                      }
+                    ],
+                    "op": "sequence",
+                    "params": {},
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 3
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "op": "model",
+                "params": {
+                  "agent": {
+                    "dst": "text2",
+                    "interceptor": "none",
+                    "prompt": [
+                      "flag",
+                      "flag2"
+                    ],
+                    "tools": [
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              {
+                                "var": "p0"
+                              }
+                            ],
+                            "op": "guard"
+                          },
+                          "defaults": {},
+                          "params": {
+                            "p0": "int"
+                          }
+                        },
+                        "name": "t0"
+                      },
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              2147483647,
+                              -58
+                            ],
+                            "op": "sub"
+                          },
+                          "defaults": {},
+                          "params": {}
+                        },
+                        "name": "t1"
+                      }
+                    ]
+                  }
+                },
+                "uid": "r.1.0"
+              },
+              {
+                "children": [],
+                "op": "model",
+                "params": {
+                  "agent": {
+                    "dst": "text2",
+                    "interceptor": "forward",
+                    "prompt": [
+                      "flag",
+                      "flag2"
+                    ],
+                    "tools": [
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              {
+                                "var": "p0"
+                              },
+                              {
+                                "var": "p1"
+                              }
+                            ],
+                            "op": "add"
+                          },
+                          "defaults": {
+                            "p0": 4611686018427387904,
+                            "p1": 0
+                          },
+                          "params": {
+                            "p0": "int",
+                            "p1": "int"
+                          }
+                        },
+                        "name": "t0"
+                      },
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              {
+                                "var": "p0"
+                              },
+                              {
+                                "var": "p1"
+                              }
+                            ],
+                            "op": "concat"
+                          },
+                          "defaults": {
+                            "p1": "</s>"
+                          },
+                          "params": {
+                            "p0": "str",
+                            "p1": "str"
+                          }
+                        },
+                        "name": "t1"
+                      }
+                    ]
+                  }
+                },
+                "uid": "r.1.1"
+              }
+            ],
+            "op": "recover",
+            "params": {},
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int",
+        "x2": "int",
+        "x3": "int"
+      }
+    }
+  }
+}
