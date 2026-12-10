@@ -69,7 +69,7 @@ workers.start()
 Path('worker.pid').write_text(str(workers.process.pid))
 while True:
     time.sleep(1)
-"""], cwd=tmp_path, start_new_session=True)
+"""], cwd=tmp_path, start_new_session=True, env={**os.environ, "TMPDIR": str(tmp_path)})  # Killed, it sweeps nothing.
     try:
         until(lambda: all((path := tmp_path / f"{name}.pid").exists() and path.read_text().isdigit()
                           for name in ("node", "worker")))

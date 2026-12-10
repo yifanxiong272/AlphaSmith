@@ -4,8 +4,11 @@ Test case i is one workflow with one input, and every decision in it is drawn fr
 any test case of a campaign can be drawn again alone.
 """
 
+import os
+import sys
 import traceback
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field, replace
 from functools import lru_cache
 from itertools import combinations, product
@@ -279,15 +282,33 @@ def explore(runner: Runner, config: Campaign, measurements: Measurements, rng):
 
 # --- The campaign -----------------------------------------------------------------------------------------------------
 
+@contextmanager
+def diverted(sink: Path):
+    """Standard error into a file for a while, also of the processes started meanwhile: what the frameworks print as
+    a campaign runs them, warnings and the errors of abandoned tasks, belongs to its record, not to its result."""
+    sys.stderr.flush()
+    terminal = os.dup(2)
+    with open(sink, "ab") as file:
+        os.dup2(file.fileno(), 2)
+    try:
+        yield
+    finally:
+        sys.stderr.flush()
+        os.dup2(terminal, 2)
+        os.close(terminal)
+
+
 def run_campaign(runner: Runner, config: Campaign, directory: Path) -> dict:
     """Attempt i draws its decisions from Random(start_seed + i)."""
     if config.max_seconds is None and config.max_cases is None:
         raise ValueError("a campaign needs max_seconds or max_cases")
     measurements = Measurements(directory, implementation=runner.meter)
     measurements.attempted = config.first_attempt
+    directory.mkdir(parents=True, exist_ok=True)
     try:
-        while not measurements.exhausted(config):
-            explore(runner, config, measurements, Random(config.start_seed + measurements.attempted))
+        with diverted(directory / "stderr.log"):
+            while not measurements.exhausted(config):
+                explore(runner, config, measurements, Random(config.start_seed + measurements.attempted))
     except KeyboardInterrupt:  # Stopped from outside (SIGINT, or SIGTERM through the CLI): record how far it got.
         measurements.stopped = True
     finally:

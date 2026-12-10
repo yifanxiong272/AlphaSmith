@@ -1,5 +1,9 @@
 """The inputs of a test case: the calls' initial states and the replies."""
 
+import json
+import os
+import subprocess
+import sys
 from dataclasses import replace
 from random import Random
 from types import SimpleNamespace
@@ -9,7 +13,7 @@ import pytest
 from agentsmith.analysis import analyze
 from agentsmith.contracts import INT64, Invalid, Type, sample
 from agentsmith.execution import Observation
-from agentsmith.fuzzing.campaign import Campaign, options_for, run_campaign
+from agentsmith.fuzzing.campaign import Campaign, diverted, options_for, run_campaign
 from agentsmith.fuzzing.diagnostics import Diagnostics
 from agentsmith.generation import generate_program, sample_calls, sample_inputs, sample_replies
 from agentsmith.ir import Case
@@ -86,20 +90,39 @@ def test_campaign_records_and_applies_the_call_bounds(tmp_path):
     assert sum(row["count"] for row in shapes) == 4
 
 
-def test_cli_forwards_the_call_bounds(monkeypatch):
+def test_a_campaign_keeps_what_the_frameworks_print_in_its_folder(tmp_path, capfd):
+    with diverted(tmp_path / "stderr.log"):
+        os.write(2, b"a framework's warning\n")
+        subprocess.run([sys.executable, "-c", "import sys; sys.stderr.write('and of a process it starts\\n')"], check=True)
+    os.write(2, b"the campaign's own\n")
+    assert (tmp_path / "stderr.log").read_text() == "a framework's warning\nand of a process it starts\n"
+    assert capfd.readouterr().err == "the campaign's own\n"
+
+
+@pytest.mark.parametrize("errors, code", [([], 1), ([{"attempt": 0}], 3)])
+def test_cli_forwards_the_call_bounds_and_ends_a_campaign_with_its_report(tmp_path, monkeypatch, capsys, errors, code):
     from agentsmith import cli
 
     seen = []
     def run(checked, config, directory):
         seen.append(config)
-        return {"harness_errors": [], "outcomes": {"verdict": {}}}
+        (directory / "finding-a").mkdir()
+        (directory / "finding-a" / "t.json").write_text('{"verdict": "crash"}')
+        (directory / "finding-a" / "seen").write_text("1 t.json")
+        return {"harness_errors": errors, "outcomes": {"verdict": {"crash": 1}}, "cases": 1, "findings": {"a": {}}}
     monkeypatch.setattr(cli, "select", lambda *args: ((), REGISTRY))
     monkeypatch.setattr(cli, "Runner", lambda *args, **kwargs: None)
     monkeypatch.setattr(cli, "meter", lambda *args: None)
     monkeypatch.setattr(cli.signal, "signal", lambda *args: None)
     monkeypatch.setattr(cli, "run_campaign", run)
-    assert cli.main(["run", "langgraph", "--max-cases", "1", "--min-invocations", "5", "--max-invocations", "5"]) == 0
+    assert cli.main(["--corpus", str(tmp_path), "run", "langgraph", "--max-cases", "1",
+                     "--min-invocations", "5", "--max-invocations", "5"]) == code
     assert seen[0].min_invocations == seen[0].max_invocations == 5
+    out, err = capsys.readouterr()
+    assert ("errors of α-Smith itself: 1" in err) == bool(errors)  # Said beside the result, which keeps its form.
+    assert json.loads(out) == {"test_cases": 1, "verdicts": {"crash": 1}, "signatures": 1, "reported": 1,
+                               "report": str(tmp_path / "condensed.tsv"), "summary": str(tmp_path / "summary.json")}
+    assert (tmp_path / "condensed.tsv").read_text().splitlines()[1] == "a\tearliest\tcrash\tfinding-a/t.json"
 
 
 def test_input_diagnostics_distinguish_values_from_dictionary_order():

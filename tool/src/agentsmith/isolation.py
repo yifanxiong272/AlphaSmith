@@ -28,7 +28,7 @@ from collections import Counter
 from contextlib import nullcontext
 from dataclasses import replace
 from time import monotonic
-from weakref import WeakSet
+from weakref import WeakSet, finalize
 
 from .execution import SUSPECT, Failure, Observation, observe
 from .processes import die_with_parent
@@ -254,6 +254,8 @@ class Workers:
             raise RuntimeError(f"cannot fork a worker beside {threading.active_count() - 1} live threads")
         self.channel, child = socket.socketpair()
         self.scratch = tempfile.mkdtemp(prefix="agentsmith-worker-")
+        # Removed with the worker, and at the latest when its owner is gone or the process ends.
+        self.sweep = finalize(self, shutil.rmtree, self.scratch, ignore_errors=True)
         try:
             PARENT_CHANNELS.add(self.channel)
             self.process = multiprocessing.get_context("fork").Process(
@@ -275,7 +277,7 @@ class Workers:
             if self.channel is not None:
                 self.channel.close()
             if self.scratch is not None:
-                shutil.rmtree(self.scratch, ignore_errors=True)
+                self.sweep()
             self.process = self.channel = self.previous = self.scratch = None  # A new worker has answered nothing yet.
 
 

@@ -35,16 +35,20 @@ The commands below use `.venv`, or `.venv-crewai` for CrewAI. `python -m pytest 
 ```sh
 agentsmith catalog langgraph                          # components, options and known defects
 agentsmith generate langgraph --seed 42               # one test case with its inferred contracts
-agentsmith --corpus OUT run langgraph --max-seconds 3600
-agentsmith --corpus OUT condense --seed 0             # the report of the campaign in OUT
+agentsmith --corpus OUT run langgraph --max-seconds 3600   # a campaign, which ends with its report
+agentsmith --corpus OUT condense --seed 1             # the report again, from another draw
 agentsmith --corpus OUT replay langgraph TEST.json
 agentsmith export langgraph TEST.json --out application.py
 agentsmith coverage langgraph --kind contexts --tests TEST.json...
 ```
 
-**A campaign** (`run`) generates and runs test cases until `--max-seconds` or `--max-cases`. Attempt i draws its decisions from `Random(start_seed + i)`, so a campaign is determined by its framework, seed and arguments, and `--first-attempt a --max-cases n` runs attempts a to a + n − 1 again. `--no-conditions` runs without the framework-specific conditions. The folder given by `--corpus` receives `summary.json`, rewritten every `--interval` seconds with the arguments, versions, attempts, verdicts and signatures, and one folder `finding-<signature>` per signature, which holds each distinct failing test case and, in `seen`, how often the signature was met and its first test case. A signature groups failing test cases by verdict and by how and where the run failed. It is not a bug, since one bug can show under several signatures and one signature can hold several bugs.
+A command writes its results to the folder given by `--corpus` (`corpus` by default) or the file given by `--out`, and removes what it puts in the temporary directory. CrewAI itself keeps a key under the home directory once it is imported.
 
-**The report** (`condense`) lists in `condensed.tsv`, for each signature, the first test case met and two drawn at random (`--keep`). The draw is seeded by `--seed`, the folder name and the signature, so the same folder always yields the same report.
+**A campaign** (`run`) generates and runs test cases until `--max-seconds` or `--max-cases`, in the folder given by `--corpus`, which must be new or empty. Attempt i draws its decisions from `Random(start_seed + i)`, so a campaign is determined by its framework, seed and arguments, and `--first-attempt a --max-cases n` runs attempts a to a + n − 1 again. `--no-conditions` runs without the framework-specific conditions.
+
+**The report**, `condensed.tsv` in that folder, is the result of a campaign: for each signature, the first test case met and two drawn at random. A signature groups failing test cases by verdict and by how and where the run failed. It is not a bug, since one bug can show under several signatures and one signature can hold several bugs. A campaign writes the report when it ends and prints where it is, with the number of test cases run, their verdicts and the number of signatures. `condense` writes it again: from another draw (`--seed`), with another number of test cases per signature (`--keep`), or for a campaign that was archived or killed. The draw is seeded by `--seed` (0 in a campaign), the folder name and the signature, so the same folder always yields the same report.
+
+**The details** stay in the same folder: `summary.json`, the full record, rewritten every `--interval` seconds with the arguments, versions, attempts, verdicts and signatures; one folder `finding-<signature>` per signature, which holds each distinct failing test case and, in `seen`, how often the signature was met and its first test case; and `stderr.log`, with what the frameworks themselves print as they run.
 
 **A replay** (`replay`) runs a saved test case on the reference and on the framework, prints both observations and the verdict, adds on standard error how the run departs from the reference, and exits with 1 unless the verdict is `passed`.
 

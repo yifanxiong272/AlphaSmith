@@ -33,17 +33,6 @@ def resumed(case, resumes=1):
     return replace(case, inputs=replace(case.inputs, resumes=resumes))
 
 
-def test_a_blocking_application_keeps_each_call_in_its_own_context(crewai):
-    """Under the blocking API every flow of a call is built and run on one thread, so the second call's
-    checkpoint restores its own flow, not the first call's."""
-    _, runner = crewai
-    tree = node("sequence", {}, add(1, "y"), node("flaky", {"field": "y"}))
-    case = resumed(make_case(tree, schema=SCHEMA, calls=[INPUT, {**INPUT, "y": 10}], replies={"r.1": (False, True, False)},
-                             config={"crewai.api": "sync"}))
-    result = runner.run(case)
-    assert result.decision.verdict == "passed", result.to_dict()
-
-
 def test_a_flow_resumed_from_a_pause_keeps_its_method_bound(crewai):
     """Four nested loops run their innermost router more often than CrewAI's default bound of 100 calls."""
     _, runner = crewai

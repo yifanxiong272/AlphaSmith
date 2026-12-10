@@ -1,9 +1,11 @@
 """CrewAI Flows invocation lifecycle."""
 
 import asyncio
+import atexit
 import json
 import logging
 import os
+import shutil
 import sqlite3
 import tempfile
 from contextlib import closing
@@ -16,8 +18,9 @@ from typing import Any
 for name in ("CREWAI_DISABLE_TELEMETRY", "CREWAI_DISABLE_VERSION_CHECK", "OTEL_SDK_DISABLED"):
     os.environ.setdefault(name, "true")  # CrewAI sends no telemetry and checks no version online.
 os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
-# Every flow opens a default memory, whose store CrewAI keeps under this directory.
-os.environ.setdefault("CREWAI_STORAGE_DIR", tempfile.mkdtemp(prefix="agentsmith-crewai-storage-"))
+if "CREWAI_STORAGE_DIR" not in os.environ:  # Every flow opens a default memory, whose store CrewAI keeps there.
+    os.environ["CREWAI_STORAGE_DIR"] = tempfile.mkdtemp(prefix="agentsmith-crewai-storage-")
+    atexit.register(shutil.rmtree, os.environ["CREWAI_STORAGE_DIR"], ignore_errors=True)
 
 import pyarrow  # noqa: F401  Loaded before workers fork, as macOS cannot initialize it in a forked child.
 from crewai import CheckpointConfig

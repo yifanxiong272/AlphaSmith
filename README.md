@@ -28,7 +28,7 @@ uv pip install -p .venv/bin/python --no-deps -e . && source .venv/bin/activate
 
 ## Example
 
-Fuzz LangGraph for ten minutes, keeping every failing test case in `out/`:
+Fuzz LangGraph for ten minutes. The campaign ends with its report, `out/condensed.tsv`, which lists the distinct failures it found with test cases that reveal each. The details, every failing test case and the full record of the campaign, stay in `out/`:
 
 ```bash
 agentsmith --corpus out run langgraph --max-seconds 600

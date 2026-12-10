@@ -77,7 +77,8 @@ def main(argv=None) -> int:
     gen.add_argument("--seed", type=int, required=True)
     gen.add_argument("--max-nodes", type=int, default=15)
     gen.add_argument("--min-nodes", type=int, default=1)
-    run = add_command(commands, "run", "random search: case i draws every decision from seed start_seed + i")
+    run = add_command(commands, "run", "a campaign: case i draws every decision from seed start_seed + i; "
+                      "it ends with its report, condensed.tsv")
     campaign_options(run)
     run.add_argument("--start-seed", type=int, default=0)
     run.add_argument("--first-attempt", type=int, default=0,
@@ -90,8 +91,8 @@ def main(argv=None) -> int:
     export.add_argument("artifact", type=Path)
     export.add_argument("--out", type=Path, required=True, help="the application's file")
     export.add_argument("--timeout", type=float, default=5)
-    condensed = commands.add_parser("condense", help="condense a campaign's reports for triage: of each signature, "
-                                    "the first test case met and others drawn at random, listed in condensed.tsv")
+    condensed = commands.add_parser("condense", help="write a campaign's report again, as condensed.tsv: of each "
+                                    "signature, the first test case met and others drawn at random")
     condensed.add_argument("--seed", type=int, default=0)
     condensed.add_argument("--keep", type=int, default=3, help="test cases kept of each signature")
     measure = add_command(commands, "coverage", "measure what saved test cases cover of the frameworks' code")
@@ -176,8 +177,14 @@ def main(argv=None) -> int:
             # SIGINT and SIGTERM both stop it here, and it still writes its final summary.
             for stop in (signal.SIGINT, signal.SIGTERM):
                 signal.signal(stop, stopping)
-            result = run_campaign(runner, config, args.corpus)
-            failed = exit_code(result)
+            summary = run_campaign(runner, config, args.corpus)
+            failed = exit_code(summary)
+            if summary["harness_errors"]:
+                note = f"errors of α-Smith itself: {len(summary['harness_errors'])}, see harness_errors in summary.json"
+            # A campaign ends with its report; summary.json holds everything else that it recorded.
+            result = {"test_cases": summary["cases"], "verdicts": summary["outcomes"]["verdict"],
+                      "signatures": len(summary["findings"]), "reported": len(condense(args.corpus, 0)),
+                      "report": str(args.corpus / "condensed.tsv"), "summary": str(args.corpus / "summary.json")}
     except ImportError as exc:
         parser.error(f"install the selected framework or measurement extra: {exc}")
     except (Invalid, ValueError, KeyError) as exc:
