@@ -1,6 +1,6 @@
 # α-Smith
 
-α-Smith tests agent frameworks. Guided by a contract system, it synthesizes well-formed workflows in a unified workflow language, together with their inputs, and runs each test case through the native APIs of a framework. Three oracles judge each run: crashes, hangs, and a differential oracle that checks both the result and the execution against a reference semantics. Model nodes are part of the language and their replies are scripted inputs, so no language model or network service takes part in a run.
+α-Smith tests agent frameworks. Guided by a contract system, it synthesizes well-formed workflows in a unified workflow language, together with their inputs, and runs each test case through the native APIs of a framework. Three oracles judge each run: crash detection, a liveness check, and a differential oracle that checks both the result and the execution against a reference semantics. Model nodes are part of the language and their replies are scripted inputs, so no language model or network service takes part in a run.
 
 | Name | Framework | Version | Options |
 |---|---|---|---|
@@ -44,9 +44,11 @@ agentsmith coverage langgraph --kind contexts --tests TEST.json...
 
 A command writes its results to the folder given by `--corpus` (`corpus` by default) or the file given by `--out`, and removes what it puts in the temporary directory. CrewAI itself keeps a key under the home directory once it is imported.
 
-**A campaign** (`run`) generates and runs test cases until `--max-seconds` or `--max-cases`, in the folder given by `--corpus`, which must be new or empty. Attempt i draws its decisions from `Random(start_seed + i)`, so a campaign is determined by its framework, seed and arguments, and `--first-attempt a --max-cases n` runs attempts a to a + n − 1 again. `--no-conditions` runs without the framework-specific conditions.
+**A campaign** (`run`) generates and runs test cases until `--max-seconds` or `--max-cases` and writes to the folder given by `--corpus`, which must be new or empty. Every `--interval` seconds (60 by default), it prints a line on standard error with the time and the counts so far. Attempt i draws its decisions from `Random(start_seed + i)`, so a campaign is determined by its framework, seed and arguments, and `--first-attempt a --max-cases n` runs attempts a to a + n − 1 again. `--no-conditions` runs without the framework-specific conditions.
 
-**The report**, `condensed.tsv` in that folder, is the result of a campaign: for each signature, the first test case met and two drawn at random. A signature groups failing test cases by verdict and by how and where the run failed. It is not a bug, since one bug can show under several signatures and one signature can hold several bugs. A campaign writes the report when it ends and prints where it is, with the number of test cases run, their verdicts and the number of signatures. `condense` writes it again: from another draw (`--seed`), with another number of test cases per signature (`--keep`), or for a campaign that was archived or killed. The draw is seeded by `--seed` (0 in a campaign), the folder name and the signature, so the same folder always yields the same report.
+**The verdict** of a test case is `passed`; `finding`, where the result or the execution departs from the reference; `crash`; `hang`; `inconclusive`, where an execution ran out of time without a repeated stall; or `invalid`, where the reference itself cannot run the workflow within its contracts, for instance because its arithmetic leaves the value range, so no framework runs it.
+
+**The report**, `condensed.tsv` in the folder of a campaign, is its result: for each signature, the first test case met and two drawn at random. A signature groups failing test cases by verdict and by how and where the run failed. It is not a bug, since one bug can show under several signatures and one signature can hold several bugs. A campaign writes the report when it ends and prints where it is, with the number of test cases run, their verdicts and the number of signatures. `condense` writes it again: from another draw (`--seed`), with another number of test cases per signature (`--keep`), or for a campaign that was archived or killed. The draw is seeded by `--seed` (0 in a campaign), the folder name and the signature, so the same folder always yields the same report.
 
 **The details** stay in the same folder: `summary.json`, the full record, rewritten every `--interval` seconds with the arguments, versions, attempts, verdicts and signatures; one folder `finding-<signature>` per signature, which holds each distinct failing test case and, in `seen`, how often the signature was met and its first test case; and `stderr.log`, with what the frameworks themselves print as they run.
 
@@ -72,7 +74,7 @@ agentsmith --corpus OUT run FRAMEWORK --start-seed SEED --max-seconds SECONDS \
     --max-nodes 30 --max-invocations 5 --require-model --timeout 10 --stall-window 2
 ```
 
-and the defaults otherwise. A workflow has at most 30 nodes and contains a model node, a test case makes up to 5 calls, an execution has 10 seconds, and 2 seconds without CPU progress make it suspect. A suspect execution is repeated once in a fresh process with 60 seconds, and a stall that repeats is a hang.
+and the defaults otherwise. A workflow has at most 30 nodes and contains a model node, a test case makes up to 5 calls, an execution has 10 seconds, and 2 seconds without CPU progress make it suspect. A suspect execution is repeated once in a fresh process with 60 seconds, and a stall that repeats is a hang. In RQ3, `n10` and `n60` set `--max-nodes` to 10 and 60, and `no-conditions` adds `--no-conditions`.
 
 ## Known defects
 
@@ -104,7 +106,7 @@ case
     └── resumes    how often a failed call is resumed, 0 to 2
 ```
 
-The `uid` of a node is its path from the root (`r`, `r.0`, `r.0.1`). The language has 12 atoms (`add`, `assign`, `render`, `length`, `put`, `get`, `invoke`, `store`, `fail`, `flaky`, `request`, `model`) and 9 composites (`sequence`, `choice`, `repeat`, `loop`, `parallel`, `map`, `retry`, `recover`, `subgraph`).
+The `uid` of a node is its path from the root (`r`, `r.0`, `r.0.1`). The language has 12 atoms (`add`, `assign`, `render`, `length`, `put`, `get`, `invoke`, `store`, `fail`, `flaky`, `request`, `model`) and 9 composites (`sequence`, `choice`, `repeat`, `loop`, `parallel`, `map`, `retry`, `recover`, `subgraph`). The paper names four of them differently: agent (`model`), seq (`sequence`), par (`parallel`) and sub (`subgraph`).
 
 ## Code
 

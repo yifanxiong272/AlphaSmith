@@ -277,7 +277,6 @@ def explore(runner: Runner, config: Campaign, measurements: Measurements, rng):
         if (case is not None and not recorded and measurements.implementation is not None
                 and index not in measurements.unmeasured):
             measurements.unmeasured.append(index)
-    measurements.point(runner, config)
 
 
 # --- The campaign -----------------------------------------------------------------------------------------------------
@@ -285,30 +284,35 @@ def explore(runner: Runner, config: Campaign, measurements: Measurements, rng):
 @contextmanager
 def diverted(sink: Path):
     """Standard error into a file for a while, also of the processes started meanwhile: what the frameworks print as
-    a campaign runs them, warnings and the errors of abandoned tasks, belongs to its record, not to its result."""
+    a campaign runs them, warnings and the errors of abandoned tasks, belongs to its record, not to its result.
+    Yields the stream that standard error was, for what the campaign itself says meanwhile."""
     sys.stderr.flush()
     terminal = os.dup(2)
     with open(sink, "ab") as file:
         os.dup2(file.fileno(), 2)
     try:
-        yield
+        with open(terminal, "w", closefd=False) as stream:
+            yield stream
     finally:
         sys.stderr.flush()
         os.dup2(terminal, 2)
         os.close(terminal)
 
 
-def run_campaign(runner: Runner, config: Campaign, directory: Path) -> dict:
-    """Attempt i draws its decisions from Random(start_seed + i)."""
+def run_campaign(runner: Runner, config: Campaign, directory: Path, progress=None) -> dict:
+    """Attempt i draws its decisions from Random(start_seed + i). `progress`, if given, puts the summary of each
+    progress point in a line, which goes to the standard error that the campaign started with."""
     if config.max_seconds is None and config.max_cases is None:
         raise ValueError("a campaign needs max_seconds or max_cases")
     measurements = Measurements(directory, implementation=runner.meter)
     measurements.attempted = config.first_attempt
     directory.mkdir(parents=True, exist_ok=True)
     try:
-        with diverted(directory / "stderr.log"):
+        with diverted(directory / "stderr.log") as terminal:
             while not measurements.exhausted(config):
                 explore(runner, config, measurements, Random(config.start_seed + measurements.attempted))
+                if (summary := measurements.point(runner, config)) and progress:
+                    print(progress(summary), file=terminal, flush=True)
     except KeyboardInterrupt:  # Stopped from outside (SIGINT, or SIGTERM through the CLI): record how far it got.
         measurements.stopped = True
     finally:

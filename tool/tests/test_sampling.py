@@ -91,12 +91,13 @@ def test_campaign_records_and_applies_the_call_bounds(tmp_path):
 
 
 def test_a_campaign_keeps_what_the_frameworks_print_in_its_folder(tmp_path, capfd):
-    with diverted(tmp_path / "stderr.log"):
+    with diverted(tmp_path / "stderr.log") as terminal:
         os.write(2, b"a framework's warning\n")
         subprocess.run([sys.executable, "-c", "import sys; sys.stderr.write('and of a process it starts\\n')"], check=True)
+        print("the campaign's progress", file=terminal, flush=True)
     os.write(2, b"the campaign's own\n")
     assert (tmp_path / "stderr.log").read_text() == "a framework's warning\nand of a process it starts\n"
-    assert capfd.readouterr().err == "the campaign's own\n"
+    assert capfd.readouterr().err == "the campaign's progress\nthe campaign's own\n"
 
 
 @pytest.mark.parametrize("errors, code", [([], 1), ([{"attempt": 0}], 3)])
@@ -104,8 +105,10 @@ def test_cli_forwards_the_call_bounds_and_ends_a_campaign_with_its_report(tmp_pa
     from agentsmith import cli
 
     seen = []
-    def run(checked, config, directory):
+    def run(checked, config, directory, progress):
         seen.append(config)
+        assert progress({"duration_s": 60.2, "outcomes": {"verdict": {"passed": 2}}, "cases": 2, "findings": {}}) == (
+            '{"elapsed_s": 60, "signatures": 0, "test_cases": 2, "verdicts": {"passed": 2}}')
         (directory / "finding-a").mkdir()
         (directory / "finding-a" / "t.json").write_text('{"verdict": "crash"}')
         (directory / "finding-a" / "seen").write_text("1 t.json")

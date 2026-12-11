@@ -387,7 +387,7 @@ def test_random_campaign_requires_a_budget(tmp_path):
         run_campaign(runner(), Campaign(), tmp_path)
 
 
-def test_rejected_generation_still_refreshes_progress(tmp_path, monkeypatch):
+def test_rejected_generation_still_refreshes_progress(tmp_path, monkeypatch, capfd):
     from types import SimpleNamespace
 
     from agentsmith.contracts import Invalid
@@ -413,8 +413,12 @@ def test_rejected_generation_still_refreshes_progress(tmp_path, monkeypatch):
         original_init(self)
         self.started = self.last_point = clock[0]
     monkeypatch.setattr(campaign.Measurements, "__post_init__", initialize)
-    summary = run_campaign(checked, Campaign(max_cases=4, interval=1), tmp_path)
+    summary = run_campaign(checked, Campaign(max_cases=4, interval=1), tmp_path,
+                           progress=lambda summary: f"{summary['generation']['rejected']} rejected")
     assert summary["generation"] == {"attempted": 4, "rejected": 4}
+    # Each progress point is also said where standard error was, not in the campaign's record of the frameworks.
+    assert capfd.readouterr().err.splitlines() == [f"{count} rejected" for count in (1, 2, 3, 4)]
+    assert (tmp_path / "stderr.log").read_text() == ""
     assert snapshots[0] is None
     assert [snapshot["generation"]["rejected"] if snapshot else None for snapshot in snapshots[1:]] == [1, 2, 3]
     assert all(not snapshot["final"] for snapshot in snapshots[1:])

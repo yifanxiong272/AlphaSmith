@@ -28,7 +28,7 @@ uv pip install -p .venv/bin/python --no-deps -e . && source .venv/bin/activate
 
 ## Example
 
-Fuzz LangGraph for ten minutes. The campaign ends with its report, `out/condensed.tsv`, which lists the distinct failures it found with test cases that reveal each. The details, every failing test case and the full record of the campaign, stay in `out/`:
+Fuzz LangGraph for ten minutes. The campaign prints a line of progress every minute and ends with its report, `out/condensed.tsv`, which lists the distinct failures it found with test cases that reveal each. The details, every failing test case and the full record of the campaign, stay in `out/`:
 
 ```bash
 agentsmith --corpus out run langgraph --max-seconds 600
@@ -64,7 +64,7 @@ AssertionError: the run differs from the expected one
 | [`rq2/`](rq2) | The 108 bugs, a test case that reveals each, and that test case as a standalone application |
 | [`rq3/`](rq3) | Contract-guided construction against random generation, and runs with other workflow sizes and without the framework-specific conditions |
 
-Test cases are JSON files, described in [`tool/README.md`](tool/README.md). In them, the agent component is named `model`, and the composites seq, par and sub are `sequence`, `parallel` and `subgraph`.
+Test cases are JSON files, described in [`tool/README.md`](tool/README.md).
 
 <details><summary><b>rq1</b></summary>
 
@@ -80,7 +80,7 @@ Test cases are JSON files, described in [`tool/README.md`](tool/README.md). In t
 
 <details><summary><b>rq2</b></summary>
 
-- `bugs.tsv`: the 108 bugs, 89 of them new, with their issue, status as of 4 December 2026, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug.
+- `bugs.tsv`: the 108 bugs, 89 of them new, with their issue, status as of 4 December 2026, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug. A silent failure has the verdict `finding`; its oracle is the checking that reveals it, `result differential` (result-level) or `execution check` (execution-level). The consequence of a new bug is its type.
 - `tests/`: the selected test case of each bug.
 - `applications/`: each selected test case as an application of its framework (`.mjs` for LangGraph.js and Mastra), written by `agentsmith export`.
 - `patches/`: timing-only changes that make five timing-dependent bugs show in every replay, and the condition that CrewAI #8974 needs.

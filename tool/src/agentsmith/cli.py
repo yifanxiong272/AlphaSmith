@@ -53,7 +53,9 @@ def campaign_options(parser):
                              "or edges in their calling contexts; requires the measurement extra")
     parser.add_argument("--max-seconds", type=float, help="wall-clock budget for the campaign")
     parser.add_argument("--max-cases", type=int, help="case budget for the campaign")
-    parser.add_argument("--interval", type=float, default=60, help="seconds between progress points")
+    parser.add_argument("--interval", type=float, default=60,
+                        help="seconds between progress points, each a line on standard error and a refresh of "
+                             "summary.json")
     parser.add_argument("--checkpoint", type=float, default=3600,
                         help="seconds between checkpoints of the statements and branches newly covered, "
                              "with --coverage statements")
@@ -177,13 +179,12 @@ def main(argv=None) -> int:
             # SIGINT and SIGTERM both stop it here, and it still writes its final summary.
             for stop in (signal.SIGINT, signal.SIGTERM):
                 signal.signal(stop, stopping)
-            summary = run_campaign(runner, config, args.corpus)
+            summary = run_campaign(runner, config, args.corpus, progress)
             failed = exit_code(summary)
             if summary["harness_errors"]:
                 note = f"errors of α-Smith itself: {len(summary['harness_errors'])}, see harness_errors in summary.json"
             # A campaign ends with its report; summary.json holds everything else that it recorded.
-            result = {"test_cases": summary["cases"], "verdicts": summary["outcomes"]["verdict"],
-                      "signatures": len(summary["findings"]), "reported": len(condense(args.corpus, 0)),
+            result = {**counts(summary), "reported": len(condense(args.corpus, 0)),
                       "report": str(args.corpus / "condensed.tsv"), "summary": str(args.corpus / "summary.json")}
     except ImportError as exc:
         parser.error(f"install the selected framework or measurement extra: {exc}")
@@ -237,6 +238,17 @@ def brief(checked: RunResult) -> str:
 
 def stopping(signum, frame):
     raise KeyboardInterrupt
+
+
+def counts(summary: dict) -> dict:
+    """How far a campaign is: the test cases run, their verdicts and the signatures of the failing ones."""
+    return {"test_cases": summary["cases"], "verdicts": summary["outcomes"]["verdict"],
+            "signatures": len(summary["findings"])}
+
+
+def progress(summary: dict) -> str:
+    """A progress point of a campaign in one line: the time and the counts so far."""
+    return json.dumps({"elapsed_s": round(summary["duration_s"]), **counts(summary)}, sort_keys=True)
 
 
 def exit_code(summary) -> int:
