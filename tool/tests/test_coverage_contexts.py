@@ -52,13 +52,12 @@ def test_an_edge_reached_from_two_call_sites_is_one_edge_in_two_contexts(traced)
     meter.merge(meter.executed())
     in_leaf = [(chain, before, after) for chain, before, after in meter.seen if chain[0].endswith(":leaf")]
     assert len({(before, after) for _, before, after in in_leaf}) * 2 == len(in_leaf)
-    counts = meter.snapshot()
-    assert counts["contexts"] == counts["edges"] + len(in_leaf) // 2
+    assert meter.snapshot()["contexts"] == len(meter.seen)
 
 
 def test_a_missing_measurement_is_not_an_execution_that_covered_nothing(traced):
     _, meter = traced("def sample():\n    return 1\n")
     meter.merge({})
-    assert meter.snapshot() == {"executions": 0, "edges": 0, "contexts": 0}
+    assert meter.snapshot() == {"executions": 0, "contexts": 0}
     meter.merge({"edges": set()})
-    assert meter.snapshot(detail=True) == {"executions": 1, "edges": 0, "contexts": 0, "growth": [(0, 0)]}
+    assert meter.snapshot(detail=True) == {"executions": 1, "contexts": 0, "growth": [0]}

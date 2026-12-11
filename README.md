@@ -73,7 +73,7 @@ Test cases are JSON files, described in [`tool/README.md`](tool/README.md).
 - `alpha-smith/triaged.tsv`: the 620 reported test cases, the earliest and two drawn at random of each signature (`agentsmith condense --seed 20261111`), with the bugs that each reveals.
 - `logichunter/`, `fuzz4all/`: the same for the baselines, with their reported test cases in `reported/` and the cost of their model calls in `runs.tsv`.
 - `coverage/statement-coverage.tsv`: the statement coverage of each technique over time. Campaigns of α-Smith record their progress only at intervals, while coverage rises fastest in the first seconds, so those seconds are replayed test case by test case and joined to the replay of the rest.
-- `coverage/edge-coverage.tsv`: the edges and full-context edges covered as up to 1,000 randomly drawn test cases of each technique accumulate, on each Python framework.
+- `coverage/edge-coverage.tsv`: the full-context edges covered as up to 1,000 randomly drawn test cases of each technique accumulate, on each Python framework.
 - `coverage/executed-statements.tsv.gz`: the statements that each test case run on a Python framework executes.
 
 </details>

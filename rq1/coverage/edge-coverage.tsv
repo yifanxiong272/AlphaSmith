@@ -1,493 +1,493 @@
-technique	framework	test_cases	edges	full_context_edges
-alpha-smith	langgraph	1	6515	19758
-alpha-smith	langgraph	2	8744	34695
-alpha-smith	langgraph	3	10087	48996
-alpha-smith	langgraph	4	10331	51041
-alpha-smith	langgraph	5	10864	62487
-alpha-smith	langgraph	6	12518	70189
-alpha-smith	langgraph	7	12635	71856
-alpha-smith	langgraph	8	12696	77210
-alpha-smith	langgraph	10	12849	89397
-alpha-smith	langgraph	12	12909	95773
-alpha-smith	langgraph	15	12963	108714
-alpha-smith	langgraph	18	13078	117477
-alpha-smith	langgraph	22	13125	145100
-alpha-smith	langgraph	26	13147	149892
-alpha-smith	langgraph	32	13376	162792
-alpha-smith	langgraph	38	13513	176312
-alpha-smith	langgraph	46	13526	199385
-alpha-smith	langgraph	56	13828	230326
-alpha-smith	langgraph	68	14066	240909
-alpha-smith	langgraph	83	14109	256573
-alpha-smith	langgraph	100	14255	280751
-alpha-smith	langgraph	121	14335	298939
-alpha-smith	langgraph	147	14344	310930
-alpha-smith	langgraph	178	14363	315720
-alpha-smith	langgraph	215	14368	325948
-alpha-smith	langgraph	261	14393	375413
-alpha-smith	langgraph	316	14484	385009
-alpha-smith	langgraph	383	14496	406324
-alpha-smith	langgraph	464	14564	433462
-alpha-smith	langgraph	562	14612	442906
-alpha-smith	langgraph	681	14620	467257
-alpha-smith	langgraph	825	14646	475544
-alpha-smith	langgraph	1000	14655	508508
-alpha-smith	microsoft	1	4351	9304
-alpha-smith	microsoft	2	4356	10450
-alpha-smith	microsoft	3	4609	15931
-alpha-smith	microsoft	4	4898	17767
-alpha-smith	microsoft	5	4900	17769
-alpha-smith	microsoft	6	6561	27486
-alpha-smith	microsoft	7	6733	29804
-alpha-smith	microsoft	8	7339	32824
-alpha-smith	microsoft	10	8795	48083
-alpha-smith	microsoft	12	8996	55206
-alpha-smith	microsoft	15	9144	62738
-alpha-smith	microsoft	18	9199	82043
-alpha-smith	microsoft	22	9312	100023
-alpha-smith	microsoft	26	9329	118355
-alpha-smith	microsoft	32	9367	134016
-alpha-smith	microsoft	38	9466	142691
-alpha-smith	microsoft	46	9466	164454
-alpha-smith	microsoft	56	9726	176063
-alpha-smith	microsoft	68	9726	190884
-alpha-smith	microsoft	83	9805	209362
-alpha-smith	microsoft	100	9894	231036
-alpha-smith	microsoft	121	9933	247719
-alpha-smith	microsoft	147	9980	295402
-alpha-smith	microsoft	178	9988	306872
-alpha-smith	microsoft	215	10111	324734
-alpha-smith	microsoft	261	10118	343465
-alpha-smith	microsoft	316	10118	371453
-alpha-smith	microsoft	383	10153	384430
-alpha-smith	microsoft	464	10156	407675
-alpha-smith	microsoft	562	10178	437383
-alpha-smith	microsoft	681	10184	451608
-alpha-smith	microsoft	825	10200	481753
-alpha-smith	microsoft	1000	10222	506881
-alpha-smith	adk	1	4619	8251
-alpha-smith	adk	2	4737	11211
-alpha-smith	adk	3	5837	14462
-alpha-smith	adk	4	6274	15327
-alpha-smith	adk	5	6285	15397
-alpha-smith	adk	6	6285	20754
-alpha-smith	adk	7	6424	21929
-alpha-smith	adk	8	6701	25938
-alpha-smith	adk	10	6762	26819
-alpha-smith	adk	12	6769	29816
-alpha-smith	adk	15	6906	31253
-alpha-smith	adk	18	6930	31673
-alpha-smith	adk	22	7117	33836
-alpha-smith	adk	26	7214	34355
-alpha-smith	adk	32	7275	35465
-alpha-smith	adk	38	7288	35739
-alpha-smith	adk	46	7311	36163
-alpha-smith	adk	56	7403	37376
-alpha-smith	adk	68	7433	37814
-alpha-smith	adk	83	7466	38446
-alpha-smith	adk	100	7523	38995
-alpha-smith	adk	121	7525	39283
-alpha-smith	adk	147	7540	39441
-alpha-smith	adk	178	7550	39672
-alpha-smith	adk	215	7554	39788
-alpha-smith	adk	261	7595	40327
-alpha-smith	adk	316	7608	40494
-alpha-smith	adk	383	7653	40916
-alpha-smith	adk	464	7662	41146
-alpha-smith	adk	562	7667	41426
-alpha-smith	adk	681	7680	41512
-alpha-smith	adk	825	7704	41988
-alpha-smith	adk	1000	7704	42033
-alpha-smith	llamaindex	1	4037	10493
-alpha-smith	llamaindex	2	4252	15019
-alpha-smith	llamaindex	3	4359	16733
-alpha-smith	llamaindex	4	4696	18672
-alpha-smith	llamaindex	5	4698	18682
-alpha-smith	llamaindex	6	4702	18688
-alpha-smith	llamaindex	7	4716	18710
-alpha-smith	llamaindex	8	4723	18886
-alpha-smith	llamaindex	10	4727	19752
-alpha-smith	llamaindex	12	4868	19994
-alpha-smith	llamaindex	15	4954	20154
-alpha-smith	llamaindex	18	5228	21570
-alpha-smith	llamaindex	22	5290	22618
-alpha-smith	llamaindex	26	5362	23560
-alpha-smith	llamaindex	32	5394	24137
-alpha-smith	llamaindex	38	5441	24373
-alpha-smith	llamaindex	46	5704	26177
-alpha-smith	llamaindex	56	6010	29970
-alpha-smith	llamaindex	68	6127	30597
-alpha-smith	llamaindex	83	6219	31278
-alpha-smith	llamaindex	100	6219	31390
-alpha-smith	llamaindex	121	6267	31536
-alpha-smith	llamaindex	147	6267	31599
-alpha-smith	llamaindex	178	6322	34024
-alpha-smith	llamaindex	215	6328	34318
-alpha-smith	llamaindex	261	6344	34989
-alpha-smith	llamaindex	316	6358	35451
-alpha-smith	llamaindex	383	6364	35966
-alpha-smith	llamaindex	464	6404	36391
-alpha-smith	llamaindex	562	6404	36586
-alpha-smith	llamaindex	681	6408	37060
-alpha-smith	llamaindex	825	6434	37489
-alpha-smith	llamaindex	1000	6451	38221
-alpha-smith	crewai	1	3094	10112
-alpha-smith	crewai	2	3262	12713
-alpha-smith	crewai	3	3316	15891
-alpha-smith	crewai	4	3699	18649
-alpha-smith	crewai	5	3833	23449
-alpha-smith	crewai	6	3833	23494
-alpha-smith	crewai	7	3863	24774
-alpha-smith	crewai	8	3863	28149
-alpha-smith	crewai	10	3864	28991
-alpha-smith	crewai	12	3864	29031
-alpha-smith	crewai	15	3872	29627
-alpha-smith	crewai	18	3893	29758
-alpha-smith	crewai	22	3893	34975
-alpha-smith	crewai	26	3893	35015
-alpha-smith	crewai	32	3899	35113
-alpha-smith	crewai	38	3899	37590
-alpha-smith	crewai	46	4101	40086
-alpha-smith	crewai	56	4462	43971
-alpha-smith	crewai	68	4466	44429
-alpha-smith	crewai	83	4473	46328
-alpha-smith	crewai	100	4473	47951
-alpha-smith	crewai	121	4476	50136
-alpha-smith	crewai	147	4592	52920
-alpha-smith	crewai	178	4592	54548
-alpha-smith	crewai	215	4596	55853
-alpha-smith	crewai	261	4613	57654
-alpha-smith	crewai	316	4649	61792
-alpha-smith	crewai	383	4653	62092
-alpha-smith	crewai	464	4666	68384
-alpha-smith	crewai	562	4669	70548
-alpha-smith	crewai	681	4674	72079
-alpha-smith	crewai	825	4681	72306
-alpha-smith	crewai	1000	4684	73061
-logichunter	langgraph	1	216	216
-logichunter	langgraph	2	246	248
-logichunter	langgraph	3	271	273
-logichunter	langgraph	4	283	290
-logichunter	langgraph	5	519	551
-logichunter	langgraph	6	519	551
-logichunter	langgraph	7	3095	4322
-logichunter	langgraph	8	3097	4324
-logichunter	langgraph	10	3296	4775
-logichunter	langgraph	12	3399	5023
-logichunter	langgraph	15	3793	5732
-logichunter	langgraph	18	3833	5809
-logichunter	langgraph	22	4938	9792
-logichunter	langgraph	26	5089	10060
-logichunter	langgraph	32	5364	10532
-logichunter	langgraph	38	6784	15327
-logichunter	langgraph	46	7357	18562
-logichunter	langgraph	56	7489	18775
-logichunter	langgraph	68	7757	20756
-logichunter	langgraph	83	9156	25495
-logichunter	langgraph	100	10054	29456
-logichunter	langgraph	121	10216	31707
-logichunter	langgraph	147	10492	34591
-logichunter	langgraph	178	11032	36498
-logichunter	langgraph	215	11448	39298
-logichunter	langgraph	261	11773	40758
-logichunter	langgraph	316	11998	42371
-logichunter	langgraph	383	12442	52090
-logichunter	langgraph	464	12902	55833
-logichunter	langgraph	562	13411	61190
-logichunter	langgraph	681	13748	63000
-logichunter	langgraph	825	14236	67357
-logichunter	langgraph	1000	14521	69677
-logichunter	microsoft	1	0	0
-logichunter	microsoft	2	11	11
-logichunter	microsoft	3	45	45
-logichunter	microsoft	4	219	317
-logichunter	microsoft	5	235	337
-logichunter	microsoft	6	282	387
-logichunter	microsoft	7	375	484
-logichunter	microsoft	8	375	484
-logichunter	microsoft	10	489	598
-logichunter	microsoft	12	1141	1407
-logichunter	microsoft	15	2255	3419
-logichunter	microsoft	18	2280	3739
-logichunter	microsoft	22	2581	4253
-logichunter	microsoft	26	3213	5237
-logichunter	microsoft	32	3235	5277
-logichunter	microsoft	38	3303	6125
-logichunter	microsoft	46	3426	6964
-logichunter	microsoft	56	3507	7325
-logichunter	microsoft	68	4102	8439
-logichunter	microsoft	83	4329	9357
-logichunter	microsoft	100	4985	10768
-logichunter	microsoft	121	5213	11273
-logichunter	microsoft	147	5453	12740
-logichunter	microsoft	178	5627	13520
-logichunter	microsoft	215	5706	13915
-logichunter	microsoft	261	6182	15420
-logichunter	microsoft	316	6617	18244
-logichunter	microsoft	383	7069	20709
-logichunter	microsoft	464	7152	21263
-logichunter	microsoft	562	7393	23420
-logichunter	microsoft	681	7566	24113
-logichunter	microsoft	825	7936	25304
-logichunter	microsoft	1000	8034	26034
-logichunter	adk	1	108	117
-logichunter	adk	2	108	117
-logichunter	adk	3	153	162
-logichunter	adk	4	437	465
-logichunter	adk	5	473	501
-logichunter	adk	6	478	506
-logichunter	adk	7	501	529
-logichunter	adk	8	895	1055
-logichunter	adk	10	897	1065
-logichunter	adk	12	903	1071
-logichunter	adk	15	915	1083
-logichunter	adk	18	945	1165
-logichunter	adk	22	960	1188
-logichunter	adk	26	969	1197
-logichunter	adk	32	1009	1237
-logichunter	adk	38	1009	1237
-logichunter	adk	46	1080	1379
-logichunter	adk	56	1264	1689
-logichunter	adk	68	1326	1792
-logichunter	adk	83	1380	1863
-logichunter	adk	100	1878	2601
-logichunter	adk	121	2068	2958
-logichunter	adk	147	2155	3131
-logichunter	adk	178	2236	3298
-logichunter	adk	215	2324	3451
-logichunter	adk	261	2446	3658
-logichunter	adk	316	2510	3796
-logichunter	adk	383	2613	4069
-logichunter	adk	464	2668	4188
-logichunter	adk	562	4355	7219
-logichunter	adk	681	4630	7800
-logichunter	adk	825	4723	8018
-logichunter	adk	1000	4810	11167
-logichunter	llamaindex	1	0	0
-logichunter	llamaindex	2	17	17
-logichunter	llamaindex	3	30	30
-logichunter	llamaindex	4	38	38
-logichunter	llamaindex	5	262	400
-logichunter	llamaindex	6	2318	3351
-logichunter	llamaindex	7	2326	3365
-logichunter	llamaindex	8	2345	3557
-logichunter	llamaindex	10	2366	3669
-logichunter	llamaindex	12	2470	3801
-logichunter	llamaindex	15	2511	3877
-logichunter	llamaindex	18	2741	4148
-logichunter	llamaindex	22	2819	4274
-logichunter	llamaindex	26	2845	4301
-logichunter	llamaindex	32	2866	4351
-logichunter	llamaindex	38	3326	6243
-logichunter	llamaindex	46	3528	7495
-logichunter	llamaindex	56	3922	8776
-logichunter	llamaindex	68	3968	8869
-logichunter	llamaindex	83	3998	8982
-logichunter	llamaindex	100	4113	10510
-logichunter	llamaindex	121	4261	11752
-logichunter	llamaindex	147	4780	16512
-logichunter	llamaindex	178	4960	16930
-logichunter	llamaindex	215	4976	17235
-logichunter	llamaindex	261	5122	17466
-logichunter	llamaindex	316	5146	17580
-logichunter	llamaindex	383	5248	18168
-logichunter	llamaindex	464	5338	20863
-logichunter	llamaindex	562	5431	21208
-logichunter	llamaindex	681	5445	21779
-logichunter	llamaindex	825	5512	21934
-logichunter	llamaindex	1000	5573	22125
-logichunter	crewai	1	1297	2335
-logichunter	crewai	2	1706	3752
-logichunter	crewai	3	1719	4189
-logichunter	crewai	4	2534	9128
-logichunter	crewai	5	2649	9283
-logichunter	crewai	6	2655	9291
-logichunter	crewai	7	2660	9456
-logichunter	crewai	8	2662	9482
-logichunter	crewai	10	2765	9681
-logichunter	crewai	12	2774	9690
-logichunter	crewai	15	2888	10283
-logichunter	crewai	18	2911	10391
-logichunter	crewai	22	2918	10398
-logichunter	crewai	26	2989	10479
-logichunter	crewai	32	3089	10625
-logichunter	crewai	38	3187	11360
-logichunter	crewai	46	3227	11412
-logichunter	crewai	56	3321	12971
-logichunter	crewai	68	3366	13133
-logichunter	crewai	83	3418	13965
-logichunter	crewai	100	3688	14914
-logichunter	crewai	121	3807	16529
-logichunter	crewai	147	3817	16571
-logichunter	crewai	178	3856	17308
-logichunter	crewai	215	3895	18006
-logichunter	crewai	261	3952	18091
-logichunter	crewai	316	3992	18488
-logichunter	crewai	383	4005	18623
-logichunter	crewai	464	4462	19399
-logichunter	crewai	562	4468	20087
-logichunter	crewai	681	4985	28125
-logichunter	crewai	825	5008	28279
-logichunter	crewai	1000	5070	28445
-fuzz4all	langgraph	1	0	0
-fuzz4all	langgraph	2	2447	3259
-fuzz4all	langgraph	3	2447	3259
-fuzz4all	langgraph	4	2524	3401
-fuzz4all	langgraph	5	2534	3411
-fuzz4all	langgraph	6	2742	3985
-fuzz4all	langgraph	7	2744	3990
-fuzz4all	langgraph	8	2744	3990
-fuzz4all	langgraph	10	3421	7003
-fuzz4all	langgraph	12	3422	7004
-fuzz4all	langgraph	15	3584	7825
-fuzz4all	langgraph	18	3627	7874
-fuzz4all	langgraph	22	3627	7874
-fuzz4all	langgraph	26	3627	7874
-fuzz4all	langgraph	32	3638	7887
-fuzz4all	langgraph	38	3640	7889
-fuzz4all	langgraph	46	3657	7963
-fuzz4all	langgraph	56	3742	10957
-fuzz4all	langgraph	68	3742	10957
-fuzz4all	langgraph	83	3750	11041
-fuzz4all	langgraph	100	3760	11051
-fuzz4all	langgraph	121	3844	11804
-fuzz4all	langgraph	147	3863	14171
-fuzz4all	langgraph	178	3866	14184
-fuzz4all	langgraph	215	3896	15748
-fuzz4all	langgraph	261	3954	15971
-fuzz4all	langgraph	316	3971	15989
-fuzz4all	langgraph	383	4014	16099
-fuzz4all	langgraph	464	4022	16507
-fuzz4all	langgraph	562	4075	16745
-fuzz4all	langgraph	681	4102	16920
-fuzz4all	langgraph	825	4129	17046
-fuzz4all	langgraph	1000	4151	17189
-fuzz4all	microsoft	1	5	5
-fuzz4all	microsoft	2	5	5
-fuzz4all	microsoft	3	5	5
-fuzz4all	microsoft	4	5	5
-fuzz4all	microsoft	5	115	152
-fuzz4all	microsoft	6	115	152
-fuzz4all	microsoft	7	115	152
-fuzz4all	microsoft	8	118	155
-fuzz4all	microsoft	10	127	174
-fuzz4all	microsoft	12	132	179
-fuzz4all	microsoft	15	132	179
-fuzz4all	microsoft	18	132	179
-fuzz4all	microsoft	22	132	179
-fuzz4all	microsoft	26	132	179
-fuzz4all	microsoft	32	132	179
-fuzz4all	microsoft	38	132	179
-fuzz4all	microsoft	46	132	179
-fuzz4all	microsoft	56	137	184
-fuzz4all	microsoft	68	137	200
-fuzz4all	microsoft	83	139	202
-fuzz4all	microsoft	100	144	207
-fuzz4all	microsoft	121	144	207
-fuzz4all	microsoft	147	144	207
-fuzz4all	microsoft	178	145	208
-fuzz4all	microsoft	215	147	210
-fuzz4all	microsoft	261	153	216
-fuzz4all	microsoft	316	159	222
-fuzz4all	microsoft	383	280	356
-fuzz4all	microsoft	464	280	356
-fuzz4all	microsoft	562	280	364
-fuzz4all	microsoft	681	283	367
-fuzz4all	microsoft	825	283	367
-fuzz4all	microsoft	1000	283	367
-fuzz4all	adk	1	321	480
-fuzz4all	adk	2	354	558
-fuzz4all	adk	3	354	558
-fuzz4all	adk	4	354	562
-fuzz4all	adk	5	354	562
-fuzz4all	adk	6	354	562
-fuzz4all	adk	7	354	562
-fuzz4all	adk	8	354	575
-fuzz4all	adk	10	354	584
-fuzz4all	adk	12	354	584
-fuzz4all	adk	15	354	584
-fuzz4all	adk	18	354	584
-fuzz4all	adk	22	355	593
-fuzz4all	adk	26	370	651
-fuzz4all	adk	32	370	651
-fuzz4all	adk	38	375	683
-fuzz4all	adk	46	378	686
-fuzz4all	adk	56	378	706
-fuzz4all	adk	68	378	706
-fuzz4all	adk	83	387	715
-fuzz4all	adk	100	387	718
-fuzz4all	adk	121	392	723
-fuzz4all	adk	147	392	723
-fuzz4all	adk	178	392	724
-fuzz4all	adk	215	395	727
-fuzz4all	adk	261	395	727
-fuzz4all	adk	316	395	727
-fuzz4all	adk	383	398	730
-fuzz4all	adk	464	398	730
-fuzz4all	adk	562	398	738
-fuzz4all	adk	681	400	746
-fuzz4all	adk	825	402	748
-fuzz4all	adk	1000	402	748
-fuzz4all	llamaindex	1	0	0
-fuzz4all	llamaindex	2	533	853
-fuzz4all	llamaindex	3	2321	3325
-fuzz4all	llamaindex	4	2321	3325
-fuzz4all	llamaindex	5	2321	3325
-fuzz4all	llamaindex	6	2524	3722
-fuzz4all	llamaindex	7	2524	3722
-fuzz4all	llamaindex	8	2524	3722
-fuzz4all	llamaindex	10	2553	3757
-fuzz4all	llamaindex	12	2553	3757
-fuzz4all	llamaindex	15	2574	3838
-fuzz4all	llamaindex	18	2581	3858
-fuzz4all	llamaindex	22	2620	3925
-fuzz4all	llamaindex	26	2626	5586
-fuzz4all	llamaindex	32	2639	5599
-fuzz4all	llamaindex	38	2641	5611
-fuzz4all	llamaindex	46	2641	5635
-fuzz4all	llamaindex	56	2748	5898
-fuzz4all	llamaindex	68	2808	5967
-fuzz4all	llamaindex	83	2852	6046
-fuzz4all	llamaindex	100	2870	6119
-fuzz4all	llamaindex	121	2954	6277
-fuzz4all	llamaindex	147	2954	6288
-fuzz4all	llamaindex	178	2977	6372
-fuzz4all	llamaindex	215	3172	6894
-fuzz4all	llamaindex	261	3172	8561
-fuzz4all	llamaindex	316	3215	8629
-fuzz4all	llamaindex	383	3220	8647
-fuzz4all	llamaindex	464	3221	8654
-fuzz4all	llamaindex	562	3231	8749
-fuzz4all	llamaindex	681	3243	8791
-fuzz4all	llamaindex	825	3265	10604
-fuzz4all	llamaindex	1000	3278	10664
-fuzz4all	crewai	1	1388	2541
-fuzz4all	crewai	2	1417	4013
-fuzz4all	crewai	3	1419	4015
-fuzz4all	crewai	4	1423	4019
-fuzz4all	crewai	5	1423	4019
-fuzz4all	crewai	6	1428	4024
-fuzz4all	crewai	7	1428	4024
-fuzz4all	crewai	8	1428	4026
-fuzz4all	crewai	10	1445	4060
-fuzz4all	crewai	12	1445	4060
-fuzz4all	crewai	15	1445	4060
-fuzz4all	crewai	18	1445	4060
-fuzz4all	crewai	22	1445	4064
-fuzz4all	crewai	26	1445	4068
-fuzz4all	crewai	32	1537	4567
-fuzz4all	crewai	38	1537	4567
-fuzz4all	crewai	46	1550	4965
-fuzz4all	crewai	56	1562	5328
-fuzz4all	crewai	68	1574	5343
-fuzz4all	crewai	83	1576	5400
-fuzz4all	crewai	100	1576	5400
-fuzz4all	crewai	121	1580	5404
-fuzz4all	crewai	147	1718	6442
-fuzz4all	crewai	178	1728	6710
-fuzz4all	crewai	215	1745	8438
-fuzz4all	crewai	261	1785	9367
-fuzz4all	crewai	316	1785	9367
-fuzz4all	crewai	383	1882	9866
-fuzz4all	crewai	464	1939	10748
-fuzz4all	crewai	537	1945	10755
+technique	framework	test_cases	full_context_edges
+alpha-smith	langgraph	1	19758
+alpha-smith	langgraph	2	34695
+alpha-smith	langgraph	3	48996
+alpha-smith	langgraph	4	51041
+alpha-smith	langgraph	5	62487
+alpha-smith	langgraph	6	70189
+alpha-smith	langgraph	7	71856
+alpha-smith	langgraph	8	77210
+alpha-smith	langgraph	10	89397
+alpha-smith	langgraph	12	95773
+alpha-smith	langgraph	15	108714
+alpha-smith	langgraph	18	117477
+alpha-smith	langgraph	22	145100
+alpha-smith	langgraph	26	149892
+alpha-smith	langgraph	32	162792
+alpha-smith	langgraph	38	176312
+alpha-smith	langgraph	46	199385
+alpha-smith	langgraph	56	230326
+alpha-smith	langgraph	68	240909
+alpha-smith	langgraph	83	256573
+alpha-smith	langgraph	100	280751
+alpha-smith	langgraph	121	298939
+alpha-smith	langgraph	147	310930
+alpha-smith	langgraph	178	315720
+alpha-smith	langgraph	215	325948
+alpha-smith	langgraph	261	375413
+alpha-smith	langgraph	316	385009
+alpha-smith	langgraph	383	406324
+alpha-smith	langgraph	464	433462
+alpha-smith	langgraph	562	442906
+alpha-smith	langgraph	681	467257
+alpha-smith	langgraph	825	475544
+alpha-smith	langgraph	1000	508508
+alpha-smith	microsoft	1	9304
+alpha-smith	microsoft	2	10450
+alpha-smith	microsoft	3	15931
+alpha-smith	microsoft	4	17767
+alpha-smith	microsoft	5	17769
+alpha-smith	microsoft	6	27486
+alpha-smith	microsoft	7	29804
+alpha-smith	microsoft	8	32824
+alpha-smith	microsoft	10	48083
+alpha-smith	microsoft	12	55206
+alpha-smith	microsoft	15	62738
+alpha-smith	microsoft	18	82043
+alpha-smith	microsoft	22	100023
+alpha-smith	microsoft	26	118355
+alpha-smith	microsoft	32	134016
+alpha-smith	microsoft	38	142691
+alpha-smith	microsoft	46	164454
+alpha-smith	microsoft	56	176063
+alpha-smith	microsoft	68	190884
+alpha-smith	microsoft	83	209362
+alpha-smith	microsoft	100	231036
+alpha-smith	microsoft	121	247719
+alpha-smith	microsoft	147	295402
+alpha-smith	microsoft	178	306872
+alpha-smith	microsoft	215	324734
+alpha-smith	microsoft	261	343465
+alpha-smith	microsoft	316	371453
+alpha-smith	microsoft	383	384430
+alpha-smith	microsoft	464	407675
+alpha-smith	microsoft	562	437383
+alpha-smith	microsoft	681	451608
+alpha-smith	microsoft	825	481753
+alpha-smith	microsoft	1000	506881
+alpha-smith	adk	1	8251
+alpha-smith	adk	2	11211
+alpha-smith	adk	3	14462
+alpha-smith	adk	4	15327
+alpha-smith	adk	5	15397
+alpha-smith	adk	6	20754
+alpha-smith	adk	7	21929
+alpha-smith	adk	8	25938
+alpha-smith	adk	10	26819
+alpha-smith	adk	12	29816
+alpha-smith	adk	15	31253
+alpha-smith	adk	18	31673
+alpha-smith	adk	22	33836
+alpha-smith	adk	26	34355
+alpha-smith	adk	32	35465
+alpha-smith	adk	38	35739
+alpha-smith	adk	46	36163
+alpha-smith	adk	56	37376
+alpha-smith	adk	68	37814
+alpha-smith	adk	83	38446
+alpha-smith	adk	100	38995
+alpha-smith	adk	121	39283
+alpha-smith	adk	147	39441
+alpha-smith	adk	178	39672
+alpha-smith	adk	215	39788
+alpha-smith	adk	261	40327
+alpha-smith	adk	316	40494
+alpha-smith	adk	383	40916
+alpha-smith	adk	464	41146
+alpha-smith	adk	562	41426
+alpha-smith	adk	681	41512
+alpha-smith	adk	825	41988
+alpha-smith	adk	1000	42033
+alpha-smith	llamaindex	1	10493
+alpha-smith	llamaindex	2	15019
+alpha-smith	llamaindex	3	16733
+alpha-smith	llamaindex	4	18672
+alpha-smith	llamaindex	5	18682
+alpha-smith	llamaindex	6	18688
+alpha-smith	llamaindex	7	18710
+alpha-smith	llamaindex	8	18886
+alpha-smith	llamaindex	10	19752
+alpha-smith	llamaindex	12	19994
+alpha-smith	llamaindex	15	20154
+alpha-smith	llamaindex	18	21570
+alpha-smith	llamaindex	22	22618
+alpha-smith	llamaindex	26	23560
+alpha-smith	llamaindex	32	24137
+alpha-smith	llamaindex	38	24373
+alpha-smith	llamaindex	46	26177
+alpha-smith	llamaindex	56	29970
+alpha-smith	llamaindex	68	30597
+alpha-smith	llamaindex	83	31278
+alpha-smith	llamaindex	100	31390
+alpha-smith	llamaindex	121	31536
+alpha-smith	llamaindex	147	31599
+alpha-smith	llamaindex	178	34024
+alpha-smith	llamaindex	215	34318
+alpha-smith	llamaindex	261	34989
+alpha-smith	llamaindex	316	35451
+alpha-smith	llamaindex	383	35966
+alpha-smith	llamaindex	464	36391
+alpha-smith	llamaindex	562	36586
+alpha-smith	llamaindex	681	37060
+alpha-smith	llamaindex	825	37489
+alpha-smith	llamaindex	1000	38221
+alpha-smith	crewai	1	10112
+alpha-smith	crewai	2	12713
+alpha-smith	crewai	3	15891
+alpha-smith	crewai	4	18649
+alpha-smith	crewai	5	23449
+alpha-smith	crewai	6	23494
+alpha-smith	crewai	7	24774
+alpha-smith	crewai	8	28149
+alpha-smith	crewai	10	28991
+alpha-smith	crewai	12	29031
+alpha-smith	crewai	15	29627
+alpha-smith	crewai	18	29758
+alpha-smith	crewai	22	34975
+alpha-smith	crewai	26	35015
+alpha-smith	crewai	32	35113
+alpha-smith	crewai	38	37590
+alpha-smith	crewai	46	40086
+alpha-smith	crewai	56	43971
+alpha-smith	crewai	68	44429
+alpha-smith	crewai	83	46328
+alpha-smith	crewai	100	47951
+alpha-smith	crewai	121	50136
+alpha-smith	crewai	147	52920
+alpha-smith	crewai	178	54548
+alpha-smith	crewai	215	55853
+alpha-smith	crewai	261	57654
+alpha-smith	crewai	316	61792
+alpha-smith	crewai	383	62092
+alpha-smith	crewai	464	68384
+alpha-smith	crewai	562	70548
+alpha-smith	crewai	681	72079
+alpha-smith	crewai	825	72306
+alpha-smith	crewai	1000	73061
+logichunter	langgraph	1	216
+logichunter	langgraph	2	248
+logichunter	langgraph	3	273
+logichunter	langgraph	4	290
+logichunter	langgraph	5	551
+logichunter	langgraph	6	551
+logichunter	langgraph	7	4322
+logichunter	langgraph	8	4324
+logichunter	langgraph	10	4775
+logichunter	langgraph	12	5023
+logichunter	langgraph	15	5732
+logichunter	langgraph	18	5809
+logichunter	langgraph	22	9792
+logichunter	langgraph	26	10060
+logichunter	langgraph	32	10532
+logichunter	langgraph	38	15327
+logichunter	langgraph	46	18562
+logichunter	langgraph	56	18775
+logichunter	langgraph	68	20756
+logichunter	langgraph	83	25495
+logichunter	langgraph	100	29456
+logichunter	langgraph	121	31707
+logichunter	langgraph	147	34591
+logichunter	langgraph	178	36498
+logichunter	langgraph	215	39298
+logichunter	langgraph	261	40758
+logichunter	langgraph	316	42371
+logichunter	langgraph	383	52090
+logichunter	langgraph	464	55833
+logichunter	langgraph	562	61190
+logichunter	langgraph	681	63000
+logichunter	langgraph	825	67357
+logichunter	langgraph	1000	69677
+logichunter	microsoft	1	0
+logichunter	microsoft	2	11
+logichunter	microsoft	3	45
+logichunter	microsoft	4	317
+logichunter	microsoft	5	337
+logichunter	microsoft	6	387
+logichunter	microsoft	7	484
+logichunter	microsoft	8	484
+logichunter	microsoft	10	598
+logichunter	microsoft	12	1407
+logichunter	microsoft	15	3419
+logichunter	microsoft	18	3739
+logichunter	microsoft	22	4253
+logichunter	microsoft	26	5237
+logichunter	microsoft	32	5277
+logichunter	microsoft	38	6125
+logichunter	microsoft	46	6964
+logichunter	microsoft	56	7325
+logichunter	microsoft	68	8439
+logichunter	microsoft	83	9357
+logichunter	microsoft	100	10768
+logichunter	microsoft	121	11273
+logichunter	microsoft	147	12740
+logichunter	microsoft	178	13520
+logichunter	microsoft	215	13915
+logichunter	microsoft	261	15420
+logichunter	microsoft	316	18244
+logichunter	microsoft	383	20709
+logichunter	microsoft	464	21263
+logichunter	microsoft	562	23420
+logichunter	microsoft	681	24113
+logichunter	microsoft	825	25304
+logichunter	microsoft	1000	26034
+logichunter	adk	1	117
+logichunter	adk	2	117
+logichunter	adk	3	162
+logichunter	adk	4	465
+logichunter	adk	5	501
+logichunter	adk	6	506
+logichunter	adk	7	529
+logichunter	adk	8	1055
+logichunter	adk	10	1065
+logichunter	adk	12	1071
+logichunter	adk	15	1083
+logichunter	adk	18	1165
+logichunter	adk	22	1188
+logichunter	adk	26	1197
+logichunter	adk	32	1237
+logichunter	adk	38	1237
+logichunter	adk	46	1379
+logichunter	adk	56	1689
+logichunter	adk	68	1792
+logichunter	adk	83	1863
+logichunter	adk	100	2601
+logichunter	adk	121	2958
+logichunter	adk	147	3131
+logichunter	adk	178	3298
+logichunter	adk	215	3451
+logichunter	adk	261	3658
+logichunter	adk	316	3796
+logichunter	adk	383	4069
+logichunter	adk	464	4188
+logichunter	adk	562	7219
+logichunter	adk	681	7800
+logichunter	adk	825	8018
+logichunter	adk	1000	11167
+logichunter	llamaindex	1	0
+logichunter	llamaindex	2	17
+logichunter	llamaindex	3	30
+logichunter	llamaindex	4	38
+logichunter	llamaindex	5	400
+logichunter	llamaindex	6	3351
+logichunter	llamaindex	7	3365
+logichunter	llamaindex	8	3557
+logichunter	llamaindex	10	3669
+logichunter	llamaindex	12	3801
+logichunter	llamaindex	15	3877
+logichunter	llamaindex	18	4148
+logichunter	llamaindex	22	4274
+logichunter	llamaindex	26	4301
+logichunter	llamaindex	32	4351
+logichunter	llamaindex	38	6243
+logichunter	llamaindex	46	7495
+logichunter	llamaindex	56	8776
+logichunter	llamaindex	68	8869
+logichunter	llamaindex	83	8982
+logichunter	llamaindex	100	10510
+logichunter	llamaindex	121	11752
+logichunter	llamaindex	147	16512
+logichunter	llamaindex	178	16930
+logichunter	llamaindex	215	17235
+logichunter	llamaindex	261	17466
+logichunter	llamaindex	316	17580
+logichunter	llamaindex	383	18168
+logichunter	llamaindex	464	20863
+logichunter	llamaindex	562	21208
+logichunter	llamaindex	681	21779
+logichunter	llamaindex	825	21934
+logichunter	llamaindex	1000	22125
+logichunter	crewai	1	2335
+logichunter	crewai	2	3752
+logichunter	crewai	3	4189
+logichunter	crewai	4	9128
+logichunter	crewai	5	9283
+logichunter	crewai	6	9291
+logichunter	crewai	7	9456
+logichunter	crewai	8	9482
+logichunter	crewai	10	9681
+logichunter	crewai	12	9690
+logichunter	crewai	15	10283
+logichunter	crewai	18	10391
+logichunter	crewai	22	10398
+logichunter	crewai	26	10479
+logichunter	crewai	32	10625
+logichunter	crewai	38	11360
+logichunter	crewai	46	11412
+logichunter	crewai	56	12971
+logichunter	crewai	68	13133
+logichunter	crewai	83	13965
+logichunter	crewai	100	14914
+logichunter	crewai	121	16529
+logichunter	crewai	147	16571
+logichunter	crewai	178	17308
+logichunter	crewai	215	18006
+logichunter	crewai	261	18091
+logichunter	crewai	316	18488
+logichunter	crewai	383	18623
+logichunter	crewai	464	19399
+logichunter	crewai	562	20087
+logichunter	crewai	681	28125
+logichunter	crewai	825	28279
+logichunter	crewai	1000	28445
+fuzz4all	langgraph	1	0
+fuzz4all	langgraph	2	3259
+fuzz4all	langgraph	3	3259
+fuzz4all	langgraph	4	3401
+fuzz4all	langgraph	5	3411
+fuzz4all	langgraph	6	3985
+fuzz4all	langgraph	7	3990
+fuzz4all	langgraph	8	3990
+fuzz4all	langgraph	10	7003
+fuzz4all	langgraph	12	7004
+fuzz4all	langgraph	15	7825
+fuzz4all	langgraph	18	7874
+fuzz4all	langgraph	22	7874
+fuzz4all	langgraph	26	7874
+fuzz4all	langgraph	32	7887
+fuzz4all	langgraph	38	7889
+fuzz4all	langgraph	46	7963
+fuzz4all	langgraph	56	10957
+fuzz4all	langgraph	68	10957
+fuzz4all	langgraph	83	11041
+fuzz4all	langgraph	100	11051
+fuzz4all	langgraph	121	11804
+fuzz4all	langgraph	147	14171
+fuzz4all	langgraph	178	14184
+fuzz4all	langgraph	215	15748
+fuzz4all	langgraph	261	15971
+fuzz4all	langgraph	316	15989
+fuzz4all	langgraph	383	16099
+fuzz4all	langgraph	464	16507
+fuzz4all	langgraph	562	16745
+fuzz4all	langgraph	681	16920
+fuzz4all	langgraph	825	17046
+fuzz4all	langgraph	1000	17189
+fuzz4all	microsoft	1	5
+fuzz4all	microsoft	2	5
+fuzz4all	microsoft	3	5
+fuzz4all	microsoft	4	5
+fuzz4all	microsoft	5	152
+fuzz4all	microsoft	6	152
+fuzz4all	microsoft	7	152
+fuzz4all	microsoft	8	155
+fuzz4all	microsoft	10	174
+fuzz4all	microsoft	12	179
+fuzz4all	microsoft	15	179
+fuzz4all	microsoft	18	179
+fuzz4all	microsoft	22	179
+fuzz4all	microsoft	26	179
+fuzz4all	microsoft	32	179
+fuzz4all	microsoft	38	179
+fuzz4all	microsoft	46	179
+fuzz4all	microsoft	56	184
+fuzz4all	microsoft	68	200
+fuzz4all	microsoft	83	202
+fuzz4all	microsoft	100	207
+fuzz4all	microsoft	121	207
+fuzz4all	microsoft	147	207
+fuzz4all	microsoft	178	208
+fuzz4all	microsoft	215	210
+fuzz4all	microsoft	261	216
+fuzz4all	microsoft	316	222
+fuzz4all	microsoft	383	356
+fuzz4all	microsoft	464	356
+fuzz4all	microsoft	562	364
+fuzz4all	microsoft	681	367
+fuzz4all	microsoft	825	367
+fuzz4all	microsoft	1000	367
+fuzz4all	adk	1	480
+fuzz4all	adk	2	558
+fuzz4all	adk	3	558
+fuzz4all	adk	4	562
+fuzz4all	adk	5	562
+fuzz4all	adk	6	562
+fuzz4all	adk	7	562
+fuzz4all	adk	8	575
+fuzz4all	adk	10	584
+fuzz4all	adk	12	584
+fuzz4all	adk	15	584
+fuzz4all	adk	18	584
+fuzz4all	adk	22	593
+fuzz4all	adk	26	651
+fuzz4all	adk	32	651
+fuzz4all	adk	38	683
+fuzz4all	adk	46	686
+fuzz4all	adk	56	706
+fuzz4all	adk	68	706
+fuzz4all	adk	83	715
+fuzz4all	adk	100	718
+fuzz4all	adk	121	723
+fuzz4all	adk	147	723
+fuzz4all	adk	178	724
+fuzz4all	adk	215	727
+fuzz4all	adk	261	727
+fuzz4all	adk	316	727
+fuzz4all	adk	383	730
+fuzz4all	adk	464	730
+fuzz4all	adk	562	738
+fuzz4all	adk	681	746
+fuzz4all	adk	825	748
+fuzz4all	adk	1000	748
+fuzz4all	llamaindex	1	0
+fuzz4all	llamaindex	2	853
+fuzz4all	llamaindex	3	3325
+fuzz4all	llamaindex	4	3325
+fuzz4all	llamaindex	5	3325
+fuzz4all	llamaindex	6	3722
+fuzz4all	llamaindex	7	3722
+fuzz4all	llamaindex	8	3722
+fuzz4all	llamaindex	10	3757
+fuzz4all	llamaindex	12	3757
+fuzz4all	llamaindex	15	3838
+fuzz4all	llamaindex	18	3858
+fuzz4all	llamaindex	22	3925
+fuzz4all	llamaindex	26	5586
+fuzz4all	llamaindex	32	5599
+fuzz4all	llamaindex	38	5611
+fuzz4all	llamaindex	46	5635
+fuzz4all	llamaindex	56	5898
+fuzz4all	llamaindex	68	5967
+fuzz4all	llamaindex	83	6046
+fuzz4all	llamaindex	100	6119
+fuzz4all	llamaindex	121	6277
+fuzz4all	llamaindex	147	6288
+fuzz4all	llamaindex	178	6372
+fuzz4all	llamaindex	215	6894
+fuzz4all	llamaindex	261	8561
+fuzz4all	llamaindex	316	8629
+fuzz4all	llamaindex	383	8647
+fuzz4all	llamaindex	464	8654
+fuzz4all	llamaindex	562	8749
+fuzz4all	llamaindex	681	8791
+fuzz4all	llamaindex	825	10604
+fuzz4all	llamaindex	1000	10664
+fuzz4all	crewai	1	2541
+fuzz4all	crewai	2	4013
+fuzz4all	crewai	3	4015
+fuzz4all	crewai	4	4019
+fuzz4all	crewai	5	4019
+fuzz4all	crewai	6	4024
+fuzz4all	crewai	7	4024
+fuzz4all	crewai	8	4026
+fuzz4all	crewai	10	4060
+fuzz4all	crewai	12	4060
+fuzz4all	crewai	15	4060
+fuzz4all	crewai	18	4060
+fuzz4all	crewai	22	4064
+fuzz4all	crewai	26	4068
+fuzz4all	crewai	32	4567
+fuzz4all	crewai	38	4567
+fuzz4all	crewai	46	4965
+fuzz4all	crewai	56	5328
+fuzz4all	crewai	68	5343
+fuzz4all	crewai	83	5400
+fuzz4all	crewai	100	5400
+fuzz4all	crewai	121	5404
+fuzz4all	crewai	147	6442
+fuzz4all	crewai	178	6710
+fuzz4all	crewai	215	8438
+fuzz4all	crewai	261	9367
+fuzz4all	crewai	316	9367
+fuzz4all	crewai	383	9866
+fuzz4all	crewai	464	10748
+fuzz4all	crewai	537	10755

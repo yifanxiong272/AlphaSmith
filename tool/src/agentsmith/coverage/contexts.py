@@ -4,9 +4,9 @@ An edge is a pair of lines of the framework executed one after the other in one 
 coverage.py measures branches, Python having no basic blocks at its source level); entering and leaving the
 function are edges too. The context of an edge is the stack of call sites in the framework's code that led to its
 function: each caller with the line it called from. Frames of the test, of α-Smith and of the standard library
-are skipped. Two counts result: the distinct edges, and the distinct edges in their contexts, where an edge
-covered under two different stacks counts twice (Angora hashes its call sites into one number, which merges
-recursive contexts; the whole ordered stack keeps them apart).
+are skipped. Edges are counted in their contexts, so an edge covered under two different stacks counts twice
+(Angora hashes its call sites into one number, which merges recursive contexts; the whole ordered stack keeps
+them apart).
 
 Only code in the framework's scopes counts. Every module in scope is imported before measuring, and code that
 runs at a module's import is left out, so that no test is credited with loading the framework.
@@ -56,8 +56,8 @@ class Contexts:
         self.prefixes = tuple(prefix for group in scopes.values() for prefix in group)
         self.files: dict[str, bool] = {}  # Whether a source file is in scope.
         self.seen: set = set()  # The edges of the execution being measured: (context, line before, line after).
-        self.edges, self.contexts = set(), set()  # Digests of what the merged executions covered.
-        self.growth: list[tuple[int, int]] = []  # Both counts after each merged execution, in order.
+        self.contexts: set = set()  # Digests of the edges, in their contexts, that the merged executions covered.
+        self.growth: list[int] = []  # Their number after each merged execution, in order.
 
     def preload(self):
         """Import every module in scope before any worker forks, so that no execution measures import-time code."""
@@ -147,17 +147,15 @@ class Contexts:
         returned none, and the execution is not counted."""
         if "edges" not in arcs:
             return
-        for chain, before, after in arcs["edges"]:
-            self.edges.add(digest(chain[0], before, after))
-            self.contexts.add(digest(chain, before, after))
-        self.growth.append((len(self.edges), len(self.contexts)))
+        self.contexts.update(digest(*edge) for edge in arcs["edges"])
+        self.growth.append(len(self.contexts))
 
     def checkpoint(self) -> dict:
         """Contexts are counted, not listed: `snapshot` holds what a checkpoint would."""
         return {}
 
     def snapshot(self, *, detail=False):
-        """The edges and the edges in their contexts covered so far, over the measured executions; `detail` adds
-        both counts after each of them."""
-        counts = {"executions": len(self.growth), "edges": len(self.edges), "contexts": len(self.contexts)}
+        """The edges in their contexts covered so far, over the measured executions; `detail` adds their number
+        after each of them."""
+        counts = {"executions": len(self.growth), "contexts": len(self.contexts)}
         return {**counts, "growth": self.growth} if detail else counts
