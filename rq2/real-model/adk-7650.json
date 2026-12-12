@@ -1,101 +1,109 @@
 {
   "of": "tests/adk-7650.json",
-  "of_sha256": "11ba8375108097a2407fa613c25b713de6621b11f704b58f70981bb0b81d5d18",
+  "of_sha256": "8bd70f17f8b598e537e8635bc6afcbccfcada402d657da8fef8be6cc87de3009",
   "model": "deepseek-flash",
   "run": "deepseek-1",
   "trial": 0,
   "result": "matched",
-  "exact": true,
+  "exact": false,
   "case": {
     "inputs": {
       "calls": [
         {
-          "flag": true,
-          "x": -21
-        },
-        {
-          "flag": true,
-          "x": -21
+          "flag": false,
+          "x": 2147483647
         },
         {
           "flag": false,
-          "x": 4611686018427387904
-        },
-        {
-          "flag": true,
-          "x": 1
+          "x": 2147483647
         }
       ],
       "config": {
-        "adk.agent_callbacks": true,
+        "adk.agent_callbacks": false,
         "adk.answers": "one",
         "adk.api": "async",
-        "adk.authoring": "graph",
+        "adk.authoring": "dynamic",
         "adk.binding": "fields",
         "adk.concurrency": 1,
-        "adk.emit": "context",
+        "adk.emit": "return",
         "adk.functions": "async",
         "adk.heap": "state",
         "adk.interrupt_ids": "reused",
-        "adk.model_stream": false,
-        "adk.output_key": false,
+        "adk.model_stream": true,
+        "adk.output_key": true,
         "adk.plugin": false,
-        "adk.request": "answer",
-        "adk.resume": "live",
-        "adk.retry": "workflow",
-        "adk.retry_delay": "none",
+        "adk.request": "rerun",
+        "adk.resume": "restore",
+        "adk.retry": "node",
+        "adk.retry_delay": "backoff",
         "adk.schedule": "as-is",
-        "adk.scope": "user",
-        "adk.sessions": "memory",
+        "adk.scope": "app",
+        "adk.sessions": "database",
         "adk.storage": "slow",
         "adk.timeout": null,
         "adk.tool_approval": true,
         "adk.tool_threads": null
       },
       "replies": {
-        "r.1.0.0": [
-          -3
-        ],
-        "r.1.1.0.0": [
+        "r.0.0.0.0.0.0.1": [
           {
             "answer": [
               {
-                "call": "c3"
+                "call": "c4"
               },
               {
-                "call": "c1"
+                "call": "c3"
               },
               {
                 "call": "c2"
               },
               {
                 "call": "c0"
+              },
+              {
+                "call": "c1"
               }
             ],
             "turns": [
               [
                 {
-                  "args": {},
+                  "args": {
+                    "p0": -2,
+                    "p1": -9007199254740993
+                  },
                   "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": false
+                  },
+                  "id": "c1",
                   "name": "t1"
                 }
               ],
               [
                 {
                   "args": {
-                    "p0": 2147483647
+                    "p0": -56,
+                    "p1": 2
                   },
-                  "id": "c1",
-                  "name": "t0"
-                },
-                {
-                  "args": {},
                   "id": "c2",
                   "name": "t0"
                 },
                 {
-                  "args": {},
+                  "args": {
+                    "p0": false
+                  },
                   "id": "c3",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": -4,
+                    "p1": -2
+                  },
+                  "id": "c4",
                   "name": "t0"
                 }
               ]
@@ -103,20 +111,6 @@
           },
           {
             "answer": [],
-            "turns": []
-          },
-          {
-            "answer": [],
-            "turns": []
-          }
-        ],
-        "r.1.1.1.0": [
-          {
-            "answer": [
-              {
-                "field": "x"
-              }
-            ],
             "turns": []
           }
         ]
@@ -128,12 +122,127 @@
           {
             "children": [
               {
-                "children": [],
-                "op": "put",
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "children": [
+                                      {
+                                        "children": [],
+                                        "op": "store",
+                                        "params": {
+                                          "dst": "x",
+                                          "src": "x"
+                                        },
+                                        "uid": "r.0.0.0.0.0.0.0.0"
+                                      }
+                                    ],
+                                    "op": "repeat",
+                                    "params": {
+                                      "count": 2
+                                    },
+                                    "uid": "r.0.0.0.0.0.0.0"
+                                  },
+                                  {
+                                    "children": [],
+                                    "op": "model",
+                                    "params": {
+                                      "agent": {
+                                        "dst": "size",
+                                        "interceptor": "forward",
+                                        "prompt": [
+                                          "flag",
+                                          "x"
+                                        ],
+                                        "tools": [
+                                          {
+                                            "definition": {
+                                              "body": {
+                                                "args": [
+                                                  {
+                                                    "var": "p0"
+                                                  },
+                                                  {
+                                                    "var": "p1"
+                                                  }
+                                                ],
+                                                "op": "lt"
+                                              },
+                                              "defaults": {},
+                                              "params": {
+                                                "p0": "int",
+                                                "p1": "int"
+                                              }
+                                            },
+                                            "name": "t0"
+                                          },
+                                          {
+                                            "definition": {
+                                              "body": {
+                                                "args": [
+                                                  {
+                                                    "var": "p0"
+                                                  }
+                                                ],
+                                                "op": "not"
+                                              },
+                                              "defaults": {
+                                                "p0": true
+                                              },
+                                              "params": {
+                                                "p0": "bool"
+                                              }
+                                            },
+                                            "name": "t1"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "uid": "r.0.0.0.0.0.0.1"
+                                  }
+                                ],
+                                "op": "parallel",
+                                "params": {},
+                                "uid": "r.0.0.0.0.0.0"
+                              },
+                              {
+                                "children": [],
+                                "op": "render",
+                                "params": {
+                                  "dst": "flag3",
+                                  "src": "x"
+                                },
+                                "uid": "r.0.0.0.0.0.1"
+                              }
+                            ],
+                            "op": "parallel",
+                            "params": {},
+                            "uid": "r.0.0.0.0.0"
+                          }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 1
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 1
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "repeat",
                 "params": {
-                  "key": "b",
-                  "namespace": "other",
-                  "src": "x"
+                  "count": 1
                 },
                 "uid": "r.0.0"
               }
@@ -143,173 +252,12 @@
               "count": 3
             },
             "uid": "r.0"
-          },
-          {
-            "children": [
-              {
-                "children": [
-                  {
-                    "children": [],
-                    "op": "request",
-                    "params": {
-                      "dst": "flag3"
-                    },
-                    "uid": "r.1.0.0"
-                  }
-                ],
-                "op": "repeat",
-                "params": {
-                  "count": 1
-                },
-                "uid": "r.1.0"
-              },
-              {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [],
-                        "op": "model",
-                        "params": {
-                          "agent": {
-                            "dst": "x2",
-                            "interceptor": "forward",
-                            "prompt": [
-                              "flag"
-                            ],
-                            "tools": [
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      {
-                                        "var": "p0"
-                                      }
-                                    ],
-                                    "op": "guard"
-                                  },
-                                  "defaults": {
-                                    "p0": 4611686018427387904
-                                  },
-                                  "params": {
-                                    "p0": "int"
-                                  }
-                                },
-                                "name": "t0"
-                              },
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      {
-                                        "var": "p0"
-                                      }
-                                    ],
-                                    "op": "guard"
-                                  },
-                                  "defaults": {
-                                    "p0": 1
-                                  },
-                                  "params": {
-                                    "p0": "int"
-                                  }
-                                },
-                                "name": "t1"
-                              }
-                            ]
-                          }
-                        },
-                        "uid": "r.1.1.0.0"
-                      }
-                    ],
-                    "op": "repeat",
-                    "params": {
-                      "count": 3
-                    },
-                    "uid": "r.1.1.0"
-                  },
-                  {
-                    "children": [
-                      {
-                        "children": [],
-                        "op": "model",
-                        "params": {
-                          "agent": {
-                            "dst": "x2",
-                            "interceptor": "shift_int",
-                            "prompt": [
-                              "x"
-                            ],
-                            "tools": [
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      {
-                                        "var": "p0"
-                                      },
-                                      -2147483648
-                                    ],
-                                    "op": "lt"
-                                  },
-                                  "defaults": {
-                                    "p0": -10
-                                  },
-                                  "params": {
-                                    "p0": "int"
-                                  }
-                                },
-                                "name": "t0"
-                              },
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      {
-                                        "var": "p0"
-                                      },
-                                      {
-                                        "var": "p0"
-                                      }
-                                    ],
-                                    "op": "lt"
-                                  },
-                                  "defaults": {
-                                    "p0": 39
-                                  },
-                                  "params": {
-                                    "p0": "int"
-                                  }
-                                },
-                                "name": "t1"
-                              }
-                            ]
-                          }
-                        },
-                        "uid": "r.1.1.1.0"
-                      }
-                    ],
-                    "op": "repeat",
-                    "params": {
-                      "count": 2
-                    },
-                    "uid": "r.1.1.1"
-                  }
-                ],
-                "op": "choice",
-                "params": {
-                  "predicate": "flag"
-                },
-                "uid": "r.1.1"
-              }
-            ],
-            "op": "parallel",
-            "params": {},
-            "uid": "r.1"
           }
         ],
-        "op": "sequence",
-        "params": {},
+        "op": "retry",
+        "params": {
+          "attempts": 3
+        },
         "uid": "r"
       },
       "schema": {

@@ -1,21 +1,17 @@
 // A test case of α-Smith on langgraphjs 1.5.3: finding.
-// Observed: agentsmith.contracts.SchemaViolation: a state is ill-typed; after agentsmith.contracts.InjectedFailure: r.0.0.0:user
-// Expected: the workflow fails by design, as the last lines state.
+// Observed: the run ends as ok, and differs from the expected one below.
 
 import { BaseChatModel } from "@langchain/core/language_models/chat_models";
 import { AIMessage, AIMessageChunk, HumanMessage, ToolMessage } from "@langchain/core/messages";
 import { ChatGenerationChunk } from "@langchain/core/outputs";
 import { tool } from "@langchain/core/tools";
-import { Annotation, Command, END, INTERRUPT, InMemoryStore, START, StateGraph, interrupt, task } from "@langchain/langgraph";
-import { SqliteSaver } from "@langchain/langgraph-checkpoint-sqlite";
-import { ToolNode, createReactAgent } from "@langchain/langgraph/prebuilt";
+import { Annotation, Command, END, INTERRUPT, InMemoryStore, MemorySaver, MessagesAnnotation, START, StateGraph, interrupt } from "@langchain/langgraph";
+import { ToolNode, toolsCondition } from "@langchain/langgraph/prebuilt";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
+import { createHash } from "node:crypto";
 import { z } from "zod";
 
-const REPLIES = {"r.0.0.0": [true, false, true], "r.0.1.0.0.0.0": [-68, -2147483648], "r.0.1.0.0.1": [{"answer": [], "turns": []}, {"answer": [{"call": "c0"}], "turns": [[{"args": {}, "id": "c0", "name": "t1"}]]}, {"answer": [{"call": "c0"}, {"field": "flag"}, {"call": "c1"}, {"call": "c2"}, {"call": "c3"}, {"field": "flag"}], "turns": [[{"args": {}, "id": "c0", "name": "t0"}, {"args": {}, "id": "c1", "name": "t1"}, {"args": {}, "id": "c2", "name": "t1"}], [{"args": {}, "id": "c3", "name": "t1"}]]}], "r.0.1.1.0.1": [31, -45]};  // What the environment answers each node, in order, cycling.
+const REPLIES = {"r.0.0.0": [true, false], "r.0.1.0.0.0.0": [35, -2147483648, 83], "r.0.1.1.0": [{"answer": [{"call": "c0"}, {"field": "flag2"}, {"call": "c1"}], "turns": [[{"args": {"p0": 3}, "id": "c0", "name": "t0"}, {"args": {}, "id": "c1", "name": "t1"}]]}], "r.0.1.1.1.0": [2147483647, -2147483648]};  // What the environment answers each node, in order, cycling.
 
 const seen = {};  // The replies each node consumed.
 
@@ -47,16 +43,24 @@ function pyjson(value, ascii = false) {
 
 const sleep = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 
+const SEED = "ae656d0f7247667f";  // Fixes the waits of this application's schedule.
+
+const RUNS = {};  // How often a node ran on a state.
+
+// A short wait, in seconds, before a node runs, so that tasks interleave differently: fixed by the node, its state
+// and how often it ran on that state.
+function wait(uid, state) {
+  const key = `${SEED}:${uid}:${pyjson(state, true)}`;
+  RUNS[key] = (RUNS[key] ?? 0) + 1;
+  return [0, 0, 0.001, 0.003, 0.01][createHash("sha256").update(`${key}:${RUNS[key]}`).digest()[0] % 5];
+}
+
 // A tool that fails on its arguments; the agent loop answers it to the model as an error result.
 class ToolFailure extends Error {
   constructor() {
     super("");
     this.name = "ToolFailure";
   }
-}
-
-function failed() {
-  throw new ToolFailure();
 }
 
 // The workflow's fields in a graph's state: a channel of the graph's own starts with `_`, and a field may be unset.
@@ -182,6 +186,15 @@ class InterceptingToolNode extends ToolNode {
   }
 }
 
+// The documented agent loop of a model node, a ToolNode and toolsCondition.
+function agentGraph(llm, tools) {
+  return new StateGraph(MessagesAnnotation)
+    .addNode("model", async (state, config) => ({ messages: [await llm.invoke(state.messages, config)] }))
+    .addNode("tools", tools)
+    .addEdge(START, "model").addConditionalEdges("model", toolsCondition, ["tools", END]).addEdge("tools", "model")
+    .compile();
+}
+
 // An invocation's result without the interrupts it paused at.
 const plain = (state) => state === null || state === undefined ? state :
   Object.fromEntries(Object.entries(state).filter(([key]) => key !== INTERRUPT));
@@ -190,13 +203,12 @@ const plain = (state) => state === null || state === undefined ? state :
 const pending = (interrupts) => (interrupts ?? []).map((item) => ({ id: item.id, value: item.value }));
 
 const store = slowed(new InMemoryStore(), ["batch"], (operations) => operations.some((item) => "value" in item));
-const directory = fs.mkdtempSync(path.join(os.tmpdir(), "agentsmith-"));
 
-const r_0_1_0_0_1_t0 = tool(({ p0 }) => p0 + "☃", {
-  name: "t0", description: "Generated deterministic tool.", schema: z.object({ p0: z.string().default("") }),
+const r_0_1_1_0_t0 = tool(({ p0 }) => p0 < p0, {
+  name: "t0", description: "Generated deterministic tool.", schema: z.object({ p0: z.number().int() }),
 });
 
-const r_0_1_0_0_1_t1 = tool(({  }) => 2147483647 < 0 ? failed() : 2147483647, {
+const r_0_1_1_0_t1 = tool(({  }) => !true, {
   name: "t1", description: "Generated deterministic tool.", schema: z.object({  }),
 });
 
@@ -205,185 +217,162 @@ const channels = () => ({
   flag: Annotation(),
   flag2: Annotation(),
   flag3: Annotation(),
-  label: Annotation(),
   result: Annotation(),
-  size: Annotation(),
-  slot: Annotation(),
   text: Annotation(),
   text2: Annotation(),
   x: Annotation(),
   x2: Annotation(),
   x3: Annotation(),
-  y: Annotation(),
-  _agentsmith_repeat_r_0_1_0: Annotation(),
+  _agentsmith_repeat_r_0_0: Annotation(),
+  _agentsmith_repeat_r_0_1_0_0: Annotation(),
   _agentsmith_repeat_r_0_1_0_0_0: Annotation(),
+  _agentsmith_repeat_r_0_1_1_1: Annotation(),
 });
 
 async function r_0_0_0_node(state, config) {
   state = visible(state);
+  await sleep(wait("r.0.0.0", state));
   if (reply("r.0.0.0")) throw new Failure("r.0.0.0");
-  return { x2: state.x2 };
-}
-
-async function r_0_0_1_node(state, config) {
-  state = visible(state);
-  return { size: 0 };
+  return { x3: state.x3 };
 }
 
 async function r_0_1_0_0_0_0_node(state, config) {
   state = visible(state);
-  return { slot: interrupt({ request: "r.0.1.0.0.0.0" }) };
+  await sleep(wait("r.0.1.0.0.0.0", state));
+  return { result: interrupt({ request: "r.0.1.0.0.0.0" }) };
 }
 
-async function r_0_1_0_0_1_node(state, config) {
+async function r_0_1_1_0_node(state, config) {
   state = visible(state);
-  const script = REPLIES["r.0.1.0.0.1"][(seen["r.0.1.0.0.1"] ?? 0) % REPLIES["r.0.1.0.0.1"].length];
-  const returns = { t0: "str", t1: "int" };
+  await sleep(wait("r.0.1.1.0", state));
+  const script = REPLIES["r.0.1.1.0"][(seen["r.0.1.1.0"] ?? 0) % REPLIES["r.0.1.1.0"].length];
+  const returns = { t0: "bool", t1: "bool" };
   const model = new Streaming(script, returns);
-  const agent = createReactAgent({ llm: model, tools: new InterceptingToolNode([r_0_1_0_0_1_t0, r_0_1_0_0_1_t1], "shift_int", returns) });
+  const agent = agentGraph(model, new InterceptingToolNode([r_0_1_1_0_t0, r_0_1_1_0_t1], "forward", returns));
   const prompt = new HumanMessage(pyjson({ flag: state.flag, flag2: state.flag2 }));
   const answer = (await agent.invoke({ messages: [prompt] }, config)).messages.at(-1).content;
-  seen["r.0.1.0.0.1"] = (seen["r.0.1.0.0.1"] ?? 0) + 1;
-  return { result: typeof answer === "string" ? answer : answer.map((block) => block.text).join("") };
+  seen["r.0.1.1.0"] = (seen["r.0.1.1.0"] ?? 0) + 1;
+  return { text2: typeof answer === "string" ? answer : answer.map((block) => block.text).join("") };
 }
 
-async function r_0_1_1_0_0_node(state, config) {
+async function r_0_1_1_1_0_node(state, config) {
   state = visible(state);
-  return { label: [...state.result].length };
+  await sleep(wait("r.0.1.1.1.0", state));
+  return { x3: interrupt({ request: "r.0.1.1.1.0" }) };
 }
 
-async function r_0_1_1_0_1_node(state, config) {
-  state = visible(state);
-  return { y: interrupt({ request: "r.0.1.1.0.1" }) };
-}
-
-async function r_0_1_1_1_node(state, config) {
-  state = visible(state);
-  return { x2: state.x2 + 0 };
-}
-
-function compile_r_0(checkpointer) {
+function compile_r_0_1_0_0(checkpointer) {
   const builder = new StateGraph({
     stateSchema: Annotation.Root(channels()),
-    output: Annotation.Root({ label: Annotation(), result: Annotation(), size: Annotation(), slot: Annotation(), x2: Annotation(), y: Annotation() }),
+    output: Annotation.Root({ result: Annotation() }),
   });
-  builder.addNode("r_0_0_0_node", r_0_0_0_node);
-  builder.addNode("r_0_0_1_node", r_0_0_1_node);
-  builder.addNode("r_0_0_fork", () => ({}));
-  builder.addNode("r_0_0_join", () => ({}), { defer: true });
-  builder.addEdge("r_0_0_fork", "r_0_0_0_node");
-  builder.addEdge("r_0_0_fork", "r_0_0_1_node");
-  builder.addEdge(["r_0_0_0_node", "r_0_0_1_node"], "r_0_0_join");
   builder.addNode("r_0_1_0_0_0_0_node", r_0_1_0_0_0_0_node);
   builder.addNode("r_0_1_0_0_0_start", () => ({ _agentsmith_repeat_r_0_1_0_0_0: 0 }));
   builder.addNode("r_0_1_0_0_0_done", () => ({}), { defer: true });
   builder.addEdge("r_0_1_0_0_0_start", "r_0_1_0_0_0_0_node");
   builder.addEdge("r_0_1_0_0_0_0_node", "r_0_1_0_0_0_tick");
   builder.addNode("r_0_1_0_0_0_tick", (state) => ({ _agentsmith_repeat_r_0_1_0_0_0: state._agentsmith_repeat_r_0_1_0_0_0 + 1 }));
-  builder.addConditionalEdges("r_0_1_0_0_0_tick", (state) => state._agentsmith_repeat_r_0_1_0_0_0 < 3 ? "r_0_1_0_0_0_0_node" : "r_0_1_0_0_0_done", ["r_0_1_0_0_0_0_node", "r_0_1_0_0_0_done"]);
-  builder.addNode("r_0_1_0_0_1_node", r_0_1_0_0_1_node);
-  builder.addNode("r_0_1_0_0_fork", () => ({}));
-  builder.addNode("r_0_1_0_0_join", () => ({}), { defer: true });
-  builder.addEdge("r_0_1_0_0_fork", "r_0_1_0_0_0_start");
-  builder.addEdge("r_0_1_0_0_fork", "r_0_1_0_0_1_node");
-  builder.addEdge(["r_0_1_0_0_0_done", "r_0_1_0_0_1_node"], "r_0_1_0_0_join");
-  builder.addNode("r_0_1_0_start", () => ({ _agentsmith_repeat_r_0_1_0: 0 }));
-  builder.addNode("r_0_1_0_done", () => ({}), { defer: true });
-  builder.addEdge("r_0_1_0_start", "r_0_1_0_0_fork");
-  builder.addEdge("r_0_1_0_0_join", "r_0_1_0_tick");
-  builder.addNode("r_0_1_0_tick", (state) => ({ _agentsmith_repeat_r_0_1_0: state._agentsmith_repeat_r_0_1_0 + 1 }));
-  builder.addConditionalEdges("r_0_1_0_tick", (state) => state._agentsmith_repeat_r_0_1_0 < 2 ? "r_0_1_0_0_fork" : "r_0_1_0_done", ["r_0_1_0_0_fork", "r_0_1_0_done"]);
-  builder.addNode("r_0_1_1_0_0_node", r_0_1_1_0_0_node);
-  builder.addNode("r_0_1_1_0_1_node", r_0_1_1_0_1_node);
-  builder.addNode("r_0_1_1_0_fork", () => ({}));
-  builder.addNode("r_0_1_1_0_join", () => ({}), { defer: true });
-  builder.addEdge("r_0_1_1_0_fork", "r_0_1_1_0_0_node");
-  builder.addEdge("r_0_1_1_0_fork", "r_0_1_1_0_1_node");
-  builder.addEdge(["r_0_1_1_0_0_node", "r_0_1_1_0_1_node"], "r_0_1_1_0_join");
-  builder.addNode("r_0_1_1_1_node", r_0_1_1_1_node);
-  builder.addEdge("r_0_1_1_0_join", "r_0_1_1_1_node");
-  builder.addEdge("r_0_1_0_done", "r_0_1_1_0_fork");
-  builder.addEdge("r_0_0_join", "r_0_1_0_start");
-  builder.addEdge(START, "r_0_0_fork").addEdge("r_0_1_1_1_node", END);
+  builder.addConditionalEdges("r_0_1_0_0_0_tick", (state) => state._agentsmith_repeat_r_0_1_0_0_0 < 2 ? "r_0_1_0_0_0_0_node" : "r_0_1_0_0_0_done", ["r_0_1_0_0_0_0_node", "r_0_1_0_0_0_done"]);
+  builder.addNode("r_0_1_0_0_start", () => ({ _agentsmith_repeat_r_0_1_0_0: 0 }));
+  builder.addNode("r_0_1_0_0_done", () => ({}), { defer: true });
+  builder.addEdge("r_0_1_0_0_start", "r_0_1_0_0_0_start");
+  builder.addEdge("r_0_1_0_0_0_done", "r_0_1_0_0_tick");
+  builder.addNode("r_0_1_0_0_tick", (state) => ({ _agentsmith_repeat_r_0_1_0_0: state._agentsmith_repeat_r_0_1_0_0 + 1 }));
+  builder.addConditionalEdges("r_0_1_0_0_tick", (state) => state._agentsmith_repeat_r_0_1_0_0 < 2 ? "r_0_1_0_0_0_start" : "r_0_1_0_0_done", ["r_0_1_0_0_0_start", "r_0_1_0_0_done"]);
+  builder.addEdge(START, "r_0_1_0_0_start").addEdge("r_0_1_0_0_done", END);
   const graph = builder.compile({ checkpointer, store });
-  graph.stepTimeout = 3600000;
+  return graph;
+}
+
+function compile_r_0(checkpointer) {
+  const builder = new StateGraph({
+    stateSchema: Annotation.Root(channels()),
+    output: Annotation.Root({ result: Annotation(), text2: Annotation(), x3: Annotation() }),
+  });
+  builder.addNode("r_0_0_0_node", r_0_0_0_node);
+  builder.addNode("r_0_0_start", () => ({ _agentsmith_repeat_r_0_0: 0 }));
+  builder.addNode("r_0_0_done", () => ({}), { defer: true });
+  builder.addEdge("r_0_0_start", "r_0_0_0_node");
+  builder.addEdge("r_0_0_0_node", "r_0_0_tick");
+  builder.addNode("r_0_0_tick", (state) => ({ _agentsmith_repeat_r_0_0: state._agentsmith_repeat_r_0_0 + 1 }));
+  builder.addConditionalEdges("r_0_0_tick", (state) => state._agentsmith_repeat_r_0_0 < 1 ? "r_0_0_0_node" : "r_0_0_done", ["r_0_0_0_node", "r_0_0_done"]);
+  builder.addNode("r_0_1_0_node", compile_r_0_1_0_0(), { retryPolicy: { maxAttempts: 2, initialInterval: 0, jitter: false, retryOn: (error) => failures(error) !== null } });
+  builder.addEdge("r_0_1_0_node", "r_0_1_0_retried");
+  builder.addNode("r_0_1_0_retried", () => ({}), { defer: true });
+  builder.addNode("r_0_1_1_0_node", r_0_1_1_0_node);
+  builder.addNode("r_0_1_1_1_0_node", r_0_1_1_1_0_node);
+  builder.addNode("r_0_1_1_1_start", () => ({ _agentsmith_repeat_r_0_1_1_1: 0 }));
+  builder.addNode("r_0_1_1_1_done", () => ({}), { defer: true });
+  builder.addEdge("r_0_1_1_1_start", "r_0_1_1_1_0_node");
+  builder.addEdge("r_0_1_1_1_0_node", "r_0_1_1_1_tick");
+  builder.addNode("r_0_1_1_1_tick", (state) => ({ _agentsmith_repeat_r_0_1_1_1: state._agentsmith_repeat_r_0_1_1_1 + 1 }));
+  builder.addConditionalEdges("r_0_1_1_1_tick", (state) => state._agentsmith_repeat_r_0_1_1_1 < 1 ? "r_0_1_1_1_0_node" : "r_0_1_1_1_done", ["r_0_1_1_1_0_node", "r_0_1_1_1_done"]);
+  builder.addNode("r_0_1_1_fork", () => ({}));
+  builder.addNode("r_0_1_1_join", () => ({}), { defer: true });
+  builder.addEdge("r_0_1_1_fork", "r_0_1_1_0_node");
+  builder.addEdge("r_0_1_1_fork", "r_0_1_1_1_start");
+  builder.addEdge(["r_0_1_1_0_node", "r_0_1_1_1_done"], "r_0_1_1_join");
+  builder.addEdge("r_0_1_0_retried", "r_0_1_1_fork");
+  builder.addEdge("r_0_0_done", "r_0_1_0_node");
+  builder.addEdge(START, "r_0_0_start").addEdge("r_0_1_1_join", END);
+  const graph = builder.compile({ checkpointer, store });
   return graph;
 }
 
 function compile_r(checkpointer) {
   const builder = new StateGraph({
     stateSchema: Annotation.Root(channels()),
-    output: Annotation.Root({ flag: Annotation(), flag2: Annotation(), flag3: Annotation(), label: Annotation(), result: Annotation(), size: Annotation(), slot: Annotation(), text: Annotation(), text2: Annotation(), x: Annotation(), x2: Annotation(), x3: Annotation(), y: Annotation() }),
+    output: Annotation.Root({ flag: Annotation(), flag2: Annotation(), flag3: Annotation(), result: Annotation(), text: Annotation(), text2: Annotation(), x: Annotation(), x2: Annotation(), x3: Annotation() }),
   });
-  builder.addNode("r_node", compile_r_0(true), { retryPolicy: { maxAttempts: 2, initialInterval: 0, jitter: false, retryOn: (error) => failures(error) !== null } });
+  builder.addNode("r_node", compile_r_0(), { retryPolicy: { maxAttempts: 3, initialInterval: 0, jitter: false, retryOn: (error) => failures(error) !== null } });
   builder.addEdge("r_node", "r_retried");
   builder.addNode("r_retried", () => ({}), { defer: true });
   builder.addEdge(START, "r_node").addEdge("r_retried", END);
-  const graph = builder.compile({ checkpointer, store, interruptAfter: "*" });
-  graph.stepTimeout = 3600000;
+  const graph = builder.compile({ checkpointer, store, interruptBefore: "*" });
   return graph;
 }
 
-let saver = slowed(SqliteSaver.fromConnString(path.join(directory, "checkpoints.sqlite")), ["put", "putWrites"]);
+let saver = slowed(new MemorySaver(), ["put", "putWrites"]);
 let application = compile_r(saver);
 
-// The application built again over what was saved, as after a process restart.
-function restart() {
-  saver.db.close();  // A restarted application opens the same file again.
-  saver = slowed(SqliteSaver.fromConnString(path.join(directory, "checkpoints.sqlite")), ["put", "putWrites"]);
-  application = compile_r(saver);
-}
-
-const config = (thread) => ({ configurable: { thread_id: thread }, recursionLimit: 400, durability: "exit" });
+const config = (thread) => ({ configurable: { thread_id: thread }, recursionLimit: 288, durability: "exit", maxConcurrency: 4 });
 
 // One invocation: a state, with the interrupts it paused at.
 async function run(payload, thread) {
-  let state = null, interrupts = [];
-  for await (const event of application.streamEvents(payload, { ...config(thread), outputKeys: application.outputChannels, version: "v2" })) {
-    if (event.parent_ids?.length) continue;
-    if (event.event === "on_chain_stream" && event.data.chunk && INTERRUPT in event.data.chunk)
-      interrupts = interrupts.concat(pending(event.data.chunk[INTERRUPT]));
-    if (event.event === "on_chain_end") state = plain(event.data.output);
-  }
-  return { state, interrupts };
+  const result = await application.invoke(payload, config(thread));
+  return { state: plain(result), interrupts: pending(result?.[INTERRUPT]) };
 }
 
-const CALLS = [{"flag": true, "flag2": false, "flag3": false, "text": "a\n\tb</s>中文é😀{x}\u0000a\n\tb{\"a\": 1}中文\r\n\"\u0000\\{\"a\": 1}{x}\u0000\r\n中文\u0000\\a\n\tbnull\r\né☃</s>a b​\r\n☃\r\n \u0000\"☃é\\a\n\tbhello☃中文</s>\u001b[0m{x}☃ a b\"\u001b[0m中文中文​\u001b[0m{\"a\": 1}中文null☃\u0000\u001b[0m{x}helloa bé中文☃hello{x}\"\\</s>{x}a\n\tb\"☃hello\u001b[0m\\{x}a\n\tba\n\tb中文null\"null😀\u0000{\"a\": 1}\r\n</s>​☃é\"​☃\"</s>\u0000</s>null\\a bhello\r\n​</s>​a b​中文中文\r\n</s>\r\nnull{\"a\": 1}😀\r\n😀nullnullé\u0000😀a\n\tba b\\​</s></s>😀\u001b[0mhello\\😀\"中文\u0000\\", "text2": "\r\nhello\u0000😀null☃​éhello{\"a\": 1} hello 中文{x}a b☃☃\r\n\"a\n\tbhello{\"a\": 1}\u001b[0m\u001b[0m\r\n ☃☃☃ \r\n\\\"\r\n </s>null​a\n\tba\n\tb</s>\u0000hellohello \\ a b中文中文a\n\tb\r\n\\\r\n\u001b[0m😀</s>a\n\tb\r\n​​é{x}\u0000\r\n \u0000a\n\tb☃hello😀\"</s>\r\nhello\u001b[0m{\"a\": 1}中文\u0000a\n\tb中文a\n\tb☃\u0000{\"a\": 1}helloa\n\tb\"\\ 中文\r\n😀\u0000 é</s>a\n\tbnull\u0000\"😀\r\nhello☃é</s> 中文a\n\tbhello\u001b[0m☃\u001b[0mnull ​a\n\tb nulléhello\u001b[0m\"</s>\u001b[0mhello☃中文a\n\tb☃☃a\n\tb  中文☃\r\nhellonull ☃a\n\tba\n\tb☃\u001b[0m \u0000\\{\"a\": 1}\\ \u001b[0m😀\\hello中文\u001b[0mnull\\ ​\u001b[0m\"\r\n😀a\n\tbnull \u001b[0m中文\r\n\"hellohello 中文\u001b[0m😀\\\u001b[0ma\n\tbnull中文\u001b[0ma\n\tb☃{x}</s>☃</s>{\"a\": 1}\r\n</s>\\\r\n \u0000null{x}a b</s>​\"{\"a\": 1}é​☃\u0000\r\n{x}hello☃a\n\tb​​☃\\ \r\n 😀😀hello \r\n</s></s>\u001b[0m☃a b​", "x": 1, "x2": 2147483647, "x3": 2}, {"flag": true, "flag2": false, "flag3": true, "text": "{\"a\": 1}", "text2": "中文\\\u0000\u001b[0m​helloé\r\n\u0000a\n\tb\u001b[0m\u0000\u0000\u0000中文\u0000null\u0000\u0000​a\n\tbhello中文☃😀☃</s>😀a\n\tb \\​a\n\tb{x}\r\né\r\na\n\tb\u0000a\n\tb{x}😀中文☃\u0000\r\né\u001b[0m{\"a\": 1}​a b{x}hello😀{x}a b a b</s>nulla b\r\n中文helloa b😀\u0000\"\"☃</s>\u001b[0m\u0000a b\\null 😀hello 中文</s>\u001b[0ma b{x}😀é{\"a\": 1}😀\\\"</s>{\"a\": 1}</s>{x}\\a ba b{x}☃{x}\u0000\u001b[0m\u0000😀中文\\😀a\n\tb\u001b[0m\u001b[0m​a b{x}中文\"😀\u001b[0m\\☃😀\\ a\n\tb\r\nnull\u0000{\"a\": 1}\u001b[0m\u001b[0mnull​中文a ba\n\tbé\u001b[0m\r\n\u0000hello😀 ☃中文null😀​😀​\u001b[0mhello\\☃\r\n\u001b[0m\\\"\"é \"{\"a\": 1}</s>\u001b[0m{x}\"a\n\tb\u0000\r\n\u0000\r\n\r\n😀😀a\n\tba\n\tbé​\"a b中文\\{x}\r\n{x}a béa\n\tba b\u0000\\​☃😀☃☃\u001b[0m☃null</s>😀\"\u0000 a b☃hello中文nulla ba b☃helloé\\ a\n\tb{\"a\": 1}{x} \u0000hellonull​​a\n\tb\u001b[0m</s>\u001b[0ma\n\tb</s>a b\\\u001b[0m{\"a\": 1}\r\n☃\u001b[0ma b\u001b[0m{\"a\": 1}\u0000\"😀helloa\n\tb{x}\u0000é</s>énull\r\n\u0000hello\u0000é\u001b[0mhello​null\u0000\"é​ \u0000 a b\u001b[0ma\n\tbéa b😀​a\n\tbhello中文a\n\tb\\a b\u001b[0mhello\"éhello\u0000\u001b[0mnull\r\n😀\u0000 \u0000null😀​\u001b[0m☃☃\u0000null😀hello{\"a\": 1}\\a b{\"a\": 1}</s>​a bnullhello</s>hellohello​hello {x}a\n\tb\r\n</s>a b中文hello{\"a\": 1}☃\u001b[0m \r\n ééhelloa\n\tb\u001b[0ma bnull😀</s></s>hello\r\né☃\r\n\u0000\u001b[0mhello</s>a\n\tb​a b\u001b[0m\r\na\n\tb\r\néé </s>{x} \r\na\n\tbhello\"\"​\u001b[0m\u0000</s>☃\u0000{\"a\": 1}</s>😀 😀\u001b[0m😀{x}null\r\nnullnull​a\n\tb​é中文\"中文null\u001b[0m</s>\u0000 hello{x}\r\n☃éa\n\tb\u001b[0m\u0000hello{\"a\": 1}a\n\tb中文\u0000☃</s>{x}null中文☃\u0000\u001b[0m</s>a\n\tbnulla\n\tb</s>{\"a\": 1}a\n\tb a b😀</s>☃a\n\tb​ \\a\n\tb\r\n{\"a\": 1}hello😀☃\"{x}a b中文</s>\r\na\n\tb \u001b[0m{\"a\": 1}\\\u001b[0m☃😀a\n\tbhello\u0000{\"a\": 1}\"énulla\n\tb</s>{\"a\": 1}中文hello\u0000", "x": 88, "x2": -2, "x3": 0}, {"flag": false, "flag2": false, "flag3": false, "text": "{\"a\": 1}", "text2": "\u0000", "x": 3, "x2": -9007199254740991, "x3": -1}, {"flag": true, "flag2": true, "flag3": false, "text": "😀é \u0000​null中文\r\n☃​\\中文a\n\tba b\u001b[0m☃hello\u0000é\r\n{\"a\": 1}</s>a\n\tb\u0000\\{x}{\"a\": 1}a b\\\r\n\u0000​hello😀é中文{x}{\"a\": 1}\u0000</s>null\"a\n\tb\u001b[0m​helloéhello\u001b[0m\\{\"a\": 1}\\😀a\n\tb{\"a\": 1}\\\"\u0000hello</s>{x}☃\"\r\n ​ \u0000\u0000中文\r\n\u001b[0m{\"a\": 1}a\n\tbhello{x}</s>\u0000中文null☃\r\n\u001b[0mnullnulla\n\tbé\"\r\n\"a b\u0000é\"\u001b[0m</s>\u001b[0m\u0000中文é​a b中文a b​\u001b[0m{x}☃\u0000\"hello☃{x}</s>a\n\tb\u001b[0m</s>​null\r\n​😀\"nulléa\n\tb{x}é{x} a\n\tb​☃😀\r\n\r\n\\ \r\n</s>é 中文 éa\n\tb中文{x}hello\\\\\r\na\n\tb{\"a\": 1}​é{x}\r\n{\"a\": 1}\r\n\"a\n\tbnullé\r\n{x}{\"a\": 1}a\n\tb{\"a\": 1}\\中文helloa\n\tb\"a ba\n\tb​\u0000\\😀😀</s>null\"a bhello \r\na\n\tba ba b​\r\nhelloa\n\tb\"😀\u0000{\"a\": 1}{x}</s>hello \u0000é", "text2": "\r\n", "x": -11, "x2": 9007199254740991, "x3": 2147483647}, {"flag": true, "flag2": false, "flag3": false, "text": "a\n\tb</s>中文é😀{x}\u0000a\n\tb{\"a\": 1}中文\r\n\"\u0000\\{\"a\": 1}{x}\u0000\r\n中文\u0000\\a\n\tbnull\r\né☃</s>a b​\r\n☃\r\n \u0000\"☃é\\a\n\tbhello☃中文</s>\u001b[0m{x}☃ a b\"\u001b[0m中文中文​\u001b[0m{\"a\": 1}中文null☃\u0000\u001b[0m{x}helloa bé中文☃hello{x}\"\\</s>{x}a\n\tb\"☃hello\u001b[0m\\{x}a\n\tba\n\tb中文null\"null😀\u0000{\"a\": 1}\r\n</s>​☃é\"​☃\"</s>\u0000</s>null\\a bhello\r\n​</s>​a b​中文中文\r\n</s>\r\nnull{\"a\": 1}😀\r\n😀nullnullé\u0000😀a\n\tba b\\​</s></s>😀\u001b[0mhello\\😀\"中文\u0000\\", "text2": "\r\nhello\u0000😀null☃​éhello{\"a\": 1} hello 中文{x}a b☃☃\r\n\"a\n\tbhello{\"a\": 1}\u001b[0m\u001b[0m\r\n ☃☃☃ \r\n\\\"\r\n </s>null​a\n\tba\n\tb</s>\u0000hellohello \\ a b中文中文a\n\tb\r\n\\\r\n\u001b[0m😀</s>a\n\tb\r\n​​é{x}\u0000\r\n \u0000a\n\tb☃hello😀\"</s>\r\nhello\u001b[0m{\"a\": 1}中文\u0000a\n\tb中文a\n\tb☃\u0000{\"a\": 1}helloa\n\tb\"\\ 中文\r\n😀\u0000 é</s>a\n\tbnull\u0000\"😀\r\nhello☃é</s> 中文a\n\tbhello\u001b[0m☃\u001b[0mnull ​a\n\tb nulléhello\u001b[0m\"</s>\u001b[0mhello☃中文a\n\tb☃☃a\n\tb  中文☃\r\nhellonull ☃a\n\tba\n\tb☃\u001b[0m \u0000\\{\"a\": 1}\\ \u001b[0m😀\\hello中文\u001b[0mnull\\ ​\u001b[0m\"\r\n😀a\n\tbnull \u001b[0m中文\r\n\"hellohello 中文\u001b[0m😀\\\u001b[0ma\n\tbnull中文\u001b[0ma\n\tb☃{x}</s>☃</s>{\"a\": 1}\r\n</s>\\\r\n \u0000null{x}a b</s>​\"{\"a\": 1}é​☃\u0000\r\n{x}hello☃a\n\tb​​☃\\ \r\n 😀😀hello \r\n</s></s>\u001b[0m☃a b​", "x": 1, "x2": 2147483647, "x3": 2}];
+const CALLS = [{"flag": false, "flag2": false, "flag3": false, "text": "é", "text2": "中文", "x": 1, "x2": 0, "x3": 3}];
 const observed = { outputs: [], failure: null, heap: [] };
-try {
-  for (const [index, value] of CALLS.entries()) {
-    const thread = String(index);
-    try {
-      let current = await run(value, thread);
-      while (true) {
-        const interrupts = pending((await application.getState(config(thread))).tasks.flatMap((task) => task.interrupts ?? []));
-        let resume;
-        if (interrupts.length) {
-          const answers = {};
-          for (const item of interrupts)
-            if (!(item.id in answers)) answers[item.id] = reply(item.value.request);
-          resume = new Command({ resume: answers });
-        } else if ((await application.getState(config(thread))).next.length) {
-          resume = null;  // Go on past a breakpoint.
-        } else {
-          break;
-        }
-        restart();
-        current = await run(resume, thread);
+for (const [index, value] of CALLS.entries()) {
+  const thread = String(index);
+  try {
+    let current = await run(value, thread);
+    while (true) {
+      const interrupts = current.interrupts;
+      let resume;
+      if (interrupts.length) {
+        const answers = {};
+        for (const item of interrupts)
+          if (!(item.id in answers)) answers[item.id] = reply(item.value.request);
+        resume = new Command({ resume: answers });
+      } else if ((await application.getState(config(thread))).next.length) {
+        resume = null;  // Go on past a breakpoint.
+      } else {
+        break;
       }
-      observed.outputs.push(current.state);
-    } catch (error) {  // The workflow fails by design; no later call is made.
-      if (!ended(error)) throw error;
-      observed.failure = [index, ended(error).sort()];
-      break;
+      current = await run(resume, thread);
     }
+    observed.outputs.push(current.state);
+  } catch (error) {  // The workflow fails by design; no later call is made.
+    if (!ended(error)) throw error;
+    observed.failure = [index, ended(error).sort()];
+    break;
   }
-} finally {
-  if (saver.db?.open) saver.db.close();
-  fs.rmSync(directory, { recursive: true, force: true });
 }
 observed.replies = Object.fromEntries(Object.entries(seen).sort());
-const EXPECTED = {"outputs": [{"flag": true, "flag2": false, "flag3": false, "text": "a\n\tb</s>中文é😀{x}\u0000a\n\tb{\"a\": 1}中文\r\n\"\u0000\\{\"a\": 1}{x}\u0000\r\n中文\u0000\\a\n\tbnull\r\né☃</s>a b​\r\n☃\r\n \u0000\"☃é\\a\n\tbhello☃中文</s>\u001b[0m{x}☃ a b\"\u001b[0m中文中文​\u001b[0m{\"a\": 1}中文null☃\u0000\u001b[0m{x}helloa bé中文☃hello{x}\"\\</s>{x}a\n\tb\"☃hello\u001b[0m\\{x}a\n\tba\n\tb中文null\"null😀\u0000{\"a\": 1}\r\n</s>​☃é\"​☃\"</s>\u0000</s>null\\a bhello\r\n​</s>​a b​中文中文\r\n</s>\r\nnull{\"a\": 1}😀\r\n😀nullnullé\u0000😀a\n\tba b\\​</s></s>😀\u001b[0mhello\\😀\"中文\u0000\\", "text2": "\r\nhello\u0000😀null☃​éhello{\"a\": 1} hello 中文{x}a b☃☃\r\n\"a\n\tbhello{\"a\": 1}\u001b[0m\u001b[0m\r\n ☃☃☃ \r\n\\\"\r\n </s>null​a\n\tba\n\tb</s>\u0000hellohello \\ a b中文中文a\n\tb\r\n\\\r\n\u001b[0m😀</s>a\n\tb\r\n​​é{x}\u0000\r\n \u0000a\n\tb☃hello😀\"</s>\r\nhello\u001b[0m{\"a\": 1}中文\u0000a\n\tb中文a\n\tb☃\u0000{\"a\": 1}helloa\n\tb\"\\ 中文\r\n😀\u0000 é</s>a\n\tbnull\u0000\"😀\r\nhello☃é</s> 中文a\n\tbhello\u001b[0m☃\u001b[0mnull ​a\n\tb nulléhello\u001b[0m\"</s>\u001b[0mhello☃中文a\n\tb☃☃a\n\tb  中文☃\r\nhellonull ☃a\n\tba\n\tb☃\u001b[0m \u0000\\{\"a\": 1}\\ \u001b[0m😀\\hello中文\u001b[0mnull\\ ​\u001b[0m\"\r\n😀a\n\tbnull \u001b[0m中文\r\n\"hellohello 中文\u001b[0m😀\\\u001b[0ma\n\tbnull中文\u001b[0ma\n\tb☃{x}</s>☃</s>{\"a\": 1}\r\n</s>\\\r\n \u0000null{x}a b</s>​\"{\"a\": 1}é​☃\u0000\r\n{x}hello☃a\n\tb​​☃\\ \r\n 😀😀hello \r\n</s></s>\u001b[0m☃a b​", "x": 1, "x2": 2147483647, "x3": 2, "size": 0, "slot": -2147483648, "result": "[2147483647]", "label": 12, "y": 31}], "failure": [1, ["r.0.0.0"]], "replies": {"r.0.0.0": 4, "r.0.1.0.0.0.0": 6, "r.0.1.0.0.1": 2, "r.0.1.1.0.1": 1}, "heap": []};
+const EXPECTED = {"outputs": [{"flag": false, "flag2": false, "flag3": false, "text": "é", "text2": "[false, false, false]", "x": 1, "x2": 0, "x3": 2147483647, "result": 35}], "failure": null, "replies": {"r.0.0.0": 2, "r.0.1.0.0.0.0": 4, "r.0.1.1.0": 1, "r.0.1.1.1.0": 1}, "heap": []};
 console.log("observed:", JSON.stringify(observed));
 console.log("expected:", JSON.stringify(EXPECTED));
 assert.equal(pyjson(observed), pyjson(EXPECTED), "the run differs from the expected one");

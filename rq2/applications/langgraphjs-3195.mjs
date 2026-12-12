@@ -1,18 +1,16 @@
 // A test case of α-Smith on langgraphjs 1.5.3: finding.
-// Observed: builtins.ExceptionGroup: AggregateError: Multiple errors occurred during superstep 0. See the "errors" field of this exception for more details. (2 sub-exceptions)
+// Observed: agentsmith.contracts.InjectedFailure: r.0.0.0.0:user
 
 import { BaseChatModel } from "@langchain/core/language_models/chat_models";
 import { AIMessage, AIMessageChunk, HumanMessage, ToolMessage } from "@langchain/core/messages";
 import { ChatGenerationChunk } from "@langchain/core/outputs";
 import { tool } from "@langchain/core/tools";
-import { Command, END, INTERRUPT, InMemoryStore, MemorySaver, MessagesAnnotation, START, StateGraph, entrypoint, getConfig, getStore, task } from "@langchain/langgraph";
-import { InMemoryCache } from "@langchain/langgraph-checkpoint";
-import { ToolNode, toolsCondition } from "@langchain/langgraph/prebuilt";
+import { Command, INTERRUPT, InMemoryStore, MemorySaver, entrypoint, getConfig, getStore, task } from "@langchain/langgraph";
+import { ToolNode, createReactAgent } from "@langchain/langgraph/prebuilt";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { z } from "zod";
 
-const REPLIES = {"r.0.0.0.0.0": [false, true, false], "r.1.0.0.0.0.0": [{"answer": [], "turns": []}, {"answer": [{"call": "c0"}], "turns": [[{"args": {}, "id": "c0", "name": "t1"}]]}, {"answer": [], "turns": []}]};  // What the environment answers each node, in order, cycling.
+const REPLIES = {"r.0.0.0.0": [false, false, true], "r.0.0.0.1": [{"answer": [{"field": "flag"}], "turns": []}, {"answer": [{"call": "c1"}, {"field": "flag"}, {"call": "c0"}, {"field": "flag2"}], "turns": [[{"args": {"p0": -2147483648}, "id": "c0", "name": "t1"}], [{"args": {"p0": 9007199254740991}, "id": "c1", "name": "t1"}]]}]};  // What the environment answers each node, in order, cycling.
 
 const seen = {};  // The replies each node consumed.
 
@@ -44,28 +42,12 @@ function pyjson(value, ascii = false) {
 
 const sleep = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 
-const SEED = "1295f097e95f13ea";  // Fixes the waits of this application's schedule.
-
-const RUNS = {};  // How often a node ran on a state.
-
-// A short wait, in seconds, before a node runs, so that tasks interleave differently: fixed by the node, its state
-// and how often it ran on that state.
-function wait(uid, state) {
-  const key = `${SEED}:${uid}:${pyjson(state, true)}`;
-  RUNS[key] = (RUNS[key] ?? 0) + 1;
-  return [0, 0, 0.001, 0.003, 0.01][createHash("sha256").update(`${key}:${RUNS[key]}`).digest()[0] % 5];
-}
-
 // A tool that fails on its arguments; the agent loop answers it to the model as an error result.
 class ToolFailure extends Error {
   constructor() {
     super("");
     this.name = "ToolFailure";
   }
-}
-
-function failed() {
-  throw new ToolFailure();
 }
 
 // The workflow's fields in a graph's state: a channel of the graph's own starts with `_`, and a field may be unset.
@@ -191,138 +173,101 @@ class InterceptingToolNode extends ToolNode {
   }
 }
 
-// The documented agent loop of a model node, a ToolNode and toolsCondition.
-function agentGraph(llm, tools) {
-  return new StateGraph(MessagesAnnotation)
-    .addNode("model", async (state, config) => ({ messages: [await llm.invoke(state.messages, config)] }))
-    .addNode("tools", tools)
-    .addEdge(START, "model").addConditionalEdges("model", toolsCondition, ["tools", END]).addEdge("tools", "model")
-    .compile();
-}
-
 // An invocation's result without the interrupts it paused at.
 const plain = (state) => state === null || state === undefined ? state :
   Object.fromEntries(Object.entries(state).filter(([key]) => key !== INTERRUPT));
-
-// Interrupts as the driver answers them: each with its identity and its value.
-const pending = (interrupts) => (interrupts ?? []).map((item) => ({ id: item.id, value: item.value }));
 
 // The fields `keys` of a state.
 const only = (keys, state) => Object.fromEntries(keys.map((key) => [key, state[key]]));
 
 const store = slowed(new InMemoryStore(), ["batch"], (operations) => operations.some((item) => "value" in item));
-const cache = new InMemoryCache();
 
-const r_1_0_0_0_0_0_t0 = tool(({ p0 }) => p0 < 0 ? failed() : p0, {
-  name: "t0", description: "Generated deterministic tool.", schema: z.object({ p0: z.number().int().default(-55) }),
+const r_0_0_0_1_t0 = tool(({  }) => !true, {
+  name: "t0", description: "Generated deterministic tool.", schema: z.object({  }),
 });
 
-const r_1_0_0_0_0_0_t1 = tool(({  }) => -2147483648 < 0 ? failed() : -2147483648, {
-  name: "t1", description: "Generated deterministic tool.", schema: z.object({  }),
+const r_0_0_0_1_t1 = tool(({ p0 }) => 72 + p0, {
+  name: "t1", description: "Generated deterministic tool.", schema: z.object({ p0: z.number().int() }),
 });
 
-async function r_0_0_0_0_0_node(state, config) {
+async function r_0_0_0_0_node(state, config) {
   state = visible(state);
-  await sleep(wait("r.0.0.0.0.0", state));
-  if (reply("r.0.0.0.0.0")) throw new Failure("r.0.0.0.0.0");
+  if (reply("r.0.0.0.0")) throw new Failure("r.0.0.0.0");
   return { x: state.x };
 }
 
-async function r_1_0_0_0_0_0_node(state, config) {
+async function r_0_0_0_1_node(state, config) {
   state = visible(state);
-  await sleep(wait("r.1.0.0.0.0.0", state));
-  const script = REPLIES["r.1.0.0.0.0.0"][(seen["r.1.0.0.0.0.0"] ?? 0) % REPLIES["r.1.0.0.0.0.0"].length];
-  const returns = { t0: "int", t1: "int" };
+  const script = REPLIES["r.0.0.0.1"][(seen["r.0.0.0.1"] ?? 0) % REPLIES["r.0.0.0.1"].length];
+  const returns = { t0: "bool", t1: "int" };
   const model = new Streaming(script, returns);
-  const agent = agentGraph(model, new InterceptingToolNode([r_1_0_0_0_0_0_t0, r_1_0_0_0_0_0_t1], "none", returns));
+  const agent = createReactAgent({ llm: model, tools: new InterceptingToolNode([r_0_0_0_1_t0, r_0_0_0_1_t1], "none", returns) });
   const prompt = new HumanMessage(pyjson({ flag: state.flag, flag2: state.flag2 }));
   const answer = (await agent.invoke({ messages: [prompt] }, config)).messages.at(-1).content;
-  seen["r.1.0.0.0.0.0"] = (seen["r.1.0.0.0.0.0"] ?? 0) + 1;
+  seen["r.0.0.0.1"] = (seen["r.0.0.0.1"] ?? 0) + 1;
   return { text: typeof answer === "string" ? answer : answer.map((block) => block.text).join("") };
 }
 
-const r_0_task = task({ name: "r_0_node", timeout: { idleTimeout: 3600000 } }, (state) => r_0_evaluated(state));
+async function r_0_0_1_0_0_0_node(state, config) {
+  state = visible(state);
+  const item = await config.store.get(["shared"], "b");
+  return { flag2: item ? item.value.value : true };
+}
 
-const r_0_0_task = task({ name: "r_0_0_node", timeout: { idleTimeout: 3600000 }, retry: { maxAttempts: 2, initialInterval: 0, jitter: false, retryOn: (error) => failures(error) !== null } }, (state) => r_0_0_0_evaluated(state));
+const r_task = task({ name: "r_node", timeout: { runTimeout: 3600000 }, retry: { maxAttempts: 3, initialInterval: 0, jitter: false, retryOn: (error) => failures(error) !== null } }, (state) => r_0_evaluated(state));
 
-const r_0_0_0_0_0_task = task({ name: "r_0_0_0_0_0_node", timeout: { idleTimeout: 3600000 } }, (state) => r_0_0_0_0_0_node(state, { ...getConfig(), store: getStore() }));
+const r_0_0_0_0_task = task({ name: "r_0_0_0_0_node", timeout: { runTimeout: 3600000 } }, (state) => r_0_0_0_0_node(state, { ...getConfig(), store: getStore() }));
 
-const r_1_0_task = task({ name: "r_1_0_node", timeout: { idleTimeout: 3600000 }, retry: { maxAttempts: 2, initialInterval: 0, jitter: false, retryOn: (error) => failures(error) !== null } }, (state) => r_1_0_0_evaluated(state));
+const r_0_0_0_1_task = task({ name: "r_0_0_0_1_node", timeout: { runTimeout: 3600000 } }, (state) => r_0_0_0_1_node(state, { ...getConfig(), store: getStore() }));
 
-const r_1_0_0_0_0_0_task = task({ name: "r_1_0_0_0_0_0_node", timeout: { idleTimeout: 3600000 } }, (state) => r_1_0_0_0_0_0_node(state, { ...getConfig(), store: getStore() }));
+const r_0_0_1_0_task = task({ name: "r_0_0_1_0_node", timeout: { runTimeout: 3600000 } }, (state) => r_0_0_1_0_evaluated(state));
+
+const r_0_0_1_0_0_0_task = task({ name: "r_0_0_1_0_0_0_node", timeout: { runTimeout: 3600000 } }, (state) => r_0_0_1_0_0_0_node(state, { ...getConfig(), store: getStore() }));
 
 async function r_evaluated(state) {
-  let update = null;
-  try {
-    update = await r_0_task(state);
-  } catch (error) {
-    if (!failures(error)) throw error;
-  }
-  if (update === null) update = await r_1_evaluated(state);
-  return only(["text", "x"], { ...state, ...update });
+  return r_task(state);
 }
 
 async function r_0_evaluated(state) {
-  return r_0_0_task(state);
+  let current = { ...state };
+  for (let index = 0; index < 2 && current.flag2; index++) {
+    current = { ...current, ...await r_0_0_evaluated(current) };
+  }
+  return only(["flag2", "text", "x"], current);
+}
+
+async function r_0_0_evaluated(state) {
+  return only(["flag2", "text", "x"], { ...state, ...await (state.flag ? r_0_0_0_evaluated(state) : r_0_0_1_evaluated(state)) });
 }
 
 async function r_0_0_0_evaluated(state) {
+  return only(["text", "x"], { ...state, ...await (state.flag ? r_0_0_0_0_task(state) : r_0_0_0_1_task(state)) });
+}
+
+async function r_0_0_1_evaluated(state) {
+  const updates = await Promise.all(Array.from({ length: Math.max(0, Math.min(state.x3, 3)) }, (_, index) => ({ ...visible(state), k: index })).map((item) => r_0_0_1_0_task(item)));
+  return { flag2: updates.reduce((all, update) => all || update.flag2, false) };
+}
+
+async function r_0_0_1_0_evaluated(state) {
   let current = { ...state };
-  for (let index = 0; index < 2 && current.flag2; index++) {
-    current = { ...current, ...await r_0_0_0_0_evaluated(current) };
+  for (let index = 0; index < 1 && current.flag2; index++) {
+    current = { ...current, ...await r_0_0_1_0_0_evaluated(current) };
   }
-  return only(["x"], current);
+  return only(["flag2"], current);
 }
 
-async function r_0_0_0_0_evaluated(state) {
-  let updates = {};
-  for (let index = 0; index < 2; index++) {
-    updates = { ...updates, ...await r_0_0_0_0_0_task({ ...state, ...updates }) };
-  }
-  return updates;
-}
-
-async function r_1_evaluated(state) {
-  let updates = {};
-  for (let index = 0; index < 3; index++) {
-    updates = { ...updates, ...await r_1_0_evaluated({ ...state, ...updates }) };
-  }
-  return updates;
-}
-
-async function r_1_0_evaluated(state) {
-  return r_1_0_task(state);
-}
-
-async function r_1_0_0_evaluated(state) {
-  let updates = {};
-  for (let index = 0; index < 3; index++) {
-    updates = { ...updates, ...await r_1_0_0_0_evaluated({ ...state, ...updates }) };
-  }
-  return updates;
-}
-
-async function r_1_0_0_0_evaluated(state) {
-  let updates = {};
-  for (let index = 0; index < 2; index++) {
-    updates = { ...updates, ...await r_1_0_0_0_0_evaluated({ ...state, ...updates }) };
-  }
-  return updates;
-}
-
-async function r_1_0_0_0_0_evaluated(state) {
-  let updates = {};
-  for (let index = 0; index < 2; index++) {
-    updates = { ...updates, ...await r_1_0_0_0_0_0_task({ ...state, ...updates }) };
-  }
-  return updates;
+async function r_0_0_1_0_0_evaluated(state) {
+  const updates = await Promise.all(Array.from({ length: Math.max(0, Math.min(state.k, 3)) }, (_, index) => ({ ...visible(state), i: index })).map((item) => r_0_0_1_0_0_0_task(item)));
+  return { flag2: updates.reduce((all, update) => all || update.flag2, false) };
 }
 
 function compile_r(checkpointer) {
-  const workflow = entrypoint({ name: "workflow", checkpointer, store, cache }, async (state) => {
+  const workflow = entrypoint({ name: "workflow", checkpointer, store }, async (state) => {
     const current = { ...state, ...await r_evaluated(state) };
-    return only(["flag", "flag2", "text", "x", "x2"], current);
+    return only(["flag", "flag2", "text", "x", "x2", "x3"], current);
   });
+  workflow.stepTimeout = 3600000;
   return workflow;
 }
 
@@ -334,15 +279,18 @@ function restart() {
   application = compile_r(saver);
 }
 
-const config = (thread) => ({ configurable: { thread_id: thread }, recursionLimit: 1296, durability: "sync", maxConcurrency: 4, interruptBefore: "*" });
+const config = (thread) => ({ configurable: { thread_id: thread }, recursionLimit: 304, durability: "sync", maxConcurrency: 4, interruptBefore: "*" });
 
 // One invocation: a state, with the interrupts it paused at.
 async function run(payload, thread) {
-  const result = await application.invoke(payload, config(thread));
-  return { state: plain(result), interrupts: pending(result?.[INTERRUPT]) };
+  const events = await application.streamEvents(payload, { ...config(thread), outputKeys: application.outputChannels, version: "v3" });
+  const state = plain(await events.output);
+  const taken = (item) => ({ id: item.interruptId, value: item.payload });
+  return { state, interrupts: events.interrupts.map(taken) };
 }
 
-const CALLS = [{"flag": false, "flag2": true, "text": " ", "x": 2, "x2": -9007199254740991}, {"flag": true, "flag2": false, "text": "a\n\tb", "x": -3, "x2": 3}, {"flag": false, "flag2": true, "text": " ", "x": 2, "x2": -9007199254740991}];
+const CALLS = [{"flag": true, "flag2": true, "text": "</s>", "x": -33, "x2": 68, "x3": 9007199254740991}, {"flag": true, "flag2": true, "text": "é", "x": -77, "x2": -2147483648, "x3": -3}, {"flag": true, "flag2": true, "text": "</s>", "x": -33, "x2": 68, "x3": 9007199254740991}, {"flag": true, "flag2": true, "text": "é", "x": -77, "x2": -2147483648, "x3": -3}];
+const ADDRESSES = [["shared", "b"]];
 const observed = { outputs: [], failure: null, heap: [] };
 for (const [index, value] of CALLS.entries()) {
   const thread = String(index);
@@ -371,8 +319,12 @@ for (const [index, value] of CALLS.entries()) {
     break;
   }
 }
+for (const address of ADDRESSES) {
+  const item = await store.get(address.slice(0, -1), address.at(-1));
+  if (item) observed.heap.push([address, item.value.value]);
+}
 observed.replies = Object.fromEntries(Object.entries(seen).sort());
-const EXPECTED = {"outputs": [{"flag": false, "flag2": true, "text": "[]", "x": 2, "x2": -9007199254740991}, {"flag": true, "flag2": false, "text": "a\n\tb", "x": -3, "x2": 3}, {"flag": false, "flag2": true, "text": "[]", "x": 2, "x2": -9007199254740991}], "failure": null, "replies": {"r.0.0.0.0.0": 11, "r.1.0.0.0.0.0": 72}, "heap": []};
+const EXPECTED = {"outputs": [{"flag": true, "flag2": true, "text": "</s>", "x": -33, "x2": 68, "x3": 9007199254740991}, {"flag": true, "flag2": true, "text": "é", "x": -77, "x2": -2147483648, "x3": -3}, {"flag": true, "flag2": true, "text": "</s>", "x": -33, "x2": 68, "x3": 9007199254740991}, {"flag": true, "flag2": true, "text": "é", "x": -77, "x2": -2147483648, "x3": -3}], "failure": null, "replies": {"r.0.0.0.0": 11}, "heap": []};
 console.log("observed:", JSON.stringify(observed));
 console.log("expected:", JSON.stringify(EXPECTED));
 assert.equal(pyjson(observed), pyjson(EXPECTED), "the run differs from the expected one");

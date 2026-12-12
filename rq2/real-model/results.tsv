@@ -4,22 +4,22 @@ adk-7502	matched	1	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 adk-7524	no model run	0	1						
 adk-7609	matched	8	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 adk-7618	matched	6	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-adk-7650	matched	11	4	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+adk-7650	matched	6	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 adk-7684	matched	1	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 adk-7685	matched	4	5	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-crewai-7695	no model run	0	2						
-crewai-8437	matched	18	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+crewai-7695	matched	2	4	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+crewai-8437	matched	4	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 crewai-8438	matched	1	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-crewai-8439	no model run	0	1						
+crewai-8439	matched	10	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 crewai-8440	matched	2	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 crewai-8441	matched	1	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 crewai-8624	matched	1	5	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-crewai-8688	no model run	0	2						
+crewai-8688	no model run	0	1						
 crewai-8697	matched	9	9	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 crewai-8749	matched	4	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-crewai-8836	matched	8	9	2	deepseek-2	deepseek-flash	0.0	disabled	4096
+crewai-8836	matched	1	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 crewai-8840	no model run	0	1						
-crewai-8927	matched	18	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+crewai-8927	matched	7	8	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 crewai-8960	matched	1	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 crewai-8971	matched	1	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 crewai-8974	no model run	0	3						
@@ -27,7 +27,7 @@ crewai-8980	no model run	0	2
 crewai-9022	no model run	0	3						
 langgraph-4084	matched	4	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraph-6446	matched	2	5	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-langgraph-7589	matched	4	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+langgraph-7589	no model run	0	2						
 langgraph-8608	matched	6	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraph-8748	matched	6	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraph-8834	matched	3	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
@@ -46,13 +46,13 @@ langgraph-9346	no model run	0	3
 langgraph-9353	matched	2	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraph-9394	matched	1	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraph-9397	matched	4	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-langgraph-9478	matched	3	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+langgraph-9478	matched	3	5	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraph-9484	matched	4	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-langgraph-9493	no model run	0	1						
+langgraph-9493	matched	14	4	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraph-9543	matched	5	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraph-9602	matched	3	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraph-9676	matched	54	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-langgraphjs-2656	no model run	0	3						
+langgraphjs-2656	matched	5	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3050	matched	3	6	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3068	matched	2	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3069	matched	3	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
@@ -60,13 +60,13 @@ langgraphjs-3070	matched	1	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3078	no model run	0	3						
 langgraphjs-3083	matched	10	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3097	matched	3	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-langgraphjs-3150	matched	2	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+langgraphjs-3150	matched	1	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3167	matched	1	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3175	matched	5	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3176	matched	3	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3188	no model run	0	2						
 langgraphjs-3194	matched	3	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-langgraphjs-3195	matched	72	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+langgraphjs-3195	no model run	0	2						
 langgraphjs-3196	matched	2	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3197	matched	5	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 langgraphjs-3198	matched	6	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
@@ -89,10 +89,10 @@ mastra-29733	matched	2	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 mastra-29734	matched	1	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 mastra-29735	matched	3	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 mastra-29757	matched	2	4	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-mastra-29758	matched	1	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+mastra-29758	matched	30	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 mastra-29759	matched	3	5	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 mastra-29762	matched	12	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-mastra-29776	matched	2	4	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+mastra-29776	matched	3	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 mastra-29781	matched	17	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 mastra-29782	matched	12	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 mastra-30008	matched	1	5	19	deepseek-5	deepseek-flash	0.0	enabled	16000
@@ -102,7 +102,7 @@ microsoft-9268	matched	2	4	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 microsoft-9270	matched	3	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 microsoft-9516	matched	26	6	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 microsoft-9517	matched	4	2	1	deepseek-1	deepseek-flash	0.0	disabled	4096
-microsoft-9541	matched	3	7	1	deepseek-1	deepseek-flash	0.0	disabled	4096
+microsoft-9541	matched	2	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 microsoft-9544	matched	2	1	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 microsoft-9549	matched	4	3	1	deepseek-1	deepseek-flash	0.0	disabled	4096
 microsoft-9612	no model run	0	2						

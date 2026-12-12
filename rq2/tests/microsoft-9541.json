@@ -3,314 +3,56 @@
     "inputs": {
       "calls": [
         {
-          "flag": true,
-          "flag2": true,
-          "text": "</s>",
-          "text2": "e\u0301",
-          "x": 0,
-          "x2": -26,
-          "x3": 9223372036854775807
+          "flag": false,
+          "flag2": false,
+          "text": "\u2603",
+          "text2": "\u0000",
+          "x": -20,
+          "x2": 46,
+          "x3": -9007199254740993
         },
         {
           "flag": false,
-          "flag2": true,
-          "text": "{\"a\": 1}",
-          "text2": "",
-          "x": -37,
-          "x2": -10,
-          "x3": 3
-        },
-        {
-          "flag": true,
-          "flag2": true,
-          "text": "</s>",
-          "text2": "e\u0301",
-          "x": 0,
-          "x2": -26,
-          "x3": 9223372036854775807
-        },
-        {
-          "flag": false,
-          "flag2": true,
-          "text": "{\"a\": 1}",
-          "text2": "",
-          "x": -37,
-          "x2": -10,
-          "x3": 3
-        },
-        {
-          "flag": false,
-          "flag2": true,
-          "text": "{\"a\": 1}",
-          "text2": "",
-          "x": -37,
-          "x2": -10,
-          "x3": 3
+          "flag2": false,
+          "text": "\u2603",
+          "text2": "\u0000",
+          "x": -20,
+          "x2": 46,
+          "x3": -9007199254740993
         }
       ],
       "config": {
-        "microsoft.authoring": "graph",
-        "microsoft.checkpoint": "memory",
-        "microsoft.heap": "collection",
+        "microsoft.authoring": "functional",
+        "microsoft.checkpoint": "none",
         "microsoft.identity": "explicit",
-        "microsoft.middleware": false,
-        "microsoft.model_stream": true,
-        "microsoft.outputs": "implicit",
-        "microsoft.provider": true,
-        "microsoft.requests": "propagate",
-        "microsoft.resume": "restore-in-place",
-        "microsoft.routing": "switch-case",
-        "microsoft.schedule": "as-is",
-        "microsoft.session": "none",
-        "microsoft.storage": "slow",
+        "microsoft.resume": "live",
+        "microsoft.routing": "targeted",
         "microsoft.stream": true,
-        "microsoft.surface": "agent",
-        "microsoft.tool_approval": "none",
-        "microsoft.tool_arguments": "model"
+        "microsoft.tool_arguments": "direct"
       },
       "replies": {
-        "r.0.0.0": [
-          {
-            "answer": [
-              {
-                "call": "c1"
-              },
-              {
-                "field": "flag"
-              },
-              {
-                "call": "c0"
-              },
-              {
-                "call": "c2"
-              }
-            ],
-            "turns": [
-              [
-                {
-                  "args": {},
-                  "id": "c0",
-                  "name": "t0"
-                },
-                {
-                  "args": {},
-                  "id": "c1",
-                  "name": "t0"
-                },
-                {
-                  "args": {
-                    "p0": 26
-                  },
-                  "id": "c2",
-                  "name": "t1"
-                }
-              ]
-            ]
-          },
-          {
-            "answer": [
-              {
-                "call": "c0"
-              },
-              {
-                "field": "text"
-              }
-            ],
-            "turns": [
-              [
-                {
-                  "args": {},
-                  "id": "c0",
-                  "name": "t1"
-                }
-              ]
-            ]
-          }
+        "r.0.1": [
+          9007199254740993,
+          -1,
+          1
         ],
-        "r.0.0.1": [
-          -98,
-          63
-        ],
-        "r.0.1.1.0": [
-          {
-            "answer": [
-              {
-                "call": "c1"
-              },
-              {
-                "call": "c2"
-              },
-              {
-                "field": "x3"
-              },
-              {
-                "call": "c0"
-              }
-            ],
-            "turns": [
-              [
-                {
-                  "args": {},
-                  "id": "c0",
-                  "name": "t0"
-                }
-              ],
-              [
-                {
-                  "args": {
-                    "p0": -51
-                  },
-                  "id": "c1",
-                  "name": "t1"
-                },
-                {
-                  "args": {},
-                  "id": "c2",
-                  "name": "t0"
-                }
-              ]
-            ]
-          },
+        "r.1.0": [
           {
             "answer": [
               {
                 "field": "x"
               },
               {
-                "call": "c0"
-              }
-            ],
-            "turns": [
-              [
-                {
-                  "args": {},
-                  "id": "c0",
-                  "name": "t0"
-                }
-              ]
-            ]
-          },
-          {
-            "answer": [
-              {
-                "call": "c0"
-              },
-              {
-                "call": "c2"
-              },
-              {
-                "call": "c1"
-              }
-            ],
-            "turns": [
-              [
-                {
-                  "args": {
-                    "p0": 0
-                  },
-                  "id": "c0",
-                  "name": "t1"
-                },
-                {
-                  "args": {},
-                  "id": "c1",
-                  "name": "t0"
-                },
-                {
-                  "args": {},
-                  "id": "c2",
-                  "name": "t0"
-                }
-              ]
-            ]
-          }
-        ],
-        "r.0.1.1.1": [
-          -1
-        ],
-        "r.1.0.0": [
-          {
-            "answer": [
-              {
-                "call": "c4"
-              },
-              {
-                "call": "c3"
-              },
-              {
-                "call": "c1"
-              },
-              {
-                "call": "c2"
-              },
-              {
-                "field": "x2"
-              },
-              {
-                "call": "c0"
-              }
-            ],
-            "turns": [
-              [
-                {
-                  "args": {
-                    "p0": 4611686018427387904
-                  },
-                  "id": "c0",
-                  "name": "t0"
-                },
-                {
-                  "args": {
-                    "p0": -9007199254740993
-                  },
-                  "id": "c1",
-                  "name": "t0"
-                },
-                {
-                  "args": {
-                    "p0": 26,
-                    "p1": 56
-                  },
-                  "id": "c2",
-                  "name": "t1"
-                }
-              ],
-              [
-                {
-                  "args": {
-                    "p0": 3,
-                    "p1": -2
-                  },
-                  "id": "c3",
-                  "name": "t1"
-                },
-                {
-                  "args": {
-                    "p0": 2,
-                    "p1": -37
-                  },
-                  "id": "c4",
-                  "name": "t1"
-                }
-              ]
-            ]
-          },
-          {
-            "answer": [
-              {
-                "field": "x2"
-              },
-              {
-                "field": "x2"
+                "field": "x"
               }
             ],
             "turns": []
           }
         ],
-        "r.1.1.0.0": [
-          true,
-          true,
-          false
+        "r.1.1": [
+          0,
+          4611686018427387904,
+          0
         ]
       }
     },
@@ -320,329 +62,106 @@
           {
             "children": [
               {
-                "children": [
-                  {
-                    "children": [],
-                    "op": "model",
-                    "params": {
-                      "agent": {
-                        "dst": "text",
-                        "interceptor": "zero",
-                        "prompt": [
-                          "flag",
-                          "text"
-                        ],
-                        "tools": [
+                "children": [],
+                "op": "invoke",
+                "params": {
+                  "call": {
+                    "args": {},
+                    "dst": "x3",
+                    "tool": {
+                      "body": {
+                        "args": [
                           {
-                            "definition": {
-                              "body": {
-                                "args": [
-                                  -9007199254740993,
-                                  -16
-                                ],
-                                "op": "sub"
-                              },
-                              "defaults": {},
-                              "params": {}
-                            },
-                            "name": "t0"
+                            "var": "p0"
                           },
-                          {
-                            "definition": {
-                              "body": {
-                                "args": [
-                                  {
-                                    "var": "p0"
-                                  },
-                                  -18
-                                ],
-                                "op": "lt"
-                              },
-                              "defaults": {
-                                "p0": -9007199254740993
-                              },
-                              "params": {
-                                "p0": "int"
-                              }
-                            },
-                            "name": "t1"
-                          }
-                        ]
+                          -87
+                        ],
+                        "op": "add"
+                      },
+                      "defaults": {
+                        "p0": 9223372036854775807
+                      },
+                      "params": {
+                        "p0": "int"
                       }
-                    },
-                    "uid": "r.0.0.0"
-                  },
-                  {
-                    "children": [],
-                    "op": "request",
-                    "params": {
-                      "dst": "flag3"
-                    },
-                    "uid": "r.0.0.1"
+                    }
                   }
-                ],
-                "op": "sequence",
-                "params": {},
+                },
                 "uid": "r.0.0"
               },
               {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [
-                          {
-                            "children": [],
-                            "op": "assign",
-                            "params": {
-                              "dst": "x",
-                              "value": 0
-                            },
-                            "uid": "r.0.1.0.0.0"
-                          }
-                        ],
-                        "op": "map",
-                        "params": {
-                          "count": "x2",
-                          "index": "k"
-                        },
-                        "uid": "r.0.1.0.0"
-                      },
-                      {
-                        "children": [
-                          {
-                            "children": [
-                              {
-                                "children": [],
-                                "op": "assign",
-                                "params": {
-                                  "dst": "x",
-                                  "value": 13
-                                },
-                                "uid": "r.0.1.0.1.0.0"
-                              }
-                            ],
-                            "op": "map",
-                            "params": {
-                              "count": "x3",
-                              "index": "j"
-                            },
-                            "uid": "r.0.1.0.1.0"
-                          },
-                          {
-                            "children": [
-                              {
-                                "children": [],
-                                "op": "assign",
-                                "params": {
-                                  "dst": "label",
-                                  "value": 13
-                                },
-                                "uid": "r.0.1.0.1.1.0"
-                              }
-                            ],
-                            "op": "retry",
-                            "params": {
-                              "attempts": 1
-                            },
-                            "uid": "r.0.1.0.1.1"
-                          }
-                        ],
-                        "op": "sequence",
-                        "params": {},
-                        "uid": "r.0.1.0.1"
-                      }
-                    ],
-                    "op": "sequence",
-                    "params": {},
-                    "uid": "r.0.1.0"
-                  },
-                  {
-                    "children": [
-                      {
-                        "children": [],
-                        "op": "model",
-                        "params": {
-                          "agent": {
-                            "dst": "text2",
-                            "interceptor": "forward",
-                            "prompt": [
-                              "x",
-                              "x3"
-                            ],
-                            "tools": [
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      false
-                                    ],
-                                    "op": "not"
-                                  },
-                                  "defaults": {},
-                                  "params": {}
-                                },
-                                "name": "t0"
-                              },
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      {
-                                        "var": "p0"
-                                      },
-                                      {
-                                        "var": "p1"
-                                      }
-                                    ],
-                                    "op": "add"
-                                  },
-                                  "defaults": {
-                                    "p0": 4611686018427387904,
-                                    "p1": -2147483648
-                                  },
-                                  "params": {
-                                    "p0": "int",
-                                    "p1": "int"
-                                  }
-                                },
-                                "name": "t1"
-                              }
-                            ]
-                          }
-                        },
-                        "uid": "r.0.1.1.0"
-                      },
-                      {
-                        "children": [],
-                        "op": "request",
-                        "params": {
-                          "dst": "size"
-                        },
-                        "uid": "r.0.1.1.1"
-                      }
-                    ],
-                    "op": "parallel",
-                    "params": {},
-                    "uid": "r.0.1.1"
-                  }
-                ],
-                "op": "parallel",
-                "params": {},
+                "children": [],
+                "op": "request",
+                "params": {
+                  "dst": "y"
+                },
                 "uid": "r.0.1"
               }
             ],
-            "op": "parallel",
+            "op": "sequence",
             "params": {},
             "uid": "r.0"
           },
           {
             "children": [
               {
-                "children": [
-                  {
-                    "children": [],
-                    "op": "model",
-                    "params": {
-                      "agent": {
-                        "dst": "y",
-                        "interceptor": "zero",
-                        "prompt": [
-                          "label",
-                          "x2"
-                        ],
-                        "tools": [
-                          {
-                            "definition": {
-                              "body": {
-                                "args": [
-                                  -3,
-                                  {
-                                    "var": "p0"
-                                  }
-                                ],
-                                "op": "add"
-                              },
-                              "defaults": {},
-                              "params": {
-                                "p0": "int"
-                              }
-                            },
-                            "name": "t0"
-                          },
-                          {
-                            "definition": {
-                              "body": {
-                                "args": [
-                                  {
-                                    "var": "p0"
-                                  },
-                                  {
-                                    "var": "p1"
-                                  }
-                                ],
-                                "op": "lt"
-                              },
-                              "defaults": {},
-                              "params": {
-                                "p0": "int",
-                                "p1": "int"
-                              }
-                            },
-                            "name": "t1"
-                          }
-                        ]
-                      }
-                    },
-                    "uid": "r.1.0.0"
-                  },
-                  {
-                    "children": [
-                      {
-                        "children": [],
-                        "op": "assign",
-                        "params": {
-                          "dst": "x2",
-                          "value": 13
-                        },
-                        "uid": "r.1.0.1.0"
-                      }
+                "children": [],
+                "op": "model",
+                "params": {
+                  "agent": {
+                    "dst": "text",
+                    "interceptor": "none",
+                    "prompt": [
+                      "x"
                     ],
-                    "op": "map",
-                    "params": {
-                      "count": "flag3",
-                      "index": "i"
-                    },
-                    "uid": "r.1.0.1"
+                    "tools": [
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              {
+                                "var": "p0"
+                              }
+                            ],
+                            "op": "length"
+                          },
+                          "defaults": {
+                            "p0": "{x}"
+                          },
+                          "params": {
+                            "p0": "str"
+                          }
+                        },
+                        "name": "t0"
+                      },
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              -81,
+                              {
+                                "var": "p0"
+                              }
+                            ],
+                            "op": "lt"
+                          },
+                          "defaults": {},
+                          "params": {
+                            "p0": "int"
+                          }
+                        },
+                        "name": "t1"
+                      }
+                    ]
                   }
-                ],
-                "op": "parallel",
-                "params": {},
+                },
                 "uid": "r.1.0"
               },
               {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [],
-                        "op": "flaky",
-                        "params": {
-                          "field": "label"
-                        },
-                        "uid": "r.1.1.0.0"
-                      }
-                    ],
-                    "op": "retry",
-                    "params": {
-                      "attempts": 2
-                    },
-                    "uid": "r.1.1.0"
-                  }
-                ],
-                "op": "retry",
+                "children": [],
+                "op": "request",
                 "params": {
-                  "attempts": 1
+                  "dst": "x"
                 },
                 "uid": "r.1.1"
               }
@@ -652,7 +171,7 @@
             "uid": "r.1"
           }
         ],
-        "op": "sequence",
+        "op": "parallel",
         "params": {},
         "uid": "r"
       },
@@ -673,46 +192,33 @@
   ],
   "contract": {
     "inputs": {
-      "flag": "bool",
-      "text": "str",
-      "x": "int",
-      "x2": "int",
-      "x3": "int"
+      "x": "int"
     },
     "memory": {
       "reads": [],
       "writes": []
     },
     "outputs": {
-      "flag3": "int",
-      "label": "int",
-      "size": "int",
       "text": "str",
-      "text2": "str",
       "x": "int",
-      "x2": "int",
-      "y": "str"
+      "x3": "int",
+      "y": "int"
     },
-    "raises": [
-      "r.1.1.0.0:user"
-    ]
+    "raises": []
   },
-  "contract_violations": [],
-  "crashes": [
+  "contract_violations": [
     "microsoft-agent-framework"
   ],
+  "crashes": [],
   "final_schema": {
     "flag": "bool",
     "flag2": "bool",
-    "flag3": "int",
-    "label": "int",
-    "size": "int",
     "text": "str",
     "text2": "str",
     "x": "int",
     "x2": "int",
     "x3": "int",
-    "y": "str"
+    "y": "int"
   },
   "framework_differential": {},
   "hangs": [],
@@ -720,61 +226,61 @@
     "microsoft-agent-framework": {
       "config": {
         "microsoft.authoring": "functional",
-        "microsoft.checkpoint": "memory",
+        "microsoft.checkpoint": "none",
         "microsoft.heap": null,
         "microsoft.identity": "explicit",
         "microsoft.middleware": false,
-        "microsoft.model_stream": true,
+        "microsoft.model_stream": false,
         "microsoft.outputs": null,
-        "microsoft.provider": true,
+        "microsoft.provider": false,
         "microsoft.requests": null,
-        "microsoft.resume": "restore-in-place",
+        "microsoft.resume": "live",
         "microsoft.routing": null,
         "microsoft.schedule": "as-is",
         "microsoft.session": "none",
-        "microsoft.storage": "slow",
+        "microsoft.storage": null,
         "microsoft.stream": true,
-        "microsoft.surface": "agent",
-        "microsoft.tool_approval": "none",
-        "microsoft.tool_arguments": null
+        "microsoft.surface": "workflow",
+        "microsoft.tool_approval": null,
+        "microsoft.tool_arguments": "direct"
       },
       "earlier": [],
       "effects": [],
       "error": {
-        "exception": "asyncio.exceptions.CancelledError",
+        "exception": "agentsmith.contracts.SchemaViolation",
         "frames": [
           [
-            "agent_framework/_workflows/_functional.py",
-            "_run_core",
-            2176
+            "agentsmith/backends/microsoft/runtime.py",
+            "requested",
+            344
           ],
           [
-            "agent_framework/_workflows/_functional.py",
-            "_execute",
-            2357
+            "agentsmith/events.py",
+            "protocol",
+            89
           ],
           [
-            "agent_framework/_workflows/_functional.py",
-            "_settle_workflow_tasks",
-            1175
+            "agentsmith/protocol.py",
+            "__call__",
+            46
           ],
           [
-            "agent_framework/_workflows/_functional.py",
-            "_raise_completed_failure",
-            1140
+            "agentsmith/protocol.py",
+            "pause",
+            60
           ]
         ],
-        "message": ""
+        "message": "r.1.1 paused anew 2 times in a call that runs it 1"
       },
       "failed_call": 0,
       "heap": [],
       "outputs": [],
       "replies": {
-        "r.0.0.0": 1,
-        "r.0.1.1.0": 1,
-        "r.0.1.1.1": 1
+        "r.0.1": 1,
+        "r.1.0": 1,
+        "r.1.1": 1
       },
-      "status": "unexpected_exception",
+      "status": "schema_violation",
       "waits": []
     }
   },
@@ -782,53 +288,44 @@
   "reference": {
     "config": {},
     "earlier": [],
-    "effects": [
-      "r.1.1.0.0:user"
-    ],
-    "error": {
-      "exception": "agentsmith.contracts.InjectedFailure",
-      "frames": [
-        [
-          "agentsmith/backends/reference.py",
-          "_retry",
-          70
-        ],
-        [
-          "agentsmith/backends/reference.py",
-          "eval",
-          205
-        ],
-        [
-          "agentsmith/backends/reference.py",
-          "run",
-          167
-        ],
-        [
-          "agentsmith/backends/reference.py",
-          "_flaky",
-          62
-        ]
-      ],
-      "message": "r.1.1.0.0:user"
-    },
-    "failed_call": 0,
+    "effects": [],
+    "error": null,
+    "failed_call": null,
     "heap": [],
-    "outputs": [],
+    "outputs": [
+      {
+        "flag": false,
+        "flag2": false,
+        "text": "[-20, -20]",
+        "text2": "\u0000",
+        "x": 0,
+        "x2": 46,
+        "x3": 9223372036854775720,
+        "y": 9007199254740993
+      },
+      {
+        "flag": false,
+        "flag2": false,
+        "text": "[-20, -20]",
+        "text2": "\u0000",
+        "x": 4611686018427387904,
+        "x2": 46,
+        "x3": 9223372036854775720,
+        "y": -1
+      }
+    ],
     "replies": {
-      "r.0.0.0": 1,
-      "r.0.0.1": 1,
-      "r.0.1.1.0": 1,
-      "r.0.1.1.1": 1,
-      "r.1.0.0": 1,
-      "r.1.1.0.0": 2
+      "r.0.1": 2,
+      "r.1.0": 2,
+      "r.1.1": 2
     },
-    "status": "declared_failure",
+    "status": "ok",
     "waits": []
   },
   "reference_differential": {
     "microsoft-agent-framework": "termination_mismatch"
   },
-  "verdict": "crash",
+  "verdict": "finding",
   "versions": {
     "microsoft-agent-framework": "1.23.0"
   }

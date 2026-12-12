@@ -1,51 +1,33 @@
 {
   "of": "tests/langgraph-9478.json",
-  "of_sha256": "9cc74e0547f389f00e2e0edf5eb26ad7c45d9c433bc0add4ffb8020accd99129",
+  "of_sha256": "26aa2a428510dc5420589e2954c723b9033939d2a21010e6b0c98d7ea74e0e56",
   "model": "deepseek-flash",
   "run": "deepseek-1",
   "trial": 0,
   "result": "matched",
-  "exact": true,
+  "exact": false,
   "case": {
     "inputs": {
       "calls": [
         {
-          "flag": true,
-          "flag2": true,
-          "text": "☃",
-          "text2": "hello",
-          "x": 9223372036854775807,
-          "x2": -1
-        },
-        {
-          "flag": true,
-          "flag2": true,
-          "text": "☃",
-          "text2": "hello",
-          "x": 9223372036854775807,
-          "x2": -1
-        },
-        {
-          "flag": true,
-          "flag2": true,
-          "text": "☃",
-          "text2": "hello",
-          "x": 9223372036854775807,
-          "x2": -1
+          "flag": false,
+          "text": "\\",
+          "x": 28,
+          "x2": 2147483647
         }
       ],
       "config": {
         "langgraph.agent": "graph",
-        "langgraph.answers": "one",
+        "langgraph.answers": "all",
         "langgraph.api": "stream_events",
-        "langgraph.authoring": "graph",
+        "langgraph.authoring": "functional",
         "langgraph.breakpoints": "after",
         "langgraph.cache": false,
         "langgraph.checkpoint": "id",
         "langgraph.checkpointer": false,
-        "langgraph.collector": "delta",
-        "langgraph.defer": false,
-        "langgraph.durability": "exit",
+        "langgraph.collector": "reducer",
+        "langgraph.defer": true,
+        "langgraph.durability": "sync",
         "langgraph.interrupts": "result",
         "langgraph.lowering": "direct-return",
         "langgraph.max_concurrency": 4,
@@ -54,18 +36,50 @@
         "langgraph.resume": "restore",
         "langgraph.routing": "command",
         "langgraph.saver": "memory",
-        "langgraph.schedule": "as-is",
-        "langgraph.serde": "default",
+        "langgraph.schedule": "perturbed",
+        "langgraph.serde": "encrypted",
         "langgraph.step_timeout": 3600,
-        "langgraph.storage": "slow",
+        "langgraph.storage": "as-is",
         "langgraph.stream_modes": "values",
-        "langgraph.subgraph_checkpointer": "per-thread",
+        "langgraph.subgraph_checkpointer": "none",
         "langgraph.timeout": "run",
-        "langgraph.tool_approval": "none",
+        "langgraph.tool_approval": "per_call",
         "langgraph.version": "v2"
       },
       "replies": {
-        "r.0.0.1.0": [
+        "r.0.0.0.0": [
+          true,
+          false,
+          false
+        ],
+        "r.0.0.0.1.1": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "field": "result"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
           {
             "answer": [
               {
@@ -75,7 +89,16 @@
                 "call": "c0"
               },
               {
+                "call": "c3"
+              },
+              {
                 "call": "c2"
+              },
+              {
+                "field": "result"
+              },
+              {
+                "field": "result"
               }
             ],
             "turns": [
@@ -84,28 +107,82 @@
                   "args": {},
                   "id": "c0",
                   "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
                 }
               ],
               [
                 {
                   "args": {},
-                  "id": "c1",
+                  "id": "c2",
                   "name": "t1"
                 },
                 {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "field": "result"
+              }
+            ],
+            "turns": []
+          }
+        ],
+        "r.0.0.1.0.0": [
+          {
+            "answer": [
+              {
+                "field": "result"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
                   "args": {
-                    "p0": -37
+                    "p0": "\n"
                   },
-                  "id": "c2",
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
                   "name": "t0"
                 }
               ]
             ]
           }
         ],
-        "r.1.0.0.0": [
-          false,
-          true
+        "r.0.0.1.1": [
+          2147483647
+        ],
+        "r.0.1": [
+          {
+            "answer": [
+              {
+                "field": "flag"
+              },
+              {
+                "field": "flag2"
+              }
+            ],
+            "turns": []
+          }
         ]
       }
     },
@@ -120,22 +197,69 @@
                     "children": [
                       {
                         "children": [],
-                        "op": "put",
+                        "op": "flaky",
                         "params": {
-                          "key": "a",
-                          "namespace": "shared",
-                          "src": "text"
+                          "field": "x2"
                         },
                         "uid": "r.0.0.0.0"
                       },
                       {
-                        "children": [],
-                        "op": "put",
-                        "params": {
-                          "key": "a",
-                          "namespace": "shared",
-                          "src": "text"
-                        },
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "render",
+                            "params": {
+                              "dst": "result",
+                              "src": "x2"
+                            },
+                            "uid": "r.0.0.0.1.0"
+                          },
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "text2",
+                                "interceptor": "forward",
+                                "prompt": [
+                                  "result",
+                                  "text"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          3
+                                        ],
+                                        "op": "guard"
+                                      },
+                                      "defaults": {},
+                                      "params": {}
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          4611686018427387904
+                                        ],
+                                        "op": "guard"
+                                      },
+                                      "defaults": {},
+                                      "params": {}
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.0.0.0.1.1"
+                          }
+                        ],
+                        "op": "sequence",
+                        "params": {},
                         "uid": "r.0.0.0.1"
                       }
                     ],
@@ -146,111 +270,153 @@
                   {
                     "children": [
                       {
-                        "children": [],
-                        "op": "model",
-                        "params": {
-                          "agent": {
-                            "dst": "text2",
-                            "interceptor": "forward",
-                            "prompt": [
-                              "flag",
-                              "text"
-                            ],
-                            "tools": [
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      {
-                                        "var": "p0"
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "text2",
+                                "interceptor": "zero",
+                                "prompt": [
+                                  "result",
+                                  "text2"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          "\u0000",
+                                          "\r\n"
+                                        ],
+                                        "op": "concat"
                                       },
-                                      2
-                                    ],
-                                    "op": "lt"
+                                      "defaults": {},
+                                      "params": {}
+                                    },
+                                    "name": "t0"
                                   },
-                                  "defaults": {},
-                                  "params": {
-                                    "p0": "int"
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          "null",
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "concat"
+                                      },
+                                      "defaults": {},
+                                      "params": {
+                                        "p0": "str"
+                                      }
+                                    },
+                                    "name": "t1"
                                   }
-                                },
-                                "name": "t0"
-                              },
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      "{x}"
-                                    ],
-                                    "op": "length"
-                                  },
-                                  "defaults": {},
-                                  "params": {}
-                                },
-                                "name": "t1"
+                                ]
                               }
-                            ]
+                            },
+                            "uid": "r.0.0.1.0.0"
                           }
+                        ],
+                        "op": "retry",
+                        "params": {
+                          "attempts": 2
                         },
                         "uid": "r.0.0.1.0"
+                      },
+                      {
+                        "children": [],
+                        "op": "request",
+                        "params": {
+                          "dst": "flag2"
+                        },
+                        "uid": "r.0.0.1.1"
                       }
                     ],
-                    "op": "retry",
-                    "params": {
-                      "attempts": 3
-                    },
+                    "op": "sequence",
+                    "params": {},
                     "uid": "r.0.0.1"
                   }
                 ],
                 "op": "sequence",
                 "params": {},
                 "uid": "r.0.0"
+              },
+              {
+                "children": [],
+                "op": "model",
+                "params": {
+                  "agent": {
+                    "dst": "result",
+                    "interceptor": "forward",
+                    "prompt": [
+                      "flag",
+                      "flag2"
+                    ],
+                    "tools": [
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              {
+                                "var": "p0"
+                              }
+                            ],
+                            "op": "guard"
+                          },
+                          "defaults": {},
+                          "params": {
+                            "p0": "int"
+                          }
+                        },
+                        "name": "t0"
+                      },
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              {
+                                "var": "p0"
+                              },
+                              {
+                                "var": "p1"
+                              }
+                            ],
+                            "op": "sub"
+                          },
+                          "defaults": {
+                            "p0": -3
+                          },
+                          "params": {
+                            "p0": "int",
+                            "p1": "int"
+                          }
+                        },
+                        "name": "t1"
+                      }
+                    ]
+                  }
+                },
+                "uid": "r.0.1"
               }
             ],
-            "op": "subgraph",
+            "op": "sequence",
             "params": {},
             "uid": "r.0"
-          },
-          {
-            "children": [
-              {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [],
-                        "op": "flaky",
-                        "params": {
-                          "field": "x2"
-                        },
-                        "uid": "r.1.0.0.0"
-                      }
-                    ],
-                    "op": "subgraph",
-                    "params": {},
-                    "uid": "r.1.0.0"
-                  }
-                ],
-                "op": "retry",
-                "params": {
-                  "attempts": 3
-                },
-                "uid": "r.1.0"
-              }
-            ],
-            "op": "subgraph",
-            "params": {},
-            "uid": "r.1"
           }
         ],
-        "op": "sequence",
-        "params": {},
+        "op": "retry",
+        "params": {
+          "attempts": 2
+        },
         "uid": "r"
       },
       "schema": {
         "flag": "bool",
-        "flag2": "bool",
         "text": "str",
-        "text2": "str",
         "x": "int",
         "x2": "int"
       }

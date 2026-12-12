@@ -1,31 +1,33 @@
-# A test case of α-Smith on adk 2.13.0: inconclusive.
-# Observed: agentsmith.execution.Stalled: no CPU progress for 2.0 s
+# A test case of α-Smith on adk 2.13.0: finding.
+# Observed: agentsmith.contracts.SchemaViolation: step runs of ['r.0.0.0.0.0.0.1'] reported complete more than once
 
 import asyncio
 import functools
 import inspect
 import json
 import time
+import os
+import shutil
 import sys
+import tempfile
 from uuid import uuid4
 
 from google.adk.agents import LlmAgent
 from google.adk.agents.context import Context
-from google.adk.agents.run_config import RunConfig
-from google.adk.events.request_input import RequestInput
+from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.adk.flows.llm_flows.functions import REQUEST_CONFIRMATION_FUNCTION_CALL_NAME
 from google.adk.models.base_llm import BaseLlm
 from google.adk.models.llm_response import LlmResponse
 from google.adk.runners import Runner
-from google.adk.sessions import InMemorySessionService
+from google.adk.sessions import DatabaseSessionService
 from google.adk.tools import FunctionTool
 from google.adk.utils.streaming_utils import StreamingResponseAggregator
-from google.adk.workflow import START, FunctionNode, JoinNode, Workflow
+from google.adk.workflow import START, FunctionNode, RetryConfig, Workflow, node
 from google.genai import types
 from pydantic import Field
 
 
-REPLIES = {'r.1.0.0': [-3], 'r.1.1.0.0': [{'answer': [{'call': 'c3'}, {'call': 'c1'}, {'call': 'c2'}, {'call': 'c0'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't1'}], [{'args': {'p0': 2147483647}, 'id': 'c1', 'name': 't0'}, {'args': {}, 'id': 'c2', 'name': 't0'}, {'args': {}, 'id': 'c3', 'name': 't0'}]]}, {'answer': [], 'turns': []}, {'answer': [], 'turns': []}], 'r.1.1.1.0': [{'answer': [{'field': 'x'}], 'turns': []}]}  # What the environment answers each node, in order, cycling.
+REPLIES = {'r.0.0.0.0.0.0.1': [{'answer': [{'call': 'c4'}, {'call': 'c3'}, {'call': 'c2'}, {'call': 'c0'}, {'call': 'c1'}], 'turns': [[{'args': {'p0': -2, 'p1': -9007199254740993}, 'id': 'c0', 'name': 't0'}, {'args': {}, 'id': 'c1', 'name': 't1'}], [{'args': {'p0': -56, 'p1': 2}, 'id': 'c2', 'name': 't0'}, {'args': {}, 'id': 'c3', 'name': 't1'}, {'args': {'p0': -4, 'p1': -2}, 'id': 'c4', 'name': 't0'}]]}, {'answer': [], 'turns': []}]}  # What the environment answers each node, in order, cycling.
 
 
 seen: dict = {}  # The replies each node consumed.
@@ -54,10 +56,6 @@ class ToolFailure(Exception):
     """A tool that fails on its arguments; the agent loop answers it to the model as an error result."""
 
 
-def failed():
-    raise ToolFailure()
-
-
 def slowed(cls, *writes):
     """A storage class on slow storage: each of its writes first waits, asleep on its thread or, for a coroutine,
     on its event loop."""
@@ -72,35 +70,6 @@ def slowed(cls, *writes):
                 return write(self, *args, **kwargs)
         return functools.wraps(write)(waited)
     return type(f"Slow{cls.__name__}", (cls,), {name: slow(getattr(cls, name)) for name in writes})
-
-
-def relay(name):
-    """A node that passes its input on."""
-    def run(node_input: dict):
-        return node_input
-    return FunctionNode(func=run, name=name)
-
-
-def merging(name, written):
-    """A node after a JoinNode, whose input holds each branch's state under the branch's last node: `written` gives,
-    by that node, the fields that the branch writes."""
-    def merge(node_input: dict):
-        return joined([node_input[last] for last in written], written.values())
-    return FunctionNode(func=merge, name=name)
-
-
-def counting(name, counter):
-    """A node that enters a loop: the count of the loop's iterations travels with the state, from zero."""
-    def start(node_input: dict):
-        return {**node_input, counter: 0}
-    return FunctionNode(func=start, name=name)
-
-
-def counted(name, counter):
-    """A node that leaves a loop: the state without the loop's count."""
-    def done(node_input: dict):
-        return {key: value for key, value in node_input.items() if key != counter}
-    return FunctionNode(func=done, name=name)
 
 
 class Scripted(BaseLlm):
@@ -233,138 +202,91 @@ def answer(call):
     return types.Part(function_response=types.FunctionResponse(id=call.id, name=call.name, response=response))
 
 
-sessions = slow(InMemorySessionService)()
+DIRECTORY = tempfile.mkdtemp()
+sessions = slow(DatabaseSessionService)("sqlite+aiosqlite:///" + os.path.join(DIRECTORY, "sessions.db"))
 
 
-def r_1_1_0_0_t0(*, p0: int=4611686018427387904) -> int:
+def r_0_0_0_0_0_0_1_t0(*, p0: int, p1: int) -> bool:
     """Generated deterministic tool."""
-    return failed() if p0 < 0 else p0
+    return p0 < p1
 
 
-def r_1_1_0_0_t1(*, p0: int=1) -> int:
+def r_0_0_0_0_0_0_1_t1(*, p0: bool=True) -> bool:
     """Generated deterministic tool."""
-    return failed() if p0 < 0 else p0
+    return not p0
 
 
-def r_1_1_1_0_t0(*, p0: int=-10) -> bool:
-    """Generated deterministic tool."""
-    return p0 < -2147483648
+async def r_0_0_0_0_0_0_0_0(ctx: Context, **state):
+    ctx.state['app:agentsmith/r/0/0/0/0/0/0/0/0/value'] = state["x"]
+    return {**state, "x": ctx.state.get('app:agentsmith/r/0/0/0/0/0/0/0/0/value')}
 
 
-def r_1_1_1_0_t1(*, p0: int=39) -> bool:
-    """Generated deterministic tool."""
-    return p0 < p0
+async def r_0_0_0_0_0_0_1(ctx: Context, **state):
+    script = REPLIES["r.0.0.0.0.0.0.1"][seen.get("r.0.0.0.0.0.0.1", 0) % len(REPLIES["r.0.0.0.0.0.0.1"])]
+    prompt = json.dumps({"flag": state["flag"], "x": state["x"]}, ensure_ascii=False, sort_keys=True)
+    text = await agent_run(ctx, "model_tool_r_0_0_0_0_0_0_1", script, prompt, {"t0": r_0_0_0_0_0_0_1_t0, "t1": r_0_0_0_0_0_0_1_t1}, "forward", approval=True, output_key="agentsmith:answer:r.0.0.0.0.0.0.1")
+    seen["r.0.0.0.0.0.0.1"] = seen.get("r.0.0.0.0.0.0.1", 0) + 1
+    return {**state, "size": text}
 
 
-async def r_0_0(ctx: Context, **state):
-    ctx.state['user:agentsmith/other/b'] = state["x"]
-    ctx.output = dict(state)
+async def r_0_0_0_0_0_1(ctx: Context, **state):
+    return {**state, "flag3": str(state["x"])}
 
 
-def r_0_tick(ctx, node_input: dict):
-    state = {**node_input, "_agentsmith_repeat_r.0": node_input["_agentsmith_repeat_r.0"] + 1}
-    ctx.route = state["_agentsmith_repeat_r.0"] < 3
-    ctx.output = state
+def workflow_r_0():
+    n_r_0_0_0_0_0_0_0_0_node = FunctionNode(func=r_0_0_0_0_0_0_0_0, name="n_r_0_0_0_0_0_0_0_0_node", parameter_binding="node_input")
+    n_r_0_0_0_0_0_0_1_node = FunctionNode(func=r_0_0_0_0_0_0_1, name="n_r_0_0_0_0_0_0_1_node", parameter_binding="node_input", rerun_on_resume=True)
 
+    async def r_0_0_0_0_0_0_branch(ctx, node_input: dict):
+        state = node_input["state"]
+        if node_input["branch"] == 0:
+            for _ in range(2):
+                state = await ctx.run_node(n_r_0_0_0_0_0_0_0_0_node, node_input=state)
+        elif node_input["branch"] == 1:
+            state = await ctx.run_node(n_r_0_0_0_0_0_0_1_node, node_input=state)
+        return state
 
-async def r_1_0_0_pause(ctx: Context, **state):
-    asked = ctx.state.get('agentsmith/pause/r/1/0/0', 0)
-    ctx.state['agentsmith/pause/r/1/0/0'], ctx.state['agentsmith/asked/r/1/0/0'] = asked + 1, state
-    yield RequestInput(interrupt_id=f"r.1.0.0#{asked}", message="r.1.0.0")
+    n_r_0_0_0_0_0_0_branches = node(r_0_0_0_0_0_0_branch, name="n_r_0_0_0_0_0_0_branches", rerun_on_resume=True, parallel_worker=True, max_parallel_workers=1)
 
+    n_r_0_0_0_0_0_1_node = FunctionNode(func=r_0_0_0_0_0_1, name="n_r_0_0_0_0_0_1_node", parameter_binding="node_input")
 
-async def r_1_0_0(ctx, node_input):
-    state, answer = ctx.state['agentsmith/asked/r/1/0/0'], node_input["value"]
-    ctx.output = {**state, "flag3": answer}
+    async def r_0_0_0_0_0_branch(ctx, node_input: dict):
+        state = node_input["state"]
+        if node_input["branch"] == 0:
+            branches = await ctx.run_node(n_r_0_0_0_0_0_0_branches, node_input=[{"branch": index, "state": state} for index in range(2)])
+            state = joined(branches, [('x',), ('size',)])
+        elif node_input["branch"] == 1:
+            state = await ctx.run_node(n_r_0_0_0_0_0_1_node, node_input=state)
+        return state
 
+    n_r_0_0_0_0_0_branches = node(r_0_0_0_0_0_branch, name="n_r_0_0_0_0_0_branches", rerun_on_resume=True, parallel_worker=True, max_parallel_workers=1)
 
-def r_1_0_tick(ctx, node_input: dict):
-    state = {**node_input, "_agentsmith_repeat_r.1.0": node_input["_agentsmith_repeat_r.1.0"] + 1}
-    ctx.route = state["_agentsmith_repeat_r.1.0"] < 1
-    ctx.output = state
+    async def orchestrate(ctx, node_input: dict):
+        state = node_input
+        for _ in range(3):
+            for _ in range(1):
+                for _ in range(1):
+                    for _ in range(1):
+                        branches = await ctx.run_node(n_r_0_0_0_0_0_branches, node_input=[{"branch": index, "state": state} for index in range(2)])
+                        state = joined(branches, [('x', 'size'), ('flag3',)])
+        return state
 
-
-async def r_1_1_0_0(ctx: Context, **state):
-    script = REPLIES["r.1.1.0.0"][seen.get("r.1.1.0.0", 0) % len(REPLIES["r.1.1.0.0"])]
-    prompt = json.dumps({"flag": state["flag"]}, ensure_ascii=False, sort_keys=True)
-    text = await agent_run(ctx, "model_tool_r_1_1_0_0", script, prompt, {"t0": r_1_1_0_0_t0, "t1": r_1_1_0_0_t1}, "forward", approval=True, callbacks=True)
-    seen["r.1.1.0.0"] = seen.get("r.1.1.0.0", 0) + 1
-    ctx.output = {**state, "x2": text}
-
-
-def r_1_1_0_tick(ctx, node_input: dict):
-    state = {**node_input, "_agentsmith_repeat_r.1.1.0": node_input["_agentsmith_repeat_r.1.1.0"] + 1}
-    ctx.route = state["_agentsmith_repeat_r.1.1.0"] < 3
-    ctx.output = state
-
-
-async def r_1_1_1_0(ctx: Context, **state):
-    script = REPLIES["r.1.1.1.0"][seen.get("r.1.1.1.0", 0) % len(REPLIES["r.1.1.1.0"])]
-    prompt = json.dumps({"x": state["x"]}, ensure_ascii=False, sort_keys=True)
-    text = await agent_run(ctx, "model_tool_r_1_1_1_0", script, prompt, {"t0": r_1_1_1_0_t0, "t1": r_1_1_1_0_t1}, "shift_int", approval=True, callbacks=True)
-    seen["r.1.1.1.0"] = seen.get("r.1.1.1.0", 0) + 1
-    ctx.output = {**state, "x2": text}
-
-
-def r_1_1_1_tick(ctx, node_input: dict):
-    state = {**node_input, "_agentsmith_repeat_r.1.1.1": node_input["_agentsmith_repeat_r.1.1.1"] + 1}
-    ctx.route = state["_agentsmith_repeat_r.1.1.1"] < 2
-    ctx.output = state
-
-
-def r_1_1_choice(ctx, node_input: dict):
-    ctx.route = node_input["flag"]
-    ctx.output = node_input
+    edges = [
+        (START, FunctionNode(func=orchestrate, name="n_r_0_orchestrator", rerun_on_resume=True)),
+    ]
+    return Workflow(name="n_r_workflow", edges=edges, retry_config=RetryConfig(max_attempts=3, exceptions=[Failure], initial_delay=0.001, backoff_factor=2.0, max_delay=0.004, jitter=0.5), max_concurrency=1)
 
 
 def workflow_r():
-    n_r_0_0_node = FunctionNode(func=r_0_0, name="n_r_0_0_node", parameter_binding="node_input")
-    n_r_0_done = counted("n_r_0_done", "_agentsmith_repeat_r.0")
-    n_r_0_start = counting("n_r_0_start", "_agentsmith_repeat_r.0")
-    n_r_0_tick = FunctionNode(func=r_0_tick, name="n_r_0_tick")
-    n_r_1_0_0_pause = FunctionNode(func=r_1_0_0_pause, name="n_r_1_0_0_pause", parameter_binding="node_input")
-    n_r_1_0_0_node = FunctionNode(func=r_1_0_0, name="n_r_1_0_0_node")
-    n_r_1_0_done = counted("n_r_1_0_done", "_agentsmith_repeat_r.1.0")
-    n_r_1_0_start = counting("n_r_1_0_start", "_agentsmith_repeat_r.1.0")
-    n_r_1_0_tick = FunctionNode(func=r_1_0_tick, name="n_r_1_0_tick")
-    n_r_1_1_0_0_node = FunctionNode(func=r_1_1_0_0, name="n_r_1_1_0_0_node", parameter_binding="node_input", rerun_on_resume=True)
-    n_r_1_1_0_done = counted("n_r_1_1_0_done", "_agentsmith_repeat_r.1.1.0")
-    n_r_1_1_0_start = counting("n_r_1_1_0_start", "_agentsmith_repeat_r.1.1.0")
-    n_r_1_1_0_tick = FunctionNode(func=r_1_1_0_tick, name="n_r_1_1_0_tick")
-    n_r_1_1_1_0_node = FunctionNode(func=r_1_1_1_0, name="n_r_1_1_1_0_node", parameter_binding="node_input", rerun_on_resume=True)
-    n_r_1_1_1_done = counted("n_r_1_1_1_done", "_agentsmith_repeat_r.1.1.1")
-    n_r_1_1_1_start = counting("n_r_1_1_1_start", "_agentsmith_repeat_r.1.1.1")
-    n_r_1_1_1_tick = FunctionNode(func=r_1_1_1_tick, name="n_r_1_1_1_tick")
-    n_r_1_1_choice = FunctionNode(func=r_1_1_choice, name="n_r_1_1_choice")
-    n_r_1_1_join = relay("n_r_1_1_join")
-    n_r_1_fork = relay("n_r_1_fork")
-    n_r_1_join = JoinNode(name="n_r_1_join")
-    n_r_1_merge = merging("n_r_1_merge", {"n_r_1_0_done": ('flag3',), "n_r_1_1_join": ('x2',)})
-    n_r_input = relay("n_r_input")
+    n_r_workflow = workflow_r_0()
+
+    async def orchestrate(ctx, node_input: dict):
+        state = node_input
+        state = await ctx.run_node(n_r_workflow, node_input=state)
+        return state
+
     edges = [
-        (n_r_0_start, n_r_0_0_node),
-        (n_r_0_0_node, n_r_0_tick),
-        (n_r_0_tick, {True: n_r_0_0_node, False: n_r_0_done}),
-        (n_r_1_0_0_pause, n_r_1_0_0_node),
-        (n_r_1_0_start, n_r_1_0_0_pause),
-        (n_r_1_0_0_node, n_r_1_0_tick),
-        (n_r_1_0_tick, {True: n_r_1_0_0_pause, False: n_r_1_0_done}),
-        (n_r_1_1_0_start, n_r_1_1_0_0_node),
-        (n_r_1_1_0_0_node, n_r_1_1_0_tick),
-        (n_r_1_1_0_tick, {True: n_r_1_1_0_0_node, False: n_r_1_1_0_done}),
-        (n_r_1_1_1_start, n_r_1_1_1_0_node),
-        (n_r_1_1_1_0_node, n_r_1_1_1_tick),
-        (n_r_1_1_1_tick, {True: n_r_1_1_1_0_node, False: n_r_1_1_1_done}),
-        (n_r_1_1_choice, {True: n_r_1_1_0_start, False: n_r_1_1_1_start}),
-        (n_r_1_1_0_done, n_r_1_1_join),
-        (n_r_1_1_1_done, n_r_1_1_join),
-        (n_r_1_fork, (n_r_1_0_start, n_r_1_1_choice)),
-        (n_r_1_0_done, n_r_1_join),
-        (n_r_1_1_join, n_r_1_join),
-        (n_r_1_join, n_r_1_merge),
-        (n_r_0_done, n_r_1_fork),
-        (n_r_input, n_r_0_start),
-        (START, n_r_input),
+        (START, FunctionNode(func=orchestrate, name="n_r_orchestrator", rerun_on_resume=True)),
     ]
     return Workflow(name="agentsmith", edges=edges, max_concurrency=1)
 
@@ -374,7 +296,15 @@ def build():
     return Runner(app_name="agentsmith", node=workflow_r(), session_service=sessions)
 
 
-RUN_CONFIG = RunConfig(max_llm_calls=sys.maxsize - 1)
+async def restarted():
+    """A runner after a restart, over the sessions' file opened again."""
+    global sessions
+    await sessions.close()
+    sessions = slow(DatabaseSessionService)("sqlite+aiosqlite:///" + os.path.join(DIRECTORY, "sessions.db"))
+    return build()
+
+
+RUN_CONFIG = RunConfig(max_llm_calls=sys.maxsize - 1, streaming_mode=StreamingMode.SSE)
 
 
 async def run(message):
@@ -385,44 +315,54 @@ async def run(message):
     return outputs, pauses
 
 
-CALLS = [{'flag': True, 'x': -21}, {'flag': True, 'x': -21}, {'flag': False, 'x': 4611686018427387904}, {'flag': True, 'x': 1}]
-CELLS = [(['other', 'b'], 'user:agentsmith/other/b')]  # The heap's cells, by address.
+CALLS = [{'flag': False, 'x': 2147483647}, {'flag': False, 'x': 2147483647}]
+CELLS = [(['r', '0', '0', '0', '0', '0', '0', '0', '0', 'value'], 'app:agentsmith/r/0/0/0/0/0/0/0/0/value')]  # The heap's cells, by address.
 observed = {"outputs": [], "failure": None}
 
 
 async def main():
     """The calls in order, in one session."""
     global session, runner
-    session = await sessions.create_session(app_name="agentsmith", user_id="agentsmith")
-    runner = build()
-    for index, value in enumerate(CALLS):
-        try:
-            message = types.Content(role="user", parts=[types.Part(text=json.dumps(value))])
-            produced, pending = [], []
-            while True:
-                outputs, pauses = await run(message)
-                produced += outputs
-                pending += pauses
-                if not pending:
-                    break
-                answered, pending = pending[:1], pending[1:]
-                message = types.Content(role="user", parts=[answer(call) for call in answered])
-        except Failure as failure:  # The workflow fails by design; no later call is made.
-            observed["failure"] = [index, [str(failure)]]
-            break
-        observed["outputs"].append(produced[0])
+    try:
+        session = await sessions.create_session(app_name="agentsmith", user_id="agentsmith")
+        runner = build()
+        for index, value in enumerate(CALLS):
+            try:
+                message = types.Content(role="user", parts=[types.Part(text=json.dumps(value))])
+                produced, pending = [], []
+                while True:
+                    outputs, pauses = await run(message)
+                    produced += outputs
+                    pending += pauses
+                    if not pending:
+                        break
+                    answered, pending = pending[:1], pending[1:]
+                    message = types.Content(role="user", parts=[answer(call) for call in answered])
+                    runner = await restarted()
+            except Failure as failure:  # The workflow fails by design; no later call is made.
+                observed["failure"] = [index, [str(failure)]]
+                break
+            observed["outputs"].append(produced[0])
+    finally:
+        await sessions.close()
 
 
 async def heap():
     """The heap, as the session service or the artifact service holds it."""
-    state = (await sessions.get_session(app_name="agentsmith", user_id="agentsmith", session_id=session.id)).state
-    return [[address, state[cell]] for address, cell in CELLS if cell in state]
+    try:
+        state = (await sessions.get_session(app_name="agentsmith", user_id="agentsmith", session_id=session.id)).state
+        return [[address, state[cell]] for address, cell in CELLS if cell in state]
+    finally:
+        await sessions.close()
 
 
-asyncio.run(main())
-observed["heap"] = asyncio.run(heap())
+try:
+    asyncio.run(main())
+    observed["heap"] = asyncio.run(heap())
+finally:
+    shutil.rmtree(DIRECTORY, ignore_errors=True)
 observed["replies"] = dict(sorted(seen.items()))
-EXPECTED = {'outputs': [{'flag': True, 'x': -21, 'flag3': -3, 'x2': '[]'}, {'flag': True, 'x': -21, 'flag3': -3, 'x2': '[]'}, {'flag': False, 'x': 4611686018427387904, 'flag3': -3, 'x2': '[4611686018427387904]'}, {'flag': True, 'x': 1, 'flag3': -3, 'x2': '[]'}], 'failure': None, 'replies': {'r.1.0.0': 4, 'r.1.1.0.0': 9, 'r.1.1.1.0': 2}, 'heap': [[['other', 'b'], 1]]}
+EXPECTED = {'outputs': [{'flag': False, 'x': 2147483647, 'size': '[true, false, true, false, false]', 'flag3': '2147483647'}, {'flag': False, 'x': 2147483647, 'size': '[]', 'flag3': '2147483647'}], 'failure': None, 'replies': {'r.0.0.0.0.0.0.1': 6}, 'heap': [[['r', '0', '0', '0', '0', '0', '0', '0', '0', 'value'], 2147483647]]}
 print("observed:", json.dumps(observed, default=repr))
 print("expected:", json.dumps(EXPECTED))
 assert json.dumps(observed, sort_keys=True, default=repr) == json.dumps(EXPECTED, sort_keys=True), "the run differs from the expected one"

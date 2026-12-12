@@ -1,30 +1,28 @@
-# A test case of α-Smith on langgraph 1.2.12: crash.
-# Observed: builtins.Exception: InjectedFailure('r.0.0.0:user')
+# A test case of α-Smith on langgraph 1.2.12: finding.
+# Observed: the run ends as ok, and differs from the expected one below.
+# Expected: the workflow fails by design, as the last lines state.
 
-import asyncio
-import functools
-import inspect
 import json
-import time
 import os
 import sqlite3
 import tempfile
+from typing import TypedDict
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import AgentMiddleware, HumanInTheLoopMiddleware, ToolErrorMiddleware
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage, ToolMessage
-from langchain_core.messages.tool import tool_call_chunk
-from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResult
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
 from langchain_core.tools import StructuredTool
 from langgraph.cache.memory import InMemoryCache
-from langgraph.checkpoint.serde.encrypted import EncryptedSerializer
 from langgraph.checkpoint.sqlite import SqliteSaver
-from langgraph.func import entrypoint, task
-from langgraph.types import CachePolicy, Command
+from langgraph.graph import END, START, StateGraph
+from langgraph.runtime import Runtime
+from langgraph.store.memory import InMemoryStore
+from langgraph.types import CachePolicy, Command, RetryPolicy
 
 
-REPLIES = {'r.1.0': [{'answer': [{'call': 'c4'}, {'field': 'flag2'}, {'call': 'c0'}, {'field': 'flag'}, {'call': 'c2'}, {'call': 'c3'}, {'call': 'c1'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't1'}, {'args': {'p0': 1, 'p1': 4611686018427387904}, 'id': 'c1', 'name': 't0'}], [{'args': {'p0': -72, 'p1': -2}, 'id': 'c2', 'name': 't0'}, {'args': {'p0': 0, 'p1': -2}, 'id': 'c3', 'name': 't0'}, {'args': {'p0': 85}, 'id': 'c4', 'name': 't0'}]]}]}  # What the environment answers each node, in order, cycling.
+REPLIES = {'r.0.0.0.0': [True, False, False], 'r.1.0.0.0.0': [{'answer': [{'field': 'flag'}, {'call': 'c0'}, {'call': 'c1'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't0'}, {'args': {}, 'id': 'c1', 'name': 't0'}]]}, {'answer': [{'call': 'c2'}, {'call': 'c5'}, {'call': 'c0'}, {'field': 'flag'}, {'call': 'c4'}, {'field': 'x2'}, {'call': 'c1'}, {'call': 'c3'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't0'}, {'args': {}, 'id': 'c1', 'name': 't0'}, {'args': {'p0': -49}, 'id': 'c2', 'name': 't1'}], [{'args': {}, 'id': 'c3', 'name': 't0'}, {'args': {}, 'id': 'c4', 'name': 't0'}, {'args': {'p0': 2}, 'id': 'c5', 'name': 't1'}]]}]}  # What the environment answers each node, in order, cycling.
 
 
 seen: dict = {}  # The replies each node consumed.
@@ -42,32 +40,6 @@ def reply(uid):
 
 class ToolFailure(Exception):
     """A tool that fails on its arguments; the agent loop answers it to the model as an error result."""
-
-
-def slowed(cls, *writes):
-    """A storage class on slow storage: each of its writes first waits, asleep on its thread or, for a coroutine,
-    on its event loop."""
-    def slow(write):
-        if inspect.iscoroutinefunction(write):
-            async def waited(self, *args, **kwargs):
-                await asyncio.sleep(0.002)
-                return await write(self, *args, **kwargs)
-        else:
-            def waited(self, *args, **kwargs):
-                time.sleep(0.002)
-                return write(self, *args, **kwargs)
-        return functools.wraps(write)(waited)
-    return type(f"Slow{cls.__name__}", (cls,), {name: slow(getattr(cls, name)) for name in writes})
-
-
-class Masked:
-    """The application's cipher for EncryptedSerializer: bytes masked with a fixed key."""
-
-    def encrypt(self, plaintext):
-        return "masked", bytes(byte ^ 0x5A for byte in plaintext)
-
-    def decrypt(self, ciphername, ciphertext):
-        return bytes(byte ^ 0x5A for byte in ciphertext)
 
 
 TYPED = {"int": int, "bool": "true".__eq__, "str": str}  # A tool's result as its message carries it, typed again.
@@ -105,26 +77,6 @@ class Scripted(BaseChatModel):
         message = (AIMessage(content=reply) if isinstance(reply, str) else
                    AIMessage(content="", tool_calls=[{"type": "tool_call", **call} for call in reply]))
         return ChatResult(generations=[ChatGeneration(message=message)])
-
-
-class Streaming(Scripted):
-    """The scripted model as a streaming provider: the answer streams per character, and each call as its name and
-    identity, then its JSON arguments per character."""
-
-    streaming: bool = True  # LangChain streams invocations of a model that sets it.
-
-    def _stream(self, messages, stop=None, run_manager=None, **kwargs):
-        reply = self.reply(messages)
-        if isinstance(reply, str):
-            for piece in list(reply) or [""]:
-                yield ChatGenerationChunk(message=AIMessageChunk(content=piece))
-            return
-        for index, call in enumerate(reply):
-            head = tool_call_chunk(name=call["name"], args="", id=call["id"], index=index)
-            yield ChatGenerationChunk(message=AIMessageChunk(content="", tool_call_chunks=[head]))
-            for piece in json.dumps(call["args"], ensure_ascii=False):
-                part = tool_call_chunk(name=None, args=piece, id=None, index=index)
-                yield ChatGenerationChunk(message=AIMessageChunk(content="", tool_call_chunks=[part]))
 
 
 def interceptor(mode, returns):
@@ -194,62 +146,198 @@ def paused(value, interrupts):
     return {**(value or {}), "__interrupt__": list(interrupts)}
 
 
+store = InMemoryStore()
 cache = InMemoryCache()
 PATH = os.path.join(tempfile.mkdtemp(), "checkpoints.sqlite")
 connections = []
 
 
-def r_1_0_t0(*, p0: int, p1: int=1) -> int:
+def r_1_0_0_0_0_t0() -> bool:
     """Generated deterministic tool."""
-    return p0 - p1
+    return -31 < -2147483648
 
 
-def r_1_0_t1(*, p0: str='\\') -> int:
+def r_1_0_0_0_0_t1(*, p0: int) -> bool:
     """Generated deterministic tool."""
-    return len(p0)
+    return p0 < p0
 
 
-@task(cache_policy=CachePolicy())
-def r_0(state):
-    u_r_0 = r_0_0(state).result()
-    return u_r_0
+State = TypedDict("State", {"flag": bool, "x": int, "x2": int, "x3": int, "label": str, "result": str, "_agentsmith_loop_r_0_0_0_1_0": int, "_agentsmith_repeat_r_0_1": int, "_agentsmith_repeat_r_1": int, "_agentsmith_repeat_r_1_0_0": int})
+Output_r_0_0_0_1_0 = TypedDict("Output_r_0_0_0_1_0", {"x2": int})
+Output_r_0_0_0 = TypedDict("Output_r_0_0_0", {"x2": int})
+Output_r_1_0_0 = TypedDict("Output_r_1_0_0", {"result": str})
+Output_r = TypedDict("Output_r", {"flag": bool, "x": int, "x2": int, "x3": int, "label": str, "result": str})
 
 
-@task(cache_policy=CachePolicy())
-def r_0_0(state):
-    u_r_0_0 = r_0_0_0(state).result()
-    return u_r_0_0
+def r_0_0_0_0_node(state: dict, runtime: Runtime):
+    if reply("r.0.0.0.0"):
+        raise Failure("r.0.0.0.0")
+    return {"x2": state["x2"]}
 
 
-@task(cache_policy=CachePolicy())
-def r_0_0_0(state):
-    if state["flag2"]:
-        raise Failure("r.0.0.0")
-    return {"x": state["x"]}
+def r_0_0_0_1_0_0_node(state: dict, runtime: Runtime):
+    if state["flag"]:
+        raise Failure("r.0.0.0.1.0.0")
+    return {"x2": state["x2"]}
 
 
-@task
-def r_1_0(state):
-    script = REPLIES["r.1.0"][seen.get("r.1.0", 0) % len(REPLIES["r.1.0"])]
-    model = Streaming(turns=script["turns"], answer=script["answer"], returns={'t0': 'int', 't1': 'int'})
-    agent = created_agent(model, [StructuredTool.from_function(r_1_0_t0, name="t0"), StructuredTool.from_function(r_1_0_t1, name="t1")], interceptor("zero", {'t0': 'int', 't1': 'int'}), ("per_call", "r.1.0"))
-    prompt = HumanMessage(json.dumps({"flag": state["flag"], "flag2": state["flag2"]}, ensure_ascii=False, sort_keys=True))
+def r_0_0_0_1_0_done(state: dict):
+    return {}
+
+
+def r_0_0_0_1_0_start(state: dict):
+    written = {"_agentsmith_loop_r_0_0_0_1_0": 0}
+    state = {**state, **written}
+    return Command(update=written, goto="r_0_0_0_1_0_0_node" if state["_agentsmith_loop_r_0_0_0_1_0"] < 1 and state["flag"] else "r_0_0_0_1_0_done")
+
+
+def r_0_0_0_1_0_tick(state: dict):
+    written = {"_agentsmith_loop_r_0_0_0_1_0": state["_agentsmith_loop_r_0_0_0_1_0"] + 1}
+    state = {**state, **written}
+    return Command(update=written, goto="r_0_0_0_1_0_0_node" if state["_agentsmith_loop_r_0_0_0_1_0"] < 1 and state["flag"] else "r_0_0_0_1_0_done")
+
+
+def r_0_0_0_1_retried(state: dict):
+    return {}
+
+
+def r_0_0_retried(state: dict):
+    return {}
+
+
+def r_0_1_0_node(state: dict, runtime: Runtime):
+    item = runtime.store.get(("shared",), "a")
+    return {"label": 'missing' if item is None else item.value["value"]}
+
+
+def r_0_1_start(state: dict):
+    return {"_agentsmith_repeat_r_0_1": 0}
+
+
+def r_0_1_done(state: dict):
+    return {}
+
+
+def r_0_1_tick(state: dict):
+    written = {"_agentsmith_repeat_r_0_1": state["_agentsmith_repeat_r_0_1"] + 1}
+    state = {**state, **written}
+    return Command(update=written, goto="r_0_1_0_node" if state["_agentsmith_repeat_r_0_1"] < 3 else "r_0_1_done")
+
+
+def r_1_0_0_0_0_node(state: dict, runtime: Runtime):
+    script = REPLIES["r.1.0.0.0.0"][seen.get("r.1.0.0.0.0", 0) % len(REPLIES["r.1.0.0.0.0"])]
+    model = Scripted(turns=script["turns"], answer=script["answer"], returns={'t0': 'bool', 't1': 'bool'})
+    agent = created_agent(model, [StructuredTool.from_function(r_1_0_0_0_0_t0, name="t0"), StructuredTool.from_function(r_1_0_0_0_0_t1, name="t1")], interceptor("forward", {'t0': 'bool', 't1': 'bool'}), ("per_call", "r.1.0.0.0.0"))
+    prompt = HumanMessage(json.dumps({"flag": state["flag"], "x2": state["x2"]}, ensure_ascii=False, sort_keys=True))
     result = agent.invoke({"messages": [prompt]})
-    seen["r.1.0"] = seen.get("r.1.0", 0) + 1
+    seen["r.1.0.0.0.0"] = seen.get("r.1.0.0.0.0", 0) + 1
     answer = result["messages"][-1].content  # Text, or the text blocks of a streamed answer.
-    return {"text": answer if isinstance(answer, str) else "".join(block["text"] for block in answer)}
+    return {"result": answer if isinstance(answer, str) else "".join(block["text"] for block in answer)}
 
 
-def workflow(state):
-    try:
-        u_r = r_0(state).result()  # The body's task bounds the failure.
-    except Failure:
-        u_r = None
-    if u_r is None:
-        u_r_1 = r_1_0(state).result()
-        u_r = u_r_1
-    u_r = {key: {**state, **u_r}[key] for key in ("x", "text", )}
-    return {**state, **u_r}
+def r_1_0_0_0_retried(state: dict):
+    return {}
+
+
+def r_1_0_0_start(state: dict):
+    return {"_agentsmith_repeat_r_1_0_0": 0}
+
+
+def r_1_0_0_done(state: dict):
+    return {}
+
+
+def r_1_0_0_tick(state: dict):
+    written = {"_agentsmith_repeat_r_1_0_0": state["_agentsmith_repeat_r_1_0_0"] + 1}
+    state = {**state, **written}
+    return Command(update=written, goto="r_1_0_0_0_node" if state["_agentsmith_repeat_r_1_0_0"] < 3 else "r_1_0_0_done")
+
+
+def r_1_0_retried(state: dict):
+    return {}
+
+
+def r_1_start(state: dict):
+    return {"_agentsmith_repeat_r_1": 0}
+
+
+def r_1_done(state: dict):
+    return {}
+
+
+def r_1_tick(state: dict):
+    written = {"_agentsmith_repeat_r_1": state["_agentsmith_repeat_r_1"] + 1}
+    state = {**state, **written}
+    return Command(update=written, goto="r_1_0_node" if state["_agentsmith_repeat_r_1"] < 1 else "r_1_done")
+
+
+def compile_r_0_0_0_1_0():
+    builder = StateGraph(State, output_schema=Output_r_0_0_0_1_0)
+    builder.add_node("r_0_0_0_1_0_0_node", r_0_0_0_1_0_0_node, cache_policy=CachePolicy())
+    builder.add_node("r_0_0_0_1_0_done", r_0_0_0_1_0_done, defer=True)
+    builder.add_node("r_0_0_0_1_0_start", r_0_0_0_1_0_start, destinations=('r_0_0_0_1_0_0_node', 'r_0_0_0_1_0_done'))
+    builder.add_edge("r_0_0_0_1_0_0_node", "r_0_0_0_1_0_tick")
+    builder.add_node("r_0_0_0_1_0_tick", r_0_0_0_1_0_tick, destinations=('r_0_0_0_1_0_0_node', 'r_0_0_0_1_0_done'))
+    builder.add_edge(START, "r_0_0_0_1_0_start")
+    builder.add_edge("r_0_0_0_1_0_done", END)
+    graph = builder.compile(store=store, cache=cache, checkpointer=True)
+    return graph
+
+
+def compile_r_0_0_0():
+    builder = StateGraph(State, output_schema=Output_r_0_0_0)
+    builder.add_node("r_0_0_0_0_node", r_0_0_0_0_node)
+    builder.add_node("r_0_0_0_1_node", graph_r_0_0_0_1_0, retry_policy=RetryPolicy(max_attempts=2, initial_interval=0, jitter=False, retry_on=Failure))
+    builder.add_edge("r_0_0_0_1_node", "r_0_0_0_1_retried")
+    builder.add_node("r_0_0_0_1_retried", r_0_0_0_1_retried, defer=True)
+    builder.add_edge("r_0_0_0_0_node", "r_0_0_0_1_node")
+    builder.add_edge(START, "r_0_0_0_0_node")
+    builder.add_edge("r_0_0_0_1_retried", END)
+    graph = builder.compile(store=store, cache=cache, checkpointer=True)
+    return graph
+
+
+def compile_r_1_0_0():
+    builder = StateGraph(State, output_schema=Output_r_1_0_0)
+    builder.add_node("r_1_0_0_0_node", r_1_0_0_0_0_node, retry_policy=RetryPolicy(max_attempts=3, initial_interval=0, jitter=False, retry_on=Failure))
+    builder.add_edge("r_1_0_0_0_node", "r_1_0_0_0_retried")
+    builder.add_node("r_1_0_0_0_retried", r_1_0_0_0_retried, defer=True)
+    builder.add_node("r_1_0_0_start", r_1_0_0_start)
+    builder.add_node("r_1_0_0_done", r_1_0_0_done, defer=True)
+    builder.add_edge("r_1_0_0_start", "r_1_0_0_0_node")
+    builder.add_edge("r_1_0_0_0_retried", "r_1_0_0_tick")
+    builder.add_node("r_1_0_0_tick", r_1_0_0_tick, destinations=('r_1_0_0_0_node', 'r_1_0_0_done'))
+    builder.add_edge(START, "r_1_0_0_start")
+    builder.add_edge("r_1_0_0_done", END)
+    graph = builder.compile(store=store, cache=cache, checkpointer=True)
+    return graph
+
+
+def compile_r(checkpointer=None):
+    builder = StateGraph(State, output_schema=Output_r)
+    builder.add_node("r_0_0_node", graph_r_0_0_0, retry_policy=RetryPolicy(max_attempts=2, initial_interval=0, jitter=False, retry_on=Failure))
+    builder.add_edge("r_0_0_node", "r_0_0_retried")
+    builder.add_node("r_0_0_retried", r_0_0_retried, defer=True)
+    builder.add_node("r_0_1_0_node", r_0_1_0_node)
+    builder.add_node("r_0_1_start", r_0_1_start)
+    builder.add_node("r_0_1_done", r_0_1_done, defer=True)
+    builder.add_edge("r_0_1_start", "r_0_1_0_node")
+    builder.add_edge("r_0_1_0_node", "r_0_1_tick")
+    builder.add_node("r_0_1_tick", r_0_1_tick, destinations=('r_0_1_0_node', 'r_0_1_done'))
+    builder.add_edge("r_0_0_retried", "r_0_1_start")
+    builder.add_node("r_1_0_node", graph_r_1_0_0, retry_policy=RetryPolicy(max_attempts=2, initial_interval=0, jitter=False, retry_on=Failure))
+    builder.add_edge("r_1_0_node", "r_1_0_retried")
+    builder.add_node("r_1_0_retried", r_1_0_retried, defer=True)
+    builder.add_node("r_1_start", r_1_start)
+    builder.add_node("r_1_done", r_1_done, defer=True)
+    builder.add_edge("r_1_start", "r_1_0_node")
+    builder.add_edge("r_1_0_retried", "r_1_tick")
+    builder.add_node("r_1_tick", r_1_tick, destinations=('r_1_0_node', 'r_1_done'))
+    builder.add_edge("r_0_1_done", "r_1_start")
+    builder.add_edge(START, "r_0_0_node")
+    builder.add_edge("r_1_done", END)
+    graph = builder.compile(store=store, cache=cache, checkpointer=checkpointer)
+    return graph
 
 
 def build():
@@ -257,14 +345,18 @@ def build():
     while connections:
         connections.pop().close()
     connections.append(sqlite3.connect(PATH, check_same_thread=False))
-    saver = slowed(SqliteSaver, 'put', 'put_writes')(connections[-1], serde=EncryptedSerializer(Masked()))
-    application = entrypoint(checkpointer=saver, cache=cache)(workflow)
+    saver = SqliteSaver(connections[-1])
+    global graph_r_0_0_0_1_0, graph_r_0_0_0, graph_r_1_0_0
+    graph_r_0_0_0_1_0 = compile_r_0_0_0_1_0()
+    graph_r_0_0_0 = compile_r_0_0_0()
+    graph_r_1_0_0 = compile_r_1_0_0()
+    application = compile_r(checkpointer=saver)
     return application
 
 
 def config(index, checkpoint=None):
     thread = {"thread_id": str(index), **({"checkpoint_id": checkpoint} if checkpoint else {})}
-    return {"recursion_limit": 112, "configurable": thread}
+    return {"recursion_limit": 352, "max_concurrency": 4, "configurable": thread}
 
 
 def snapshot(index):
@@ -277,7 +369,7 @@ def run(payload, index):
     checkpoint = None
     if isinstance(payload, Command):
         checkpoint = snapshot(index).config["configurable"].get("checkpoint_id")
-    events = application.stream_events(payload, config(index, checkpoint), durability="sync", interrupt_after="*", output_keys=application.output_channels, version="v3")
+    events = application.stream_events(payload, config(index, checkpoint), output_keys=application.output_channels, version="v3")
     return paused(events.output, events.interrupts)
 
 
@@ -293,7 +385,7 @@ def attempt(payload, index):
         resumed, payload = resumed + 1, None
 
 
-CALLS = [{'flag': False, 'flag2': True, 'text': 'a\n\tb', 'text2': '{"a": 1}', 'x': 3}, {'flag': False, 'flag2': True, 'text': 'a\n\tb', 'text2': '{"a": 1}', 'x': 3}, {'flag': False, 'flag2': True, 'text': 'a\n\tb', 'text2': '{"a": 1}', 'x': 3}, {'flag': False, 'flag2': True, 'text': 'a\n\tb', 'text2': '{"a": 1}', 'x': 3}]
+CALLS = [{'flag': True, 'x': 9007199254740993, 'x2': 66, 'x3': 9007199254740993}, {'flag': True, 'x': 9007199254740993, 'x2': 66, 'x3': 9007199254740993}, {'flag': True, 'x': 9007199254740993, 'x2': 66, 'x3': 9007199254740993}, {'flag': True, 'x': 9007199254740993, 'x2': 66, 'x3': 9007199254740993}]
 RESUMES = 0  # How often a failed call is resumed.
 RESUMABLE = []  # The failures that a call is resumed from.
 
@@ -309,12 +401,10 @@ try:
                 if interrupts:
                     answers = {}
                     for item in interrupts:
-                        if not answers:
+                        if item.id not in answers:
                             asking = approved(item.value)
                             answers[item.id] = asking[1] if asking else reply(item.value["request"])
                     resume = Command(resume=answers)
-                elif snapshot(index).next:
-                    resume = None  # Go on past a breakpoint.
                 else:
                     break
                 result = attempt(resume, index)
@@ -326,8 +416,10 @@ finally:
     while connections:
         connections.pop().close()
 observed["replies"] = dict(sorted(seen.items()))
-observed["heap"] = []
-EXPECTED = {'outputs': [{'flag': False, 'flag2': True, 'text': '[0, true, 0, false, 0, 0, 0]', 'text2': '{"a": 1}', 'x': 3}, {'flag': False, 'flag2': True, 'text': '[0, true, 0, false, 0, 0, 0]', 'text2': '{"a": 1}', 'x': 3}, {'flag': False, 'flag2': True, 'text': '[0, true, 0, false, 0, 0, 0]', 'text2': '{"a": 1}', 'x': 3}, {'flag': False, 'flag2': True, 'text': '[0, true, 0, false, 0, 0, 0]', 'text2': '{"a": 1}', 'x': 3}], 'failure': None, 'replies': {'r.1.0': 4}, 'heap': []}
+ADDRESSES = [('shared', 'a')]
+observed["heap"] = [[list(address), item.value["value"]] for address in ADDRESSES
+                    if (item := store.get(address[:-1], address[-1])) is not None]
+EXPECTED = {'outputs': [], 'failure': [0, ['r.0.0.0.1.0.0']], 'replies': {'r.0.0.0.0': 2}, 'heap': []}
 print("observed:", json.dumps(observed, default=repr))
 print("expected:", json.dumps(EXPECTED))
 assert json.dumps(observed, sort_keys=True, default=repr) == json.dumps(EXPECTED, sort_keys=True), "the run differs from the expected one"

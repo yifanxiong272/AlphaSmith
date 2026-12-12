@@ -4,123 +4,130 @@
       "calls": [
         {
           "flag": true,
-          "flag2": true,
-          "flag3": true,
-          "text": "\r\n",
-          "x": 44
-        },
-        {
-          "flag": false,
-          "flag2": true,
-          "flag3": true,
-          "text": "a\n\tb",
-          "x": 2
+          "text": "\u4e2d\u6587",
+          "text2": "\u001b[0m",
+          "x": -3,
+          "x2": -14
         },
         {
           "flag": true,
-          "flag2": false,
-          "flag3": true,
-          "text": "a\n\tb",
-          "x": 2
+          "text": "\u4e2d\u6587",
+          "text2": "\u001b[0m",
+          "x": -3,
+          "x2": -14
         },
         {
-          "flag": false,
-          "flag2": true,
-          "flag3": true,
-          "text": "a\n\tb",
-          "x": 2
+          "flag": true,
+          "text": "\u001b[0me\u0301{x}\"\r\ne\u0301\ud83d\ude00 \"{x}\u001b[0m\ud83d\ude00hello{\"a\": 1}\u0000\ud83d\ude00a be\u0301{\"a\": 1}hello{\"a\": 1}</s>\u200b\"helloe\u0301\u0000\r\n\r\na b\u0000a\n\tba\n\tb\\e\u0301\u200b\r\n\u0000\\null\ud83d\ude00\u200b\u001b[0m\u200b</s>a b\u001b[0m\\e\u0301{x}\"{x}\u4e2d\u6587 \u4e2d\u6587hello\"\u200b\\\r\n</s>a b \u4e2d\u6587\"e\u0301{\"a\": 1}{\"a\": 1}\u2603a ba\n\tb{x}a ba b\r\n\ud83d\ude00helloa\n\tbnull</s> \u2603\r\n\u200bhello{\"a\": 1}\u200b\u4e2d\u6587",
+          "text2": "\u0000null{x}\\{x}\u200b\u0000{x}\"\u200b\ud83d\ude00e\u0301</s>\r\n\ud83d\ude00{x}\r\n\r\na b\u200b\ud83d\ude00 \u0000hello\u4e2d\u6587a\n\tba\n\tbhello{x}\\{\"a\": 1}\u200b a\n\tb\u001b[0m\u4e2d\u6587e\u0301hellohello</s></s> \"</s>hello\ud83d\ude00\u001b[0m\u0000hello\u001b[0m\u4e2d\u6587\r\n\"a\n\tb\r\n{\"a\": 1}\u001b[0m\u0000\u200b{\"a\": 1}a\n\tb \r\n\u0000</s>a b\"hello\r\n\u2603e\u0301null\u200bnull\u001b[0mhello\ud83d\ude00a bnull\u001b[0m\ud83d\ude00{x}{\"a\": 1}\u0000a\n\tb\u200b\\\r\ne\u0301a\n\tb\u001b[0ma ba b{\"a\": 1}e\u0301\u2603 {\"a\": 1}e\u0301a\n\tb{\"a\": 1}{x}{\"a\": 1}{\"a\": 1}\u0000{x}\u200b{x}a b\\{\"a\": 1}\u4e2d\u6587e\u0301\u001b[0m\"\u0000\r\n\u0000\u4e2d\u6587{\"a\": 1}\\\r\na b{x}\u4e2d\u6587\"e\u0301 a\n\tb\"\u0000\u0000a b\u001b[0ma ba bhello\u200b\u4e2d\u6587 \u200b{\"a\": 1}\ud83d\ude00</s>\u001b[0ma\n\tb\u0000\u2603\ud83d\ude00\u0000{\"a\": 1}\u4e2d\u6587a bhello\u001b[0m{x}\u2603 \u200b{x}a\n\tba b \ud83d\ude00\r\n</s>\u001b[0m\\e\u0301{\"a\": 1}hello\u0000\u0000\u2603e\u0301\\a\n\tba b\u0000\u001b[0m\u200be\u0301\u001b[0m</s></s>null\u001b[0m\r\n\u4e2d\u6587\u0000\ud83d\ude00\u001b[0ma\n\tb\r\n\u0000hello\u4e2d\u6587\ud83d\ude00hello \u001b[0m \u200b \"\u001b[0m \u4e2d\u6587\ud83d\ude00\\</s>{x}\"{x}a b\r\na b \r\n\\\u001b[0m ",
+          "x": 2147483647,
+          "x2": -83
+        },
+        {
+          "flag": true,
+          "text": "\u4e2d\u6587",
+          "text2": "\u001b[0m",
+          "x": -3,
+          "x2": -14
+        },
+        {
+          "flag": true,
+          "text": "\u001b[0me\u0301{x}\"\r\ne\u0301\ud83d\ude00 \"{x}\u001b[0m\ud83d\ude00hello{\"a\": 1}\u0000\ud83d\ude00a be\u0301{\"a\": 1}hello{\"a\": 1}</s>\u200b\"helloe\u0301\u0000\r\n\r\na b\u0000a\n\tba\n\tb\\e\u0301\u200b\r\n\u0000\\null\ud83d\ude00\u200b\u001b[0m\u200b</s>a b\u001b[0m\\e\u0301{x}\"{x}\u4e2d\u6587 \u4e2d\u6587hello\"\u200b\\\r\n</s>a b \u4e2d\u6587\"e\u0301{\"a\": 1}{\"a\": 1}\u2603a ba\n\tb{x}a ba b\r\n\ud83d\ude00helloa\n\tbnull</s> \u2603\r\n\u200bhello{\"a\": 1}\u200b\u4e2d\u6587",
+          "text2": "\u0000null{x}\\{x}\u200b\u0000{x}\"\u200b\ud83d\ude00e\u0301</s>\r\n\ud83d\ude00{x}\r\n\r\na b\u200b\ud83d\ude00 \u0000hello\u4e2d\u6587a\n\tba\n\tbhello{x}\\{\"a\": 1}\u200b a\n\tb\u001b[0m\u4e2d\u6587e\u0301hellohello</s></s> \"</s>hello\ud83d\ude00\u001b[0m\u0000hello\u001b[0m\u4e2d\u6587\r\n\"a\n\tb\r\n{\"a\": 1}\u001b[0m\u0000\u200b{\"a\": 1}a\n\tb \r\n\u0000</s>a b\"hello\r\n\u2603e\u0301null\u200bnull\u001b[0mhello\ud83d\ude00a bnull\u001b[0m\ud83d\ude00{x}{\"a\": 1}\u0000a\n\tb\u200b\\\r\ne\u0301a\n\tb\u001b[0ma ba b{\"a\": 1}e\u0301\u2603 {\"a\": 1}e\u0301a\n\tb{\"a\": 1}{x}{\"a\": 1}{\"a\": 1}\u0000{x}\u200b{x}a b\\{\"a\": 1}\u4e2d\u6587e\u0301\u001b[0m\"\u0000\r\n\u0000\u4e2d\u6587{\"a\": 1}\\\r\na b{x}\u4e2d\u6587\"e\u0301 a\n\tb\"\u0000\u0000a b\u001b[0ma ba bhello\u200b\u4e2d\u6587 \u200b{\"a\": 1}\ud83d\ude00</s>\u001b[0ma\n\tb\u0000\u2603\ud83d\ude00\u0000{\"a\": 1}\u4e2d\u6587a bhello\u001b[0m{x}\u2603 \u200b{x}a\n\tba b \ud83d\ude00\r\n</s>\u001b[0m\\e\u0301{\"a\": 1}hello\u0000\u0000\u2603e\u0301\\a\n\tba b\u0000\u001b[0m\u200be\u0301\u001b[0m</s></s>null\u001b[0m\r\n\u4e2d\u6587\u0000\ud83d\ude00\u001b[0ma\n\tb\r\n\u0000hello\u4e2d\u6587\ud83d\ude00hello \u001b[0m \u200b \"\u001b[0m \u4e2d\u6587\ud83d\ude00\\</s>{x}\"{x}a b\r\na b \r\n\\\u001b[0m ",
+          "x": 2147483647,
+          "x2": -83
         }
       ],
       "config": {
-        "mastra.api": "stream",
-        "mastra.concurrency": 1,
+        "mastra.api": "start",
+        "mastra.concurrency": 4,
         "mastra.conditions": "closure",
-        "mastra.definition": "rehydrated",
+        "mastra.definition": "stored",
         "mastra.engine": "default",
-        "mastra.heap": "store",
+        "mastra.heap": "state",
         "mastra.latency": "as-is",
         "mastra.model_step": "call",
         "mastra.model_stream": false,
         "mastra.outcome": "returned",
-        "mastra.pause_schemas": true,
-        "mastra.pauses": "stored",
+        "mastra.pause_schemas": false,
+        "mastra.pauses": "labels",
         "mastra.persistence": "settled",
         "mastra.processors": false,
         "mastra.resume": "live",
-        "mastra.retry": "step",
-        "mastra.retry_delay": 0,
+        "mastra.retry": "workflow",
+        "mastra.retry_delay": 5,
         "mastra.schedule": "as-is",
         "mastra.schemas": "exported",
-        "mastra.sleep": "none",
-        "mastra.storage": "memory",
-        "mastra.subgraph": "nested",
-        "mastra.tool_approval": true,
+        "mastra.sleep": "duration",
+        "mastra.storage": "libsql",
+        "mastra.subgraph": "inline",
+        "mastra.tool_approval": false,
         "mastra.tool_concurrency": 10,
         "mastra.validation": false,
         "mastra.writer": false
       },
       "replies": {
-        "r.1.0": [
+        "r.0.0.0.0.0": [
           {
             "answer": [
               {
-                "field": "flag"
-              },
+                "field": "text"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
               {
-                "field": "flag"
-              },
-              {
-                "call": "c0"
+                "call": "c3"
               },
               {
                 "call": "c1"
               },
               {
+                "call": "c0"
+              },
+              {
                 "call": "c2"
+              },
+              {
+                "field": "flag"
               }
             ],
             "turns": [
               [
                 {
                   "args": {
-                    "p0": -2147483648
+                    "p0": -2,
+                    "p1": 36
                   },
                   "id": "c0",
                   "name": "t1"
-                }
-              ],
-              [
+                },
                 {
                   "args": {
-                    "p0": 3
+                    "p1": -2
                   },
                   "id": "c1",
                   "name": "t1"
                 },
                 {
-                  "args": {
-                    "p0": 3
-                  },
+                  "args": {},
                   "id": "c2",
-                  "name": "t1"
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t0"
                 }
               ]
             ]
-          },
-          {
-            "answer": [
-              {
-                "field": "flag2"
-              },
-              {
-                "field": "flag"
-              }
-            ],
-            "turns": []
           }
         ]
-      },
-      "resumes": 1
+      }
     },
     "program": {
       "root": {
@@ -132,108 +139,158 @@
                   {
                     "children": [
                       {
-                        "children": [],
-                        "op": "get",
-                        "params": {
-                          "default": 13,
-                          "dst": "y",
-                          "key": "b",
-                          "namespace": "other"
-                        },
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "model",
+                            "params": {
+                              "agent": {
+                                "dst": "y",
+                                "interceptor": "zero",
+                                "prompt": [
+                                  "flag",
+                                  "text"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          1,
+                                          1
+                                        ],
+                                        "op": "add"
+                                      },
+                                      "defaults": {},
+                                      "params": {}
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          },
+                                          {
+                                            "var": "p1"
+                                          }
+                                        ],
+                                        "op": "sub"
+                                      },
+                                      "defaults": {
+                                        "p0": -79
+                                      },
+                                      "params": {
+                                        "p0": "int",
+                                        "p1": "int"
+                                      }
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
+                            },
+                            "uid": "r.0.0.0.0.0"
+                          },
+                          {
+                            "children": [],
+                            "op": "put",
+                            "params": {
+                              "key": "b",
+                              "namespace": "other",
+                              "src": "x"
+                            },
+                            "uid": "r.0.0.0.0.1"
+                          }
+                        ],
+                        "op": "sequence",
+                        "params": {},
                         "uid": "r.0.0.0.0"
                       }
                     ],
-                    "op": "map",
+                    "op": "repeat",
                     "params": {
-                      "count": "k",
-                      "index": "i"
+                      "count": 1
                     },
                     "uid": "r.0.0.0"
-                  },
-                  {
-                    "children": [],
-                    "op": "add",
-                    "params": {
-                      "delta": 0,
-                      "field": "x"
-                    },
-                    "uid": "r.0.0.1"
                   }
                 ],
-                "op": "sequence",
-                "params": {},
+                "op": "repeat",
+                "params": {
+                  "count": 3
+                },
                 "uid": "r.0.0"
               }
             ],
-            "op": "map",
+            "op": "repeat",
             "params": {
-              "count": "x",
-              "index": "k"
+              "count": 2
             },
             "uid": "r.0"
           },
           {
             "children": [
               {
-                "children": [],
-                "op": "model",
-                "params": {
-                  "agent": {
-                    "dst": "x2",
-                    "interceptor": "forward",
-                    "prompt": [
-                      "flag",
-                      "flag2"
-                    ],
-                    "tools": [
+                "children": [
+                  {
+                    "children": [
                       {
-                        "definition": {
-                          "body": {
-                            "args": [
-                              false
-                            ],
-                            "op": "not"
-                          },
-                          "defaults": {},
-                          "params": {}
-                        },
-                        "name": "t0"
-                      },
-                      {
-                        "definition": {
-                          "body": {
-                            "args": [
-                              {
-                                "var": "p0"
-                              },
-                              92
-                            ],
-                            "op": "sub"
-                          },
-                          "defaults": {},
-                          "params": {
-                            "p0": "int"
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "get",
+                            "params": {
+                              "default": 0,
+                              "dst": "x",
+                              "key": "b",
+                              "namespace": "other"
+                            },
+                            "uid": "r.1.0.0.0.0"
                           }
+                        ],
+                        "op": "repeat",
+                        "params": {
+                          "count": 2
                         },
-                        "name": "t1"
+                        "uid": "r.1.0.0.0"
                       }
-                    ]
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 1
+                    },
+                    "uid": "r.1.0.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "add",
+                        "params": {
+                          "delta": -1,
+                          "field": "x"
+                        },
+                        "uid": "r.1.0.1.0"
+                      }
+                    ],
+                    "op": "retry",
+                    "params": {
+                      "attempts": 1
+                    },
+                    "uid": "r.1.0.1"
                   }
-                },
+                ],
+                "op": "sequence",
+                "params": {},
                 "uid": "r.1.0"
-              },
-              {
-                "children": [],
-                "op": "fail",
-                "params": {
-                  "field": "x",
-                  "predicate": "flag3"
-                },
-                "uid": "r.1.1"
               }
             ],
-            "op": "sequence",
-            "params": {},
+            "op": "retry",
+            "params": {
+              "attempts": 3
+            },
             "uid": "r.1"
           }
         ],
@@ -243,10 +300,10 @@
       },
       "schema": {
         "flag": "bool",
-        "flag2": "bool",
-        "flag3": "bool",
         "text": "str",
-        "x": "int"
+        "text2": "str",
+        "x": "int",
+        "x2": "int"
       }
     }
   },
@@ -257,8 +314,7 @@
   "contract": {
     "inputs": {
       "flag": "bool",
-      "flag2": "bool",
-      "flag3": "bool",
+      "text": "str",
       "x": "int"
     },
     "memory": {
@@ -271,95 +327,115 @@
           "type": "int"
         }
       ],
-      "writes": []
+      "writes": [
+        {
+          "address": [
+            "other",
+            "b"
+          ],
+          "type": "int"
+        }
+      ]
     },
     "outputs": {
       "x": "int",
-      "x2": "str",
-      "y": "int"
+      "y": "str"
     },
-    "raises": [
-      "r.1.1:user"
-    ]
+    "raises": []
   },
-  "contract_violations": [
-    "mastra"
-  ],
+  "contract_violations": [],
   "crashes": [],
   "final_schema": {
     "flag": "bool",
-    "flag2": "bool",
-    "flag3": "bool",
     "text": "str",
+    "text2": "str",
     "x": "int",
-    "x2": "str",
-    "y": "int"
+    "x2": "int",
+    "y": "str"
   },
   "framework_differential": {},
   "hangs": [],
   "natives": {
     "mastra": {
       "config": {
-        "mastra.api": "stream",
-        "mastra.concurrency": 1,
+        "mastra.api": "start",
+        "mastra.concurrency": null,
         "mastra.conditions": null,
-        "mastra.definition": "rehydrated",
+        "mastra.definition": "stored",
         "mastra.engine": "default",
-        "mastra.heap": "store",
+        "mastra.heap": "state",
         "mastra.latency": "as-is",
         "mastra.model_step": "call",
         "mastra.model_stream": false,
         "mastra.outcome": "returned",
-        "mastra.pause_schemas": true,
-        "mastra.pauses": "stored",
+        "mastra.pause_schemas": null,
+        "mastra.pauses": null,
         "mastra.persistence": null,
         "mastra.processors": false,
-        "mastra.resume": "live",
+        "mastra.resume": null,
         "mastra.retry": null,
         "mastra.retry_delay": null,
         "mastra.schedule": "as-is",
         "mastra.schemas": "exported",
-        "mastra.sleep": "none",
-        "mastra.storage": "memory",
+        "mastra.sleep": "duration",
+        "mastra.storage": null,
         "mastra.subgraph": null,
-        "mastra.tool_approval": true,
+        "mastra.tool_approval": null,
         "mastra.tool_concurrency": 10,
         "mastra.validation": true,
         "mastra.writer": false
       },
       "earlier": [],
       "effects": [],
-      "error": {
-        "exception": "agentsmith.contracts.SchemaViolation",
-        "frames": [
-          [
-            "agentsmith/backends/mastra/runtime.py",
-            "handle",
-            214
-          ],
-          [
-            "agentsmith/functions.py",
-            "instances",
-            53
-          ],
-          [
-            "agentsmith/contracts.py",
-            "read",
-            152
-          ],
-          [
-            "agentsmith/contracts.py",
-            "project",
-            144
-          ]
-        ],
-        "message": "r.0.0.0: count: missing ['k']"
-      },
-      "failed_call": 0,
+      "error": null,
+      "failed_call": null,
       "heap": [],
-      "outputs": [],
-      "replies": {},
-      "status": "schema_violation",
+      "outputs": [
+        {
+          "flag": true,
+          "text": "\u4e2d\u6587",
+          "text2": "\u001b[0m",
+          "x": -1,
+          "x2": -14,
+          "y": "[0, 0, 0, 0, true]"
+        },
+        {
+          "flag": true,
+          "text": "\u4e2d\u6587",
+          "text2": "\u001b[0m",
+          "x": -1,
+          "x2": -14,
+          "y": "[0, 0, 0, 0, true]"
+        },
+        {
+          "flag": true,
+          "text": "\u001b[0me\u0301{x}\"\r\ne\u0301\ud83d\ude00 \"{x}\u001b[0m\ud83d\ude00hello{\"a\": 1}\u0000\ud83d\ude00a be\u0301{\"a\": 1}hello{\"a\": 1}</s>\u200b\"helloe\u0301\u0000\r\n\r\na b\u0000a\n\tba\n\tb\\e\u0301\u200b\r\n\u0000\\null\ud83d\ude00\u200b\u001b[0m\u200b</s>a b\u001b[0m\\e\u0301{x}\"{x}\u4e2d\u6587 \u4e2d\u6587hello\"\u200b\\\r\n</s>a b \u4e2d\u6587\"e\u0301{\"a\": 1}{\"a\": 1}\u2603a ba\n\tb{x}a ba b\r\n\ud83d\ude00helloa\n\tbnull</s> \u2603\r\n\u200bhello{\"a\": 1}\u200b\u4e2d\u6587",
+          "text2": "\u0000null{x}\\{x}\u200b\u0000{x}\"\u200b\ud83d\ude00e\u0301</s>\r\n\ud83d\ude00{x}\r\n\r\na b\u200b\ud83d\ude00 \u0000hello\u4e2d\u6587a\n\tba\n\tbhello{x}\\{\"a\": 1}\u200b a\n\tb\u001b[0m\u4e2d\u6587e\u0301hellohello</s></s> \"</s>hello\ud83d\ude00\u001b[0m\u0000hello\u001b[0m\u4e2d\u6587\r\n\"a\n\tb\r\n{\"a\": 1}\u001b[0m\u0000\u200b{\"a\": 1}a\n\tb \r\n\u0000</s>a b\"hello\r\n\u2603e\u0301null\u200bnull\u001b[0mhello\ud83d\ude00a bnull\u001b[0m\ud83d\ude00{x}{\"a\": 1}\u0000a\n\tb\u200b\\\r\ne\u0301a\n\tb\u001b[0ma ba b{\"a\": 1}e\u0301\u2603 {\"a\": 1}e\u0301a\n\tb{\"a\": 1}{x}{\"a\": 1}{\"a\": 1}\u0000{x}\u200b{x}a b\\{\"a\": 1}\u4e2d\u6587e\u0301\u001b[0m\"\u0000\r\n\u0000\u4e2d\u6587{\"a\": 1}\\\r\na b{x}\u4e2d\u6587\"e\u0301 a\n\tb\"\u0000\u0000a b\u001b[0ma ba bhello\u200b\u4e2d\u6587 \u200b{\"a\": 1}\ud83d\ude00</s>\u001b[0ma\n\tb\u0000\u2603\ud83d\ude00\u0000{\"a\": 1}\u4e2d\u6587a bhello\u001b[0m{x}\u2603 \u200b{x}a\n\tba b \ud83d\ude00\r\n</s>\u001b[0m\\e\u0301{\"a\": 1}hello\u0000\u0000\u2603e\u0301\\a\n\tba b\u0000\u001b[0m\u200be\u0301\u001b[0m</s></s>null\u001b[0m\r\n\u4e2d\u6587\u0000\ud83d\ude00\u001b[0ma\n\tb\r\n\u0000hello\u4e2d\u6587\ud83d\ude00hello \u001b[0m \u200b \"\u001b[0m \u4e2d\u6587\ud83d\ude00\\</s>{x}\"{x}a b\r\na b \r\n\\\u001b[0m ",
+          "x": -1,
+          "x2": -83,
+          "y": "[0, 0, 0, 0, true]"
+        },
+        {
+          "flag": true,
+          "text": "\u4e2d\u6587",
+          "text2": "\u001b[0m",
+          "x": -1,
+          "x2": -14,
+          "y": "[0, 0, 0, 0, true]"
+        },
+        {
+          "flag": true,
+          "text": "\u001b[0me\u0301{x}\"\r\ne\u0301\ud83d\ude00 \"{x}\u001b[0m\ud83d\ude00hello{\"a\": 1}\u0000\ud83d\ude00a be\u0301{\"a\": 1}hello{\"a\": 1}</s>\u200b\"helloe\u0301\u0000\r\n\r\na b\u0000a\n\tba\n\tb\\e\u0301\u200b\r\n\u0000\\null\ud83d\ude00\u200b\u001b[0m\u200b</s>a b\u001b[0m\\e\u0301{x}\"{x}\u4e2d\u6587 \u4e2d\u6587hello\"\u200b\\\r\n</s>a b \u4e2d\u6587\"e\u0301{\"a\": 1}{\"a\": 1}\u2603a ba\n\tb{x}a ba b\r\n\ud83d\ude00helloa\n\tbnull</s> \u2603\r\n\u200bhello{\"a\": 1}\u200b\u4e2d\u6587",
+          "text2": "\u0000null{x}\\{x}\u200b\u0000{x}\"\u200b\ud83d\ude00e\u0301</s>\r\n\ud83d\ude00{x}\r\n\r\na b\u200b\ud83d\ude00 \u0000hello\u4e2d\u6587a\n\tba\n\tbhello{x}\\{\"a\": 1}\u200b a\n\tb\u001b[0m\u4e2d\u6587e\u0301hellohello</s></s> \"</s>hello\ud83d\ude00\u001b[0m\u0000hello\u001b[0m\u4e2d\u6587\r\n\"a\n\tb\r\n{\"a\": 1}\u001b[0m\u0000\u200b{\"a\": 1}a\n\tb \r\n\u0000</s>a b\"hello\r\n\u2603e\u0301null\u200bnull\u001b[0mhello\ud83d\ude00a bnull\u001b[0m\ud83d\ude00{x}{\"a\": 1}\u0000a\n\tb\u200b\\\r\ne\u0301a\n\tb\u001b[0ma ba b{\"a\": 1}e\u0301\u2603 {\"a\": 1}e\u0301a\n\tb{\"a\": 1}{x}{\"a\": 1}{\"a\": 1}\u0000{x}\u200b{x}a b\\{\"a\": 1}\u4e2d\u6587e\u0301\u001b[0m\"\u0000\r\n\u0000\u4e2d\u6587{\"a\": 1}\\\r\na b{x}\u4e2d\u6587\"e\u0301 a\n\tb\"\u0000\u0000a b\u001b[0ma ba bhello\u200b\u4e2d\u6587 \u200b{\"a\": 1}\ud83d\ude00</s>\u001b[0ma\n\tb\u0000\u2603\ud83d\ude00\u0000{\"a\": 1}\u4e2d\u6587a bhello\u001b[0m{x}\u2603 \u200b{x}a\n\tba b \ud83d\ude00\r\n</s>\u001b[0m\\e\u0301{\"a\": 1}hello\u0000\u0000\u2603e\u0301\\a\n\tba b\u0000\u001b[0m\u200be\u0301\u001b[0m</s></s>null\u001b[0m\r\n\u4e2d\u6587\u0000\ud83d\ude00\u001b[0ma\n\tb\r\n\u0000hello\u4e2d\u6587\ud83d\ude00hello \u001b[0m \u200b \"\u001b[0m \u4e2d\u6587\ud83d\ude00\\</s>{x}\"{x}a b\r\na b \r\n\\\u001b[0m ",
+          "x": -1,
+          "x2": -83,
+          "y": "[0, 0, 0, 0, true]"
+        }
+      ],
+      "replies": {
+        "r.0.0.0.0.0": 30
+      },
+      "status": "ok",
       "waits": []
     }
   },
@@ -367,46 +443,68 @@
   "reference": {
     "config": {},
     "earlier": [],
-    "effects": [
-      "r.1.1:user"
+    "effects": [],
+    "error": null,
+    "failed_call": null,
+    "heap": [
+      {
+        "address": [
+          "other",
+          "b"
+        ],
+        "value": 2147483647
+      }
     ],
-    "error": {
-      "exception": "agentsmith.contracts.InjectedFailure",
-      "frames": [
-        [
-          "agentsmith/backends/reference.py",
-          "_sequence",
-          91
-        ],
-        [
-          "agentsmith/backends/reference.py",
-          "eval",
-          205
-        ],
-        [
-          "agentsmith/backends/reference.py",
-          "run",
-          167
-        ],
-        [
-          "agentsmith/backends/reference.py",
-          "_fail",
-          56
-        ]
-      ],
-      "message": "r.1.1:user"
-    },
-    "failed_call": 0,
-    "heap": [],
-    "outputs": [],
+    "outputs": [
+      {
+        "flag": true,
+        "text": "\u4e2d\u6587",
+        "text2": "\u001b[0m",
+        "x": -4,
+        "x2": -14,
+        "y": "[0, 0, 0, 0, true]"
+      },
+      {
+        "flag": true,
+        "text": "\u4e2d\u6587",
+        "text2": "\u001b[0m",
+        "x": -4,
+        "x2": -14,
+        "y": "[0, 0, 0, 0, true]"
+      },
+      {
+        "flag": true,
+        "text": "\u001b[0me\u0301{x}\"\r\ne\u0301\ud83d\ude00 \"{x}\u001b[0m\ud83d\ude00hello{\"a\": 1}\u0000\ud83d\ude00a be\u0301{\"a\": 1}hello{\"a\": 1}</s>\u200b\"helloe\u0301\u0000\r\n\r\na b\u0000a\n\tba\n\tb\\e\u0301\u200b\r\n\u0000\\null\ud83d\ude00\u200b\u001b[0m\u200b</s>a b\u001b[0m\\e\u0301{x}\"{x}\u4e2d\u6587 \u4e2d\u6587hello\"\u200b\\\r\n</s>a b \u4e2d\u6587\"e\u0301{\"a\": 1}{\"a\": 1}\u2603a ba\n\tb{x}a ba b\r\n\ud83d\ude00helloa\n\tbnull</s> \u2603\r\n\u200bhello{\"a\": 1}\u200b\u4e2d\u6587",
+        "text2": "\u0000null{x}\\{x}\u200b\u0000{x}\"\u200b\ud83d\ude00e\u0301</s>\r\n\ud83d\ude00{x}\r\n\r\na b\u200b\ud83d\ude00 \u0000hello\u4e2d\u6587a\n\tba\n\tbhello{x}\\{\"a\": 1}\u200b a\n\tb\u001b[0m\u4e2d\u6587e\u0301hellohello</s></s> \"</s>hello\ud83d\ude00\u001b[0m\u0000hello\u001b[0m\u4e2d\u6587\r\n\"a\n\tb\r\n{\"a\": 1}\u001b[0m\u0000\u200b{\"a\": 1}a\n\tb \r\n\u0000</s>a b\"hello\r\n\u2603e\u0301null\u200bnull\u001b[0mhello\ud83d\ude00a bnull\u001b[0m\ud83d\ude00{x}{\"a\": 1}\u0000a\n\tb\u200b\\\r\ne\u0301a\n\tb\u001b[0ma ba b{\"a\": 1}e\u0301\u2603 {\"a\": 1}e\u0301a\n\tb{\"a\": 1}{x}{\"a\": 1}{\"a\": 1}\u0000{x}\u200b{x}a b\\{\"a\": 1}\u4e2d\u6587e\u0301\u001b[0m\"\u0000\r\n\u0000\u4e2d\u6587{\"a\": 1}\\\r\na b{x}\u4e2d\u6587\"e\u0301 a\n\tb\"\u0000\u0000a b\u001b[0ma ba bhello\u200b\u4e2d\u6587 \u200b{\"a\": 1}\ud83d\ude00</s>\u001b[0ma\n\tb\u0000\u2603\ud83d\ude00\u0000{\"a\": 1}\u4e2d\u6587a bhello\u001b[0m{x}\u2603 \u200b{x}a\n\tba b \ud83d\ude00\r\n</s>\u001b[0m\\e\u0301{\"a\": 1}hello\u0000\u0000\u2603e\u0301\\a\n\tba b\u0000\u001b[0m\u200be\u0301\u001b[0m</s></s>null\u001b[0m\r\n\u4e2d\u6587\u0000\ud83d\ude00\u001b[0ma\n\tb\r\n\u0000hello\u4e2d\u6587\ud83d\ude00hello \u001b[0m \u200b \"\u001b[0m \u4e2d\u6587\ud83d\ude00\\</s>{x}\"{x}a b\r\na b \r\n\\\u001b[0m ",
+        "x": 2147483646,
+        "x2": -83,
+        "y": "[0, 0, 0, 0, true]"
+      },
+      {
+        "flag": true,
+        "text": "\u4e2d\u6587",
+        "text2": "\u001b[0m",
+        "x": -4,
+        "x2": -14,
+        "y": "[0, 0, 0, 0, true]"
+      },
+      {
+        "flag": true,
+        "text": "\u001b[0me\u0301{x}\"\r\ne\u0301\ud83d\ude00 \"{x}\u001b[0m\ud83d\ude00hello{\"a\": 1}\u0000\ud83d\ude00a be\u0301{\"a\": 1}hello{\"a\": 1}</s>\u200b\"helloe\u0301\u0000\r\n\r\na b\u0000a\n\tba\n\tb\\e\u0301\u200b\r\n\u0000\\null\ud83d\ude00\u200b\u001b[0m\u200b</s>a b\u001b[0m\\e\u0301{x}\"{x}\u4e2d\u6587 \u4e2d\u6587hello\"\u200b\\\r\n</s>a b \u4e2d\u6587\"e\u0301{\"a\": 1}{\"a\": 1}\u2603a ba\n\tb{x}a ba b\r\n\ud83d\ude00helloa\n\tbnull</s> \u2603\r\n\u200bhello{\"a\": 1}\u200b\u4e2d\u6587",
+        "text2": "\u0000null{x}\\{x}\u200b\u0000{x}\"\u200b\ud83d\ude00e\u0301</s>\r\n\ud83d\ude00{x}\r\n\r\na b\u200b\ud83d\ude00 \u0000hello\u4e2d\u6587a\n\tba\n\tbhello{x}\\{\"a\": 1}\u200b a\n\tb\u001b[0m\u4e2d\u6587e\u0301hellohello</s></s> \"</s>hello\ud83d\ude00\u001b[0m\u0000hello\u001b[0m\u4e2d\u6587\r\n\"a\n\tb\r\n{\"a\": 1}\u001b[0m\u0000\u200b{\"a\": 1}a\n\tb \r\n\u0000</s>a b\"hello\r\n\u2603e\u0301null\u200bnull\u001b[0mhello\ud83d\ude00a bnull\u001b[0m\ud83d\ude00{x}{\"a\": 1}\u0000a\n\tb\u200b\\\r\ne\u0301a\n\tb\u001b[0ma ba b{\"a\": 1}e\u0301\u2603 {\"a\": 1}e\u0301a\n\tb{\"a\": 1}{x}{\"a\": 1}{\"a\": 1}\u0000{x}\u200b{x}a b\\{\"a\": 1}\u4e2d\u6587e\u0301\u001b[0m\"\u0000\r\n\u0000\u4e2d\u6587{\"a\": 1}\\\r\na b{x}\u4e2d\u6587\"e\u0301 a\n\tb\"\u0000\u0000a b\u001b[0ma ba bhello\u200b\u4e2d\u6587 \u200b{\"a\": 1}\ud83d\ude00</s>\u001b[0ma\n\tb\u0000\u2603\ud83d\ude00\u0000{\"a\": 1}\u4e2d\u6587a bhello\u001b[0m{x}\u2603 \u200b{x}a\n\tba b \ud83d\ude00\r\n</s>\u001b[0m\\e\u0301{\"a\": 1}hello\u0000\u0000\u2603e\u0301\\a\n\tba b\u0000\u001b[0m\u200be\u0301\u001b[0m</s></s>null\u001b[0m\r\n\u4e2d\u6587\u0000\ud83d\ude00\u001b[0ma\n\tb\r\n\u0000hello\u4e2d\u6587\ud83d\ude00hello \u001b[0m \u200b \"\u001b[0m \u4e2d\u6587\ud83d\ude00\\</s>{x}\"{x}a b\r\na b \r\n\\\u001b[0m ",
+        "x": 2147483646,
+        "x2": -83,
+        "y": "[0, 0, 0, 0, true]"
+      }
+    ],
     "replies": {
-      "r.1.0": 1
+      "r.0.0.0.0.0": 30
     },
-    "status": "declared_failure",
+    "status": "ok",
     "waits": []
   },
   "reference_differential": {
-    "mastra": "termination_mismatch"
+    "mastra": "output_mismatch"
   },
   "verdict": "finding",
   "versions": {

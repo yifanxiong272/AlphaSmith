@@ -3,91 +3,74 @@
     "inputs": {
       "calls": [
         {
+          "flag": true,
+          "flag2": false,
+          "x": -2147483648
+        },
+        {
           "flag": false,
-          "x": 14,
-          "x2": -9007199254740993
+          "flag2": true,
+          "x": -26
         },
         {
           "flag": true,
-          "x": -87,
-          "x2": -9007199254740993
+          "flag2": false,
+          "x": 2
         },
         {
           "flag": true,
-          "x": -87,
-          "x2": -9007199254740993
-        },
-        {
-          "flag": true,
-          "x": -87,
-          "x2": -9007199254740993
+          "flag2": false,
+          "x": 2
         }
       ],
       "config": {
-        "langgraph.agent": "graph",
-        "langgraph.answers": "all",
+        "langgraph.agent": "create_agent",
+        "langgraph.answers": "one",
         "langgraph.api": "stream",
-        "langgraph.authoring": "functional",
-        "langgraph.breakpoints": "before",
+        "langgraph.authoring": "graph",
+        "langgraph.breakpoints": "none",
         "langgraph.cache": false,
         "langgraph.checkpoint": "thread",
-        "langgraph.checkpointer": false,
-        "langgraph.collector": "reducer",
-        "langgraph.defer": false,
-        "langgraph.durability": "async",
-        "langgraph.interrupts": "state",
+        "langgraph.checkpointer": true,
+        "langgraph.collector": "delta",
+        "langgraph.defer": true,
+        "langgraph.durability": "exit",
+        "langgraph.interrupts": "result",
         "langgraph.lowering": "direct-return",
         "langgraph.max_concurrency": 4,
-        "langgraph.model_stream": true,
+        "langgraph.model_stream": false,
         "langgraph.reset": "overwrite",
-        "langgraph.resume": "live",
-        "langgraph.routing": "edges",
+        "langgraph.resume": "restore",
+        "langgraph.routing": "command",
         "langgraph.saver": "memory",
         "langgraph.schedule": "perturbed",
-        "langgraph.serde": "default",
-        "langgraph.step_timeout": 3600,
+        "langgraph.serde": "encrypted",
+        "langgraph.step_timeout": null,
         "langgraph.storage": "slow",
-        "langgraph.stream_modes": "values",
-        "langgraph.subgraph_checkpointer": "inherit",
-        "langgraph.timeout": "idle",
-        "langgraph.tool_approval": "none",
+        "langgraph.stream_modes": "all",
+        "langgraph.subgraph_checkpointer": "per-thread",
+        "langgraph.timeout": "run",
+        "langgraph.tool_approval": "batched",
         "langgraph.version": "v2"
       },
       "replies": {
-        "r.0.0.0.0.1": [
-          -16,
-          -9007199254740993,
-          0
-        ],
-        "r.0.0.0.1": [
-          true,
-          true
-        ],
-        "r.1.0.0.0": [
-          true,
-          true
-        ],
-        "r.1.0.1.0": [
-          false,
-          true
-        ],
-        "r.1.0.1.1": [
+        "r.0.0.0.0.0.0": [
           {
             "answer": [
-              {
-                "call": "c2"
-              },
-              {
-                "call": "c3"
-              },
-              {
-                "field": "flag"
-              },
               {
                 "call": "c0"
               },
               {
+                "field": "x"
+              },
+              {
+                "call": "c2"
+              },
+              {
                 "call": "c1"
+              },
+              {
+                "field": "x"
               }
             ],
             "turns": [
@@ -100,9 +83,7 @@
               ],
               [
                 {
-                  "args": {
-                    "p0": -3
-                  },
+                  "args": {},
                   "id": "c1",
                   "name": "t1"
                 },
@@ -110,16 +91,66 @@
                   "args": {},
                   "id": "c2",
                   "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "field": "flag2"
+              },
+              {
+                "field": "flag2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
                 },
                 {
                   "args": {
-                    "p0": -74
+                    "p0": -9007199254740993
                   },
-                  "id": "c3",
+                  "id": "c2",
                   "name": "t1"
                 }
               ]
             ]
+          }
+        ],
+        "r.0.0.0.0.1.0": [
+          {
+            "answer": [
+              {
+                "field": "result"
+              },
+              {
+                "field": "result"
+              }
+            ],
+            "turns": []
           }
         ]
       }
@@ -136,173 +167,214 @@
                       {
                         "children": [
                           {
-                            "children": [],
-                            "op": "put",
+                            "children": [
+                              {
+                                "children": [],
+                                "op": "model",
+                                "params": {
+                                  "agent": {
+                                    "dst": "result",
+                                    "interceptor": "none",
+                                    "prompt": [
+                                      "flag2",
+                                      "x"
+                                    ],
+                                    "tools": [
+                                      {
+                                        "definition": {
+                                          "body": {
+                                            "args": [
+                                              22,
+                                              -34
+                                            ],
+                                            "op": "lt"
+                                          },
+                                          "defaults": {},
+                                          "params": {}
+                                        },
+                                        "name": "t0"
+                                      },
+                                      {
+                                        "definition": {
+                                          "body": {
+                                            "args": [
+                                              {
+                                                "var": "p0"
+                                              }
+                                            ],
+                                            "op": "render"
+                                          },
+                                          "defaults": {
+                                            "p0": 0
+                                          },
+                                          "params": {
+                                            "p0": "int"
+                                          }
+                                        },
+                                        "name": "t1"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "uid": "r.0.0.0.0.0.0"
+                              }
+                            ],
+                            "op": "retry",
                             "params": {
-                              "key": "a",
-                              "namespace": "other",
-                              "src": "x"
+                              "attempts": 1
                             },
                             "uid": "r.0.0.0.0.0"
                           },
                           {
-                            "children": [],
-                            "op": "request",
+                            "children": [
+                              {
+                                "children": [],
+                                "op": "model",
+                                "params": {
+                                  "agent": {
+                                    "dst": "result",
+                                    "interceptor": "zero",
+                                    "prompt": [
+                                      "flag2",
+                                      "result"
+                                    ],
+                                    "tools": [
+                                      {
+                                        "definition": {
+                                          "body": {
+                                            "args": [
+                                              -2,
+                                              {
+                                                "var": "p0"
+                                              }
+                                            ],
+                                            "op": "lt"
+                                          },
+                                          "defaults": {
+                                            "p0": 1
+                                          },
+                                          "params": {
+                                            "p0": "int"
+                                          }
+                                        },
+                                        "name": "t0"
+                                      },
+                                      {
+                                        "definition": {
+                                          "body": {
+                                            "args": [
+                                              {
+                                                "var": "p0"
+                                              },
+                                              {
+                                                "var": "p0"
+                                              }
+                                            ],
+                                            "op": "sub"
+                                          },
+                                          "defaults": {
+                                            "p0": 0
+                                          },
+                                          "params": {
+                                            "p0": "int"
+                                          }
+                                        },
+                                        "name": "t1"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "uid": "r.0.0.0.0.1.0"
+                              }
+                            ],
+                            "op": "retry",
                             "params": {
-                              "dst": "x"
+                              "attempts": 2
                             },
                             "uid": "r.0.0.0.0.1"
                           }
                         ],
-                        "op": "parallel",
+                        "op": "sequence",
                         "params": {},
                         "uid": "r.0.0.0.0"
-                      },
-                      {
-                        "children": [],
-                        "op": "flaky",
-                        "params": {
-                          "field": "x"
-                        },
-                        "uid": "r.0.0.0.1"
-                      }
-                    ],
-                    "op": "sequence",
-                    "params": {},
-                    "uid": "r.0.0.0"
-                  }
-                ],
-                "op": "retry",
-                "params": {
-                  "attempts": 3
-                },
-                "uid": "r.0.0"
-              },
-              {
-                "children": [],
-                "op": "assign",
-                "params": {
-                  "dst": "x",
-                  "value": -7
-                },
-                "uid": "r.0.1"
-              }
-            ],
-            "op": "sequence",
-            "params": {},
-            "uid": "r.0"
-          },
-          {
-            "children": [
-              {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [],
-                        "op": "flaky",
-                        "params": {
-                          "field": "x"
-                        },
-                        "uid": "r.1.0.0.0"
                       }
                     ],
                     "op": "retry",
                     "params": {
                       "attempts": 2
                     },
-                    "uid": "r.1.0.0"
+                    "uid": "r.0.0.0"
                   },
                   {
                     "children": [
                       {
-                        "children": [],
-                        "op": "flaky",
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "invoke",
+                            "params": {
+                              "call": {
+                                "args": {},
+                                "dst": "label",
+                                "tool": {
+                                  "body": {
+                                    "args": [
+                                      "a b",
+                                      "\u4e2d\u6587"
+                                    ],
+                                    "op": "concat"
+                                  },
+                                  "defaults": {},
+                                  "params": {}
+                                }
+                              }
+                            },
+                            "uid": "r.0.0.1.0.0"
+                          }
+                        ],
+                        "op": "retry",
                         "params": {
-                          "field": "x"
+                          "attempts": 1
                         },
-                        "uid": "r.1.0.1.0"
+                        "uid": "r.0.0.1.0"
                       },
                       {
                         "children": [],
-                        "op": "model",
+                        "op": "fail",
                         "params": {
-                          "agent": {
-                            "dst": "text2",
-                            "interceptor": "zero",
-                            "prompt": [
-                              "flag",
-                              "x2"
-                            ],
-                            "tools": [
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      {
-                                        "var": "p0"
-                                      }
-                                    ],
-                                    "op": "guard"
-                                  },
-                                  "defaults": {},
-                                  "params": {
-                                    "p0": "int"
-                                  }
-                                },
-                                "name": "t0"
-                              },
-                              {
-                                "definition": {
-                                  "body": {
-                                    "args": [
-                                      {
-                                        "var": "p0"
-                                      },
-                                      9
-                                    ],
-                                    "op": "add"
-                                  },
-                                  "defaults": {
-                                    "p0": -81
-                                  },
-                                  "params": {
-                                    "p0": "int"
-                                  }
-                                },
-                                "name": "t1"
-                              }
-                            ]
-                          }
+                          "field": "x",
+                          "predicate": "flag2"
                         },
-                        "uid": "r.1.0.1.1"
+                        "uid": "r.0.0.1.1"
                       }
                     ],
-                    "op": "sequence",
+                    "op": "parallel",
                     "params": {},
-                    "uid": "r.1.0.1"
+                    "uid": "r.0.0.1"
                   }
                 ],
                 "op": "sequence",
                 "params": {},
-                "uid": "r.1.0"
+                "uid": "r.0.0"
               }
             ],
             "op": "retry",
             "params": {
               "attempts": 2
             },
-            "uid": "r.1"
+            "uid": "r.0"
           }
         ],
-        "op": "sequence",
-        "params": {},
+        "op": "retry",
+        "params": {
+          "attempts": 3
+        },
         "uid": "r"
       },
       "schema": {
         "flag": "bool",
-        "x": "int",
-        "x2": "int"
+        "flag2": "bool",
+        "x": "int"
       }
     }
   },
@@ -312,120 +384,111 @@
   ],
   "contract": {
     "inputs": {
-      "flag": "bool",
-      "x": "int",
-      "x2": "int"
+      "flag2": "bool",
+      "x": "int"
     },
     "memory": {
       "reads": [],
-      "writes": [
-        {
-          "address": [
-            "other",
-            "a"
-          ],
-          "type": "int"
-        }
-      ]
+      "writes": []
     },
     "outputs": {
-      "text2": "str",
+      "label": "str",
+      "result": "str",
       "x": "int"
     },
     "raises": [
-      "r.0.0.0.1:user",
-      "r.1.0.0.0:user",
-      "r.1.0.1.0:user"
+      "r.0.0.1.1:user"
     ]
   },
-  "contract_violations": [],
+  "contract_violations": [
+    "langgraph"
+  ],
   "crashes": [],
   "final_schema": {
     "flag": "bool",
-    "text2": "str",
-    "x": "int",
-    "x2": "int"
+    "flag2": "bool",
+    "label": "str",
+    "result": "str",
+    "x": "int"
   },
   "framework_differential": {},
   "hangs": [],
   "natives": {
     "langgraph": {
       "config": {
-        "langgraph.agent": "graph",
-        "langgraph.answers": null,
+        "langgraph.agent": "create_agent",
+        "langgraph.answers": "one",
         "langgraph.api": "stream",
         "langgraph.authoring": "graph",
-        "langgraph.breakpoints": "before",
+        "langgraph.breakpoints": "none",
         "langgraph.cache": false,
         "langgraph.checkpoint": "thread",
         "langgraph.checkpointer": true,
         "langgraph.collector": null,
-        "langgraph.defer": false,
-        "langgraph.durability": "async",
-        "langgraph.interrupts": "state",
+        "langgraph.defer": true,
+        "langgraph.durability": "exit",
+        "langgraph.interrupts": "result",
         "langgraph.lowering": null,
         "langgraph.max_concurrency": 4,
-        "langgraph.model_stream": true,
+        "langgraph.model_stream": false,
         "langgraph.reset": null,
-        "langgraph.resume": "live",
+        "langgraph.resume": "restore",
         "langgraph.routing": null,
         "langgraph.saver": "memory",
         "langgraph.schedule": "perturbed",
-        "langgraph.serde": "default",
-        "langgraph.step_timeout": 3600,
+        "langgraph.serde": "encrypted",
+        "langgraph.step_timeout": null,
         "langgraph.storage": "slow",
-        "langgraph.stream_modes": "values",
-        "langgraph.subgraph_checkpointer": "inherit",
+        "langgraph.stream_modes": "all",
+        "langgraph.subgraph_checkpointer": "per-thread",
         "langgraph.timeout": null,
-        "langgraph.tool_approval": null,
+        "langgraph.tool_approval": "batched",
         "langgraph.version": "v2"
       },
       "earlier": [],
-      "effects": [
-        "r.0.0.0.1:user"
-      ],
+      "effects": [],
       "error": {
-        "exception": "agentsmith.contracts.InjectedFailure",
+        "exception": "agentsmith.contracts.SchemaViolation",
         "frames": [
           [
-            "langgraph/_internal/_runnable.py",
-            "invoke",
-            707
+            "agentsmith/backends/langgraph/runtime.py",
+            "_read",
+            517
           ],
           [
-            "langgraph/_internal/_runnable.py",
-            "invoke",
-            447
+            "agentsmith/events.py",
+            "protocol",
+            88
           ],
           [
-            "agentsmith/backends/langgraph/actions.py",
-            "checked",
-            99
+            "agentsmith/protocol.py",
+            "__call__",
+            45
           ],
           [
-            "agentsmith/backends/langgraph/actions.py",
-            "action",
-            41
+            "agentsmith/protocol.py",
+            "report",
+            76
           ]
         ],
-        "message": "r.0.0.0.1:user"
+        "message": "step runs of ['r.0.0.1.0'] reported complete more than once"
       },
-      "failed_call": 0,
-      "heap": [
+      "failed_call": 1,
+      "heap": [],
+      "outputs": [
         {
-          "address": [
-            "other",
-            "a"
-          ],
-          "value": 14
+          "flag": true,
+          "flag2": false,
+          "label": "a b\u4e2d\u6587",
+          "result": "[\"[\\\"0\\\", -2147483648, \\\"0\\\", \\\"0\\\", -2147483648]\", \"[\\\"0\\\", -2147483648, \\\"0\\\", \\\"0\\\", -2147483648]\"]",
+          "x": -2147483648
         }
       ],
-      "outputs": [],
       "replies": {
-        "r.0.0.0.0.1": 3,
-        "r.0.0.0.1": 6
+        "r.0.0.0.0.0.0": 3,
+        "r.0.0.0.0.1.0": 3
       },
-      "status": "declared_failure",
+      "status": "schema_violation",
       "waits": []
     }
   },
@@ -434,15 +497,15 @@
     "config": {},
     "earlier": [],
     "effects": [
-      "r.0.0.0.1:user"
+      "r.0.0.1.1:user"
     ],
     "error": {
       "exception": "agentsmith.contracts.InjectedFailure",
       "frames": [
         [
           "agentsmith/backends/reference.py",
-          "_sequence",
-          91
+          "<lambda>",
+          111
         ],
         [
           "agentsmith/backends/reference.py",
@@ -456,32 +519,32 @@
         ],
         [
           "agentsmith/backends/reference.py",
-          "_flaky",
-          62
+          "_fail",
+          56
         ]
       ],
-      "message": "r.0.0.0.1:user"
+      "message": "r.0.0.1.1:user"
     },
-    "failed_call": 0,
-    "heap": [
+    "failed_call": 1,
+    "heap": [],
+    "outputs": [
       {
-        "address": [
-          "other",
-          "a"
-        ],
-        "value": 14
+        "flag": true,
+        "flag2": false,
+        "label": "a b\u4e2d\u6587",
+        "result": "[\"[\\\"0\\\", -2147483648, \\\"0\\\", \\\"0\\\", -2147483648]\", \"[\\\"0\\\", -2147483648, \\\"0\\\", \\\"0\\\", -2147483648]\"]",
+        "x": -2147483648
       }
     ],
-    "outputs": [],
     "replies": {
-      "r.0.0.0.0.1": 3,
-      "r.0.0.0.1": 3
+      "r.0.0.0.0.0.0": 7,
+      "r.0.0.0.0.1.0": 7
     },
     "status": "declared_failure",
     "waits": []
   },
   "reference_differential": {
-    "langgraph": "interaction_mismatch"
+    "langgraph": "termination_mismatch"
   },
   "verdict": "finding",
   "versions": {

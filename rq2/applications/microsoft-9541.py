@@ -1,21 +1,15 @@
-# A test case of α-Smith on microsoft-agent-framework 1.23.0: crash.
-# Observed: asyncio.exceptions.CancelledError: 
-# Expected: the workflow fails by design, as the last lines state.
+# A test case of α-Smith on microsoft-agent-framework 1.23.0: finding.
+# Observed: agentsmith.contracts.SchemaViolation: r.1.1 paused anew 2 times in a call that runs it 1
 
 import asyncio
-import functools
-import inspect
 import json
-import time
 from dataclasses import dataclass
-from functools import reduce
-from types import SimpleNamespace
 from typing import Any
 
-from agent_framework import Agent, AgentResponse, BaseChatClient, ChatMiddlewareLayer, ChatResponse, ChatResponseUpdate, Content, ContextProvider, FunctionalWorkflowAgent, FunctionInvocationLayer, FunctionTool, InMemoryCheckpointStorage, Message, ResponseStream, RunContext, ToolApprovalMiddleware, WorkflowAgent, WorkflowEvent, WorkflowRunState, agent_middleware, chat_middleware, function_middleware, step, workflow
+from agent_framework import Agent, BaseChatClient, ChatMiddlewareLayer, ChatResponse, ChatResponseUpdate, Content, ContextProvider, FunctionInvocationLayer, FunctionTool, Message, ResponseStream, RunContext, ToolApprovalMiddleware, WorkflowEvent, agent_middleware, chat_middleware, function_middleware, step, workflow
 
 
-REPLIES = {'r.0.0.0': [{'answer': [{'call': 'c1'}, {'field': 'flag'}, {'call': 'c0'}, {'call': 'c2'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't0'}, {'args': {}, 'id': 'c1', 'name': 't0'}, {'args': {'p0': 26}, 'id': 'c2', 'name': 't1'}]]}, {'answer': [{'call': 'c0'}, {'field': 'text'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't1'}]]}], 'r.0.0.1': [-98, 63], 'r.0.1.1.0': [{'answer': [{'call': 'c1'}, {'call': 'c2'}, {'field': 'x3'}, {'call': 'c0'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't0'}], [{'args': {'p0': -51}, 'id': 'c1', 'name': 't1'}, {'args': {}, 'id': 'c2', 'name': 't0'}]]}, {'answer': [{'field': 'x'}, {'call': 'c0'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't0'}]]}, {'answer': [{'call': 'c0'}, {'call': 'c2'}, {'call': 'c1'}], 'turns': [[{'args': {'p0': 0}, 'id': 'c0', 'name': 't1'}, {'args': {}, 'id': 'c1', 'name': 't0'}, {'args': {}, 'id': 'c2', 'name': 't0'}]]}], 'r.0.1.1.1': [-1], 'r.1.0.0': [{'answer': [{'call': 'c4'}, {'call': 'c3'}, {'call': 'c1'}, {'call': 'c2'}, {'field': 'x2'}, {'call': 'c0'}], 'turns': [[{'args': {'p0': 4611686018427387904}, 'id': 'c0', 'name': 't0'}, {'args': {'p0': -9007199254740993}, 'id': 'c1', 'name': 't0'}, {'args': {'p0': 26, 'p1': 56}, 'id': 'c2', 'name': 't1'}], [{'args': {'p0': 3, 'p1': -2}, 'id': 'c3', 'name': 't1'}, {'args': {'p0': 2, 'p1': -37}, 'id': 'c4', 'name': 't1'}]]}, {'answer': [{'field': 'x2'}, {'field': 'x2'}], 'turns': []}], 'r.1.1.0.0': [True, True, False]}  # What the environment answers each node, in order, cycling.
+REPLIES = {'r.0.1': [9007199254740993, -1, 1], 'r.1.0': [{'answer': [{'field': 'x'}, {'field': 'x'}], 'turns': []}], 'r.1.1': [0, 4611686018427387904, 0]}  # What the environment answers each node, in order, cycling.
 
 
 seen: dict = {}  # The replies each node consumed.
@@ -37,22 +31,6 @@ class ToolFailure(Exception):
 
 def failed():
     raise ToolFailure()
-
-
-def slowed(cls, *writes):
-    """A storage class on slow storage: each of its writes first waits, asleep on its thread or, for a coroutine,
-    on its event loop."""
-    def slow(write):
-        if inspect.iscoroutinefunction(write):
-            async def waited(self, *args, **kwargs):
-                await asyncio.sleep(0.002)
-                return await write(self, *args, **kwargs)
-        else:
-            def waited(self, *args, **kwargs):
-                time.sleep(0.002)
-                return write(self, *args, **kwargs)
-        return functools.wraps(write)(waited)
-    return type(f"Slow{cls.__name__}", (cls,), {name: slow(getattr(cls, name)) for name in writes})
 
 
 @dataclass
@@ -203,220 +181,68 @@ def paused(event):
     return data
 
 
-@dataclass
-class Surfaced:
-    """A run of a workflow as an agent, read as the workflow's own run: its outputs are the JSON texts the agent
-    answers with, its pending requests the ones the agent surfaced, its state the workflow's."""
-    response: AgentResponse
-    requests: list
-    state: WorkflowRunState
-
-    def get_outputs(self):
-        return [Packet(json.loads(content.text), "output") for message in self.response.messages
-                for content in message.contents if content.type == "text"]
-
-    def get_request_info_events(self):
-        return self.requests
-
-    def get_final_state(self):
-        return self.state
-
-
-async def surfaced(application, stream, given, storage, message=None, responses=None, checkpoint_id=None):
-    """Run a workflow as an agent (`as_agent`). A functional workflow's agent hands the input and the replies to the
-    workflow as they are, and keeps the requests it surfaced; a graph workflow's agent takes the call's input as a
-    user message and each reply as the function result of its request's call, both JSON text, and asks each request
-    as a `request_info` call."""
-    agent = application.as_agent(name="agentsmith")
-    functional = isinstance(agent, FunctionalWorkflowAgent)
-    saved = dict(checkpoint_id=checkpoint_id, checkpoint_storage=storage) if checkpoint_id else dict(
-        checkpoint_storage=given)
-    if functional:
-        inputs, saved = message, {**saved, "responses": responses}
-    elif message is not None:
-        inputs = json.dumps(message.data)
-    else:
-        inputs = [Message("tool", [Content.from_function_result(call_id=request_id, result=json.dumps(reply))
-                                   for request_id, reply in responses.items()])]
-    running = agent.run(inputs, stream=stream, **saved)
-    response = await (running.get_final_response() if stream else running)
-    if functional:
-        requests = list(agent.pending_requests.values())
-        return Surfaced(response, requests,
-                        WorkflowRunState.IDLE_WITH_PENDING_REQUESTS if requests else WorkflowRunState.IDLE)
-    requests = [SimpleNamespace(request_id=content.call_id, data=content.arguments["request_event"]["data"])
-                for message in response.messages for content in message.contents
-                if content.type == "function_call" and content.name == WorkflowAgent.REQUEST_INFO_FUNCTION_NAME]
-    return Surfaced(response, requests, application.status)
-
-
-storage = slowed(InMemoryCheckpointStorage, "save")()
-
-
-def r_0_0_0_t0() -> int:
+def tool_r_0_0(*, p0: int=9223372036854775807) -> int:
     """Generated deterministic tool."""
-    return -9007199254740993 - -16
+    return p0 + -87
 
 
-def r_0_0_0_t1(*, p0: int=-9007199254740993) -> bool:
+def r_1_0_t0(*, p0: str='{x}') -> int:
     """Generated deterministic tool."""
-    return p0 < -18
+    return len(p0)
 
 
-def r_0_1_1_0_t0() -> bool:
+def r_1_0_t1(*, p0: int) -> bool:
     """Generated deterministic tool."""
-    return not False
+    return -81 < p0
 
 
-def r_0_1_1_0_t1(*, p0: int=4611686018427387904, p1: int=-2147483648) -> int:
-    """Generated deterministic tool."""
-    return p0 + p1
+@step(replay_key=lambda state, path: at("r.0.0", path))
+async def r_0_0(state, path):
+    tool = FunctionTool(name="tool_r_0_0", description="Generated deterministic tool.", func=tool_r_0_0)
+    return {"x3": await tool.invoke(arguments={}, skip_parsing=True)}
 
 
-def r_1_0_0_t0(*, p0: int) -> int:
-    """Generated deterministic tool."""
-    return -3 + p0
+@step(replay_key=lambda state, path: at("r.0.1", path))
+async def r_0_1(state, path, ctx: RunContext):
+    answer = await ctx.request_info(Pause("r.0.1", Packet(state)), int, request_id=at("r.0.1", path))
+    return {"y": answer}
 
 
-def r_1_0_0_t1(*, p0: int, p1: int) -> bool:
-    """Generated deterministic tool."""
-    return p0 < p1
+async def r_0(state, path):
+    u_r_0_0 = await r_0_0(state, path)
+    u_r_0_1 = await r_0_1({**state, **u_r_0_0}, path)
+    u_r_0 = {**u_r_0_0, **u_r_0_1}
+    return u_r_0
 
 
-@step(replay_key=lambda state, path: at("r.0.0.0", path))
-async def r_0_0_0(state, path):
-    script = REPLIES["r.0.0.0"][seen.get("r.0.0.0", 0) % len(REPLIES["r.0.0.0"])]
-    prompt = json.dumps({"flag": state["flag"], "text": state["text"]}, ensure_ascii=False, sort_keys=True)
-    text = await agent_run(script, prompt, {"t0": r_0_0_0_t0, "t1": r_0_0_0_t1}, "zero", stream=True, provider=True)
-    seen["r.0.0.0"] = seen.get("r.0.0.0", 0) + 1
+@step(replay_key=lambda state, path: at("r.1.0", path))
+async def r_1_0(state, path):
+    script = REPLIES["r.1.0"][seen.get("r.1.0", 0) % len(REPLIES["r.1.0"])]
+    prompt = json.dumps({"x": state["x"]}, ensure_ascii=False, sort_keys=True)
+    text = await agent_run(script, prompt, {"t0": r_1_0_t0, "t1": r_1_0_t1}, "none")
+    seen["r.1.0"] = seen.get("r.1.0", 0) + 1
     return {"text": text}
 
 
-@step(replay_key=lambda state, path: at("r.0.0.1", path))
-async def r_0_0_1(state, path, ctx: RunContext):
-    answer = await ctx.request_info(Pause("r.0.0.1", Packet(state)), int, request_id=at("r.0.0.1", path))
-    return {"flag3": answer}
+@step(replay_key=lambda state, path: at("r.1.1", path))
+async def r_1_1(state, path, ctx: RunContext):
+    answer = await ctx.request_info(Pause("r.1.1", Packet(state)), int, request_id=at("r.1.1", path))
+    return {"x": answer}
 
 
-async def r_0_0(state, path):
-    u_r_0_0_0 = await r_0_0_0(state, path)
-    u_r_0_0_1 = await r_0_0_1({**state, **u_r_0_0_0}, path)
-    u_r_0_0 = {**u_r_0_0_0, **u_r_0_0_1}
-    return u_r_0_0
-
-
-@step(replay_key=lambda state, path: at("r.0.1.0.0.0", path))
-async def r_0_1_0_0_0(state, path):
-    return {"x": 0}
-
-
-@step(replay_key=lambda state, path: at("r.0.1.0.1.0.0", path))
-async def r_0_1_0_1_0_0(state, path):
-    return {"x": 13}
-
-
-@step(replay_key=lambda state, path: at("r.0.1.0.1.1.0", path))
-async def r_0_1_0_1_1_0(state, path):
-    return {"label": 13}
-
-
-async def r_0_1_0(state, path):
-    updates = await asyncio.gather(*(r_0_1_0_0_0({**state, "k": i_r_0_1_0_0}, (*path, i_r_0_1_0_0)) for i_r_0_1_0_0 in range(max(0, min(state["x2"], 3)))))
-    u_r_0_1_0_0 = {"x": reduce(lambda a, b: a + b, (update["x"] for update in updates), 0)}
-    updates = await asyncio.gather(*(r_0_1_0_1_0_0({**{**state, **u_r_0_1_0_0}, "j": i_r_0_1_0_1_0}, (*path, i_r_0_1_0_1_0)) for i_r_0_1_0_1_0 in range(max(0, min({**state, **u_r_0_1_0_0}["x3"], 3)))))
-    u_r_0_1_0_1_0 = {"x": reduce(lambda a, b: a + b, (update["x"] for update in updates), 0)}
-    for i_r_0_1_0_1_1 in range(1):
-        try:
-            u_r_0_1_0_1_1_0 = await r_0_1_0_1_1_0({**{**state, **u_r_0_1_0_0}, **u_r_0_1_0_1_0}, (*path, i_r_0_1_0_1_1))
-            u_r_0_1_0_1_1 = u_r_0_1_0_1_1_0
-            break
-        except Failure:
-            if i_r_0_1_0_1_1 == 0:
-                raise
-    u_r_0_1_0_1 = {**u_r_0_1_0_1_0, **u_r_0_1_0_1_1}
-    u_r_0_1_0 = {**u_r_0_1_0_0, **u_r_0_1_0_1}
-    return u_r_0_1_0
-
-
-@step(replay_key=lambda state, path: at("r.0.1.1.0", path))
-async def r_0_1_1_0(state, path):
-    script = REPLIES["r.0.1.1.0"][seen.get("r.0.1.1.0", 0) % len(REPLIES["r.0.1.1.0"])]
-    prompt = json.dumps({"x": state["x"], "x3": state["x3"]}, ensure_ascii=False, sort_keys=True)
-    text = await agent_run(script, prompt, {"t0": r_0_1_1_0_t0, "t1": r_0_1_1_0_t1}, "forward", stream=True, provider=True)
-    seen["r.0.1.1.0"] = seen.get("r.0.1.1.0", 0) + 1
-    return {"text2": text}
-
-
-@step(replay_key=lambda state, path: at("r.0.1.1.1", path))
-async def r_0_1_1_1(state, path, ctx: RunContext):
-    answer = await ctx.request_info(Pause("r.0.1.1.1", Packet(state)), int, request_id=at("r.0.1.1.1", path))
-    return {"size": answer}
-
-
-async def r_0_1_1(state, path):
-    updates = await asyncio.gather(r_0_1_1_0(state, path), r_0_1_1_1(state, path))  # Both start from the same state.
-    u_r_0_1_1 = {key: value for update in updates for key, value in update.items()}
-    return u_r_0_1_1
-
-
-async def r_0_1(state, path):
-    updates = await asyncio.gather(r_0_1_0(state, path), r_0_1_1(state, path))  # Both start from the same state.
-    u_r_0_1 = {key: value for update in updates for key, value in update.items()}
-    return u_r_0_1
-
-
-@step(replay_key=lambda state, path: at("r.1.0.0", path))
-async def r_1_0_0(state, path):
-    script = REPLIES["r.1.0.0"][seen.get("r.1.0.0", 0) % len(REPLIES["r.1.0.0"])]
-    prompt = json.dumps({"label": state["label"], "x2": state["x2"]}, ensure_ascii=False, sort_keys=True)
-    text = await agent_run(script, prompt, {"t0": r_1_0_0_t0, "t1": r_1_0_0_t1}, "zero", stream=True, provider=True)
-    seen["r.1.0.0"] = seen.get("r.1.0.0", 0) + 1
-    return {"y": text}
-
-
-@step(replay_key=lambda state, path: at("r.1.0.1.0", path))
-async def r_1_0_1_0(state, path):
-    return {"x2": 13}
-
-
-async def r_1_0_1(state, path):
-    updates = await asyncio.gather(*(r_1_0_1_0({**state, "i": i_r_1_0_1}, (*path, i_r_1_0_1)) for i_r_1_0_1 in range(max(0, min(state["flag3"], 3)))))
-    u_r_1_0_1 = {"x2": reduce(lambda a, b: a + b, (update["x2"] for update in updates), 0)}
-    return u_r_1_0_1
-
-
-@step(replay_key=lambda state, path: at("r.1.1.0.0", path))
-async def r_1_1_0_0(state, path):
-    if reply("r.1.1.0.0"):
-        raise Failure("r.1.1.0.0")
-    return {"label": state["label"]}
+async def r_1(state, path):
+    u_r_1_0 = await r_1_0(state, path)
+    u_r_1_1 = await r_1_1({**state, **u_r_1_0}, path)
+    u_r_1 = {**u_r_1_0, **u_r_1_1}
+    return u_r_1
 
 
 @workflow
 async def agentsmith(packet: Packet):
     state = packet.data
-    updates = await asyncio.gather(r_0_0(state, ()), r_0_1(state, ()))  # Both start from the same state.
-    u_r_0 = {key: value for update in updates for key, value in update.items()}
-    updates = await asyncio.gather(r_1_0_0({**state, **u_r_0}, ()), r_1_0_1({**state, **u_r_0}, ()))  # Both start from the same state.
-    u_r_1_0 = {key: value for update in updates for key, value in update.items()}
-    for i_r_1_1 in range(1):
-        try:
-            for i_r_1_1_0 in range(2):
-                try:
-                    u_r_1_1_0_0 = await r_1_1_0_0({**{**state, **u_r_0}, **u_r_1_0}, (i_r_1_1, i_r_1_1_0))
-                    u_r_1_1_0 = u_r_1_1_0_0
-                    break
-                except Failure:
-                    if i_r_1_1_0 == 1:
-                        raise
-            u_r_1_1 = u_r_1_1_0
-            break
-        except Failure:
-            if i_r_1_1 == 0:
-                raise
-    u_r_1 = {**u_r_1_0, **u_r_1_1}
-    u_r = {**u_r_0, **u_r_1}
-    return json.dumps({**state, **u_r})
+    updates = await asyncio.gather(r_0(state, ()), r_1(state, ()))  # Both start from the same state.
+    u_r = {key: value for update in updates for key, value in update.items()}
+    return Packet({**state, **u_r}, "output")
 
 
 def build():
@@ -427,10 +253,13 @@ def build():
 
 async def run(**given):
     """One run: with an input, with answers to its requests, or from a checkpoint."""
-    return await surfaced(application, True, storage, storage, **given)
+    stream = application.run(stream=True, **given)
+    async for _ in stream:
+        pass
+    return await stream.get_final_response()
 
 
-CALLS = [{'flag': True, 'flag2': True, 'text': '</s>', 'text2': 'é', 'x': 0, 'x2': -26, 'x3': 9223372036854775807}, {'flag': False, 'flag2': True, 'text': '{"a": 1}', 'text2': '', 'x': -37, 'x2': -10, 'x3': 3}, {'flag': True, 'flag2': True, 'text': '</s>', 'text2': 'é', 'x': 0, 'x2': -26, 'x3': 9223372036854775807}, {'flag': False, 'flag2': True, 'text': '{"a": 1}', 'text2': '', 'x': -37, 'x2': -10, 'x3': 3}, {'flag': False, 'flag2': True, 'text': '{"a": 1}', 'text2': '', 'x': -37, 'x2': -10, 'x3': 3}]
+CALLS = [{'flag': False, 'flag2': False, 'text': '☃', 'text2': '\x00', 'x': -20, 'x2': 46, 'x3': -9007199254740993}, {'flag': False, 'flag2': False, 'text': '☃', 'text2': '\x00', 'x': -20, 'x2': 46, 'x3': -9007199254740993}]
 observed = {"outputs": [], "failure": None}
 
 
@@ -443,8 +272,7 @@ async def main():
             result = await run(message=Packet(dict(value), "input"))
             produced = list(result.get_outputs())
             while pending := result.get_request_info_events():
-                checkpoint = (await storage.get_latest(workflow_name=application.name)).checkpoint_id
-                result = await run(checkpoint_id=checkpoint, responses={event.request_id: reply(paused(event).uid) for event in pending})
+                result = await run(responses={event.request_id: reply(paused(event).uid) for event in pending})
                 produced += result.get_outputs()
         except Failure as failure:  # The workflow fails by design; no later call is made.
             observed["failure"] = [index, [str(failure)]]
@@ -455,7 +283,7 @@ async def main():
 
 asyncio.run(main())
 observed["replies"] = dict(sorted(seen.items()))
-EXPECTED = {'outputs': [], 'failure': [0, ['r.1.1.0.0']], 'replies': {'r.0.0.0': 1, 'r.0.0.1': 1, 'r.0.1.1.0': 1, 'r.0.1.1.1': 1, 'r.1.0.0': 1, 'r.1.1.0.0': 2}, 'heap': []}
+EXPECTED = {'outputs': [{'flag': False, 'flag2': False, 'text': '[-20, -20]', 'text2': '\x00', 'x': 0, 'x2': 46, 'x3': 9223372036854775720, 'y': 9007199254740993}, {'flag': False, 'flag2': False, 'text': '[-20, -20]', 'text2': '\x00', 'x': 4611686018427387904, 'x2': 46, 'x3': 9223372036854775720, 'y': -1}], 'failure': None, 'replies': {'r.0.1': 2, 'r.1.0': 2, 'r.1.1': 2}, 'heap': []}
 print("observed:", json.dumps(observed, default=repr))
 print("expected:", json.dumps(EXPECTED))
 assert json.dumps(observed, sort_keys=True, default=repr) == json.dumps(EXPECTED, sort_keys=True), "the run differs from the expected one"

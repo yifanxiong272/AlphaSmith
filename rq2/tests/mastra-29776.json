@@ -3,136 +3,146 @@
     "inputs": {
       "calls": [
         {
-          "flag": true,
-          "flag2": true,
-          "text": "{\"a\": 1}{x}\r\n\u200b\"</s>a be\u0301\u001b[0mhello{\"a\": 1}\u4e2d\u6587\u200b\ud83d\ude00</s>\u0000\u2603\u2603\\</s>\u4e2d\u6587a b\r\n\r\n\\\u2603\\hello</s>\"e\u0301\ud83d\ude00e\u0301a\n\tba\n\tb\r\n\u001b[0m\u0000 \\\r\n\r\ne\u0301hello\u001b[0mhello</s>a\n\tbhello\u0000\u4e2d\u6587a\n\tba b\"\\\"hello{\"a\": 1}\u0000e\u0301a bnulla ba b\r\n\u200b\u001b[0ma b\u001b[0m\ud83d\ude00</s>\u2603\u4e2d\u6587e\u0301\"\u2603a\n\tb \u200b\u4e2d\u6587\\\r\na\n\tb\ud83d\ude00\"",
-          "text2": "a\n\tbe\u0301 \r\n\u2603\"a\n\tb\"a bhello \r\n\u4e2d\u6587\u2603\u200b\r\n\u0000\u001b[0ma bhello\u200b\ud83d\ude00a\n\tbe\u0301\r\n{x}\r\n\u001b[0m\r\nnull \"\u4e2d\u6587\u200ba\n\tba\n\tbe\u0301null  {\"a\": 1}\u001b[0ma\n\tb\u2603a b\"</s>\u0000</s>\u2603\u0000\u001b[0m\u001b[0m{x}a ba b\ud83d\ude00\ud83d\ude00\u0000\r\nhello \ud83d\ude00\ud83d\ude00\u001b[0m\u2603e\u0301\ud83d\ude00hello\u0000\u4e2d\u6587\u2603\\\u2603hello\r\n{\"a\": 1}\ud83d\ude00\r\n\\{x}\ud83d\ude00\u200b\u001b[0me\u0301\u001b[0me\u0301\u0000{x}a b</s>\u0000\u0000{\"a\": 1}\u200ba\n\tb e\u0301\r\na b\u0000</s>\u001b[0m{\"a\": 1}a b\u0000\u4e2d\u6587\u200b\u4e2d\u6587\\\r\n\u001b[0m a\n\tb\\\ud83d\ude00e\u0301a b\u200b\u0000\u001b[0m\r\n\u200b\" \u001b[0m hello{x}\u001b[0me\u0301 a b\"a b a\n\tb</s>a\n\tb\u4e2d\u6587\u200b{x}{\"a\": 1}\r\n\r\na b{x}\u001b[0m \r\na b\\</s>a b\ud83d\ude00{x}</s> \u001b[0m\\ \u001b[0m\u4e2d\u6587\ud83d\ude00e\u0301 \u0000\u001b[0m\\\u2603\u4e2d\u6587\u200ba\n\tb{\"a\": 1}\u0000\u200b\u001b[0m</s>\u2603e\u0301a\n\tb helloe\u0301hello\u200b\r\n\u4e2d\u6587\u200bhello\u2603{x}e\u0301\"{x}</s>\u4e2d\u6587\"\u200ba\n\tb\u2603\u200ba b{\"a\": 1}\"",
+          "flag": false,
+          "flag2": false,
+          "flag3": false,
+          "text": "hello",
+          "text2": "\u200b",
           "x": 9007199254740991,
-          "x2": -2147483648,
-          "x3": -2147483648
+          "x2": 9007199254740991,
+          "x3": 22
         },
         {
           "flag": false,
           "flag2": true,
-          "text": " ",
-          "text2": "\u001b[0m",
-          "x": 99,
-          "x2": 2147483647,
-          "x3": -1
+          "flag3": false,
+          "text": "\\",
+          "text2": "\r\n",
+          "x": 69,
+          "x2": 27,
+          "x3": -3
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "flag3": false,
+          "text": "\\",
+          "text2": "\r\n",
+          "x": 69,
+          "x2": 27,
+          "x3": -3
+        },
+        {
+          "flag": true,
+          "flag2": true,
+          "flag3": false,
+          "text": "a\n\tb",
+          "text2": "\u200b",
+          "x": 2,
+          "x2": -16,
+          "x3": -83
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "flag3": false,
+          "text": "hello",
+          "text2": "\u200b",
+          "x": 9007199254740991,
+          "x2": 9007199254740991,
+          "x3": 22
         }
       ],
       "config": {
         "mastra.api": "stream",
-        "mastra.concurrency": 1,
-        "mastra.conditions": "closure",
+        "mastra.concurrency": 4,
+        "mastra.conditions": "declarative",
         "mastra.definition": "code",
         "mastra.engine": "evented",
-        "mastra.heap": "state",
-        "mastra.latency": "as-is",
-        "mastra.model_step": "call",
+        "mastra.heap": "store",
+        "mastra.latency": "slow",
+        "mastra.model_step": "agent_step",
         "mastra.model_stream": false,
         "mastra.outcome": "returned",
-        "mastra.pause_schemas": false,
-        "mastra.pauses": "stored",
+        "mastra.pause_schemas": true,
+        "mastra.pauses": "labels",
         "mastra.persistence": "settled",
-        "mastra.processors": true,
+        "mastra.processors": false,
         "mastra.resume": "restore",
         "mastra.retry": "workflow",
-        "mastra.retry_delay": 0,
+        "mastra.retry_delay": 5,
         "mastra.schedule": "as-is",
-        "mastra.schemas": "exported",
-        "mastra.sleep": "none",
-        "mastra.storage": "memory",
-        "mastra.subgraph": "nested",
+        "mastra.schemas": "open",
+        "mastra.sleep": "function",
+        "mastra.storage": "libsql",
+        "mastra.subgraph": "inline",
         "mastra.tool_approval": true,
         "mastra.tool_concurrency": 10,
         "mastra.validation": true,
-        "mastra.writer": true
+        "mastra.writer": false
       },
       "replies": {
-        "r.0.0": [
-          {
-            "answer": [
-              {
-                "field": "x"
-              }
-            ],
-            "turns": []
-          },
+        "r.0.0.0.1.0": [
           {
             "answer": [
               {
                 "call": "c1"
-              },
-              {
-                "call": "c0"
-              },
-              {
-                "field": "x"
-              }
-            ],
-            "turns": [
-              [
-                {
-                  "args": {
-                    "p0": "hello"
-                  },
-                  "id": "c0",
-                  "name": "t0"
-                },
-                {
-                  "args": {},
-                  "id": "c1",
-                  "name": "t1"
-                }
-              ]
-            ]
-          },
-          {
-            "answer": [
-              {
-                "call": "c1"
-              },
-              {
-                "call": "c0"
               },
               {
                 "call": "c2"
               },
               {
-                "field": "x"
+                "call": "c3"
+              },
+              {
+                "call": "c0"
               }
             ],
             "turns": [
               [
                 {
-                  "args": {},
+                  "args": {
+                    "p0": -57
+                  },
                   "id": "c0",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {
+                    "p0": 9007199254740991
+                  },
+                  "id": "c1",
                   "name": "t1"
                 },
                 {
                   "args": {
-                    "p0": " "
+                    "p0": -2147483648
                   },
-                  "id": "c1",
-                  "name": "t0"
+                  "id": "c2",
+                  "name": "t1"
                 },
                 {
                   "args": {
-                    "p0": ""
+                    "p0": -87
                   },
-                  "id": "c2",
+                  "id": "c3",
                   "name": "t0"
                 }
               ]
             ]
-          }
-        ],
-        "r.1.0.0.0.0.0": [
+          },
           {
             "answer": [
               {
+                "call": "c2"
+              },
+              {
                 "call": "c0"
+              },
+              {
+                "call": "c1"
               }
             ],
             "turns": [
@@ -142,13 +152,30 @@
                     "p0": 1
                   },
                   "id": "c0",
-                  "name": "t0"
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": 3
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {
+                    "p0": -74
+                  },
+                  "id": "c2",
+                  "name": "t1"
                 }
               ]
             ]
           }
         ]
-      }
+      },
+      "resumes": 2
     },
     "program": {
       "root": {
@@ -156,214 +183,120 @@
           {
             "children": [
               {
-                "children": [],
-                "op": "model",
-                "params": {
-                  "agent": {
-                    "dst": "text2",
-                    "interceptor": "none",
-                    "prompt": [
-                      "text",
-                      "x"
-                    ],
-                    "tools": [
-                      {
-                        "definition": {
-                          "body": {
-                            "args": [
-                              {
-                                "var": "p0"
-                              },
-                              {
-                                "var": "p0"
-                              }
-                            ],
-                            "op": "concat"
-                          },
-                          "defaults": {},
-                          "params": {
-                            "p0": "str"
-                          }
-                        },
-                        "name": "t0"
-                      },
-                      {
-                        "definition": {
-                          "body": {
-                            "args": [
-                              -3
-                            ],
-                            "op": "render"
-                          },
-                          "defaults": {},
-                          "params": {}
-                        },
-                        "name": "t1"
-                      }
-                    ]
-                  }
-                },
-                "uid": "r.0.0"
-              }
-            ],
-            "op": "subgraph",
-            "params": {},
-            "uid": "r.0"
-          },
-          {
-            "children": [
-              {
                 "children": [
                   {
                     "children": [
                       {
                         "children": [
-                          {
-                            "children": [
-                              {
-                                "children": [],
-                                "op": "model",
-                                "params": {
-                                  "agent": {
-                                    "dst": "text2",
-                                    "interceptor": "shift_int",
-                                    "prompt": [
-                                      "text",
-                                      "text2"
-                                    ],
-                                    "tools": [
-                                      {
-                                        "definition": {
-                                          "body": {
-                                            "args": [
-                                              12,
-                                              {
-                                                "var": "p0"
-                                              }
-                                            ],
-                                            "op": "lt"
-                                          },
-                                          "defaults": {},
-                                          "params": {
-                                            "p0": "int"
-                                          }
-                                        },
-                                        "name": "t0"
-                                      },
-                                      {
-                                        "definition": {
-                                          "body": {
-                                            "args": [
-                                              -68,
-                                              {
-                                                "var": "p0"
-                                              }
-                                            ],
-                                            "op": "lt"
-                                          },
-                                          "defaults": {},
-                                          "params": {
-                                            "p0": "int"
-                                          }
-                                        },
-                                        "name": "t1"
-                                      }
-                                    ]
-                                  }
-                                },
-                                "uid": "r.1.0.0.0.0.0"
-                              }
-                            ],
-                            "op": "subgraph",
-                            "params": {},
-                            "uid": "r.1.0.0.0.0"
-                          },
                           {
                             "children": [],
                             "op": "fail",
                             "params": {
-                              "field": "x3",
+                              "field": "x2",
                               "predicate": "flag2"
                             },
-                            "uid": "r.1.0.0.0.1"
+                            "uid": "r.0.0.0.0.0"
                           }
                         ],
-                        "op": "sequence",
-                        "params": {},
-                        "uid": "r.1.0.0.0"
+                        "op": "repeat",
+                        "params": {
+                          "count": 2
+                        },
+                        "uid": "r.0.0.0.0"
                       },
                       {
                         "children": [
                           {
                             "children": [],
-                            "op": "render",
+                            "op": "model",
                             "params": {
-                              "dst": "text2",
-                              "src": "x2"
+                              "agent": {
+                                "dst": "text2",
+                                "interceptor": "forward",
+                                "prompt": [
+                                  "flag",
+                                  "flag3"
+                                ],
+                                "tools": [
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          }
+                                        ],
+                                        "op": "guard"
+                                      },
+                                      "defaults": {},
+                                      "params": {
+                                        "p0": "int"
+                                      }
+                                    },
+                                    "name": "t0"
+                                  },
+                                  {
+                                    "definition": {
+                                      "body": {
+                                        "args": [
+                                          {
+                                            "var": "p0"
+                                          },
+                                          1
+                                        ],
+                                        "op": "sub"
+                                      },
+                                      "defaults": {},
+                                      "params": {
+                                        "p0": "int"
+                                      }
+                                    },
+                                    "name": "t1"
+                                  }
+                                ]
+                              }
                             },
-                            "uid": "r.1.0.0.1.0"
+                            "uid": "r.0.0.0.1.0"
                           }
                         ],
-                        "op": "map",
+                        "op": "retry",
                         "params": {
-                          "count": "x",
-                          "index": "j"
+                          "attempts": 3
                         },
-                        "uid": "r.1.0.0.1"
+                        "uid": "r.0.0.0.1"
                       }
                     ],
                     "op": "choice",
                     "params": {
-                      "predicate": "flag"
+                      "predicate": "flag2"
                     },
-                    "uid": "r.1.0.0"
+                    "uid": "r.0.0.0"
                   }
                 ],
-                "op": "retry",
+                "op": "repeat",
                 "params": {
-                  "attempts": 1
+                  "count": 3
                 },
-                "uid": "r.1.0"
-              },
-              {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [],
-                        "op": "put",
-                        "params": {
-                          "key": "b",
-                          "namespace": "shared",
-                          "src": "x2"
-                        },
-                        "uid": "r.1.1.0.0"
-                      }
-                    ],
-                    "op": "retry",
-                    "params": {
-                      "attempts": 3
-                    },
-                    "uid": "r.1.1.0"
-                  }
-                ],
-                "op": "subgraph",
-                "params": {},
-                "uid": "r.1.1"
+                "uid": "r.0.0"
               }
             ],
-            "op": "sequence",
-            "params": {},
-            "uid": "r.1"
+            "op": "repeat",
+            "params": {
+              "count": 1
+            },
+            "uid": "r.0"
           }
         ],
-        "op": "sequence",
-        "params": {},
+        "op": "repeat",
+        "params": {
+          "count": 1
+        },
         "uid": "r"
       },
       "schema": {
         "flag": "bool",
         "flag2": "bool",
+        "flag3": "bool",
         "text": "str",
         "text2": "str",
         "x": "int",
@@ -380,38 +313,28 @@
     "inputs": {
       "flag": "bool",
       "flag2": "bool",
-      "text": "str",
-      "x": "int",
-      "x2": "int",
-      "x3": "int"
+      "flag3": "bool",
+      "text2": "str",
+      "x2": "int"
     },
     "memory": {
       "reads": [],
-      "writes": [
-        {
-          "address": [
-            "shared",
-            "b"
-          ],
-          "type": "int"
-        }
-      ]
+      "writes": []
     },
     "outputs": {
       "text2": "str",
-      "x3": "int"
+      "x2": "int"
     },
     "raises": [
-      "r.1.0.0.0.1:user"
+      "r.0.0.0.0.0:user"
     ]
   },
   "contract_violations": [],
-  "crashes": [
-    "mastra"
-  ],
+  "crashes": [],
   "final_schema": {
     "flag": "bool",
     "flag2": "bool",
+    "flag3": "bool",
     "text": "str",
     "text2": "str",
     "x": "int",
@@ -419,47 +342,46 @@
     "x3": "int"
   },
   "framework_differential": {},
-  "hangs": [],
+  "hangs": [
+    "mastra"
+  ],
   "natives": {
     "mastra": {
       "config": {
         "mastra.api": "stream",
-        "mastra.concurrency": 1,
-        "mastra.conditions": "closure",
+        "mastra.concurrency": null,
+        "mastra.conditions": "declarative",
         "mastra.definition": "code",
         "mastra.engine": "evented",
-        "mastra.heap": "state",
-        "mastra.latency": "as-is",
-        "mastra.model_step": "call",
-        "mastra.model_stream": false,
+        "mastra.heap": null,
+        "mastra.latency": "slow",
+        "mastra.model_step": "agent_step",
+        "mastra.model_stream": null,
         "mastra.outcome": "returned",
-        "mastra.pause_schemas": false,
-        "mastra.pauses": "stored",
+        "mastra.pause_schemas": null,
+        "mastra.pauses": null,
         "mastra.persistence": "settled",
-        "mastra.processors": true,
-        "mastra.resume": "restore",
+        "mastra.processors": false,
+        "mastra.resume": null,
         "mastra.retry": "workflow",
-        "mastra.retry_delay": 0,
+        "mastra.retry_delay": 5,
         "mastra.schedule": "as-is",
         "mastra.schemas": null,
-        "mastra.sleep": "none",
-        "mastra.storage": "memory",
-        "mastra.subgraph": "nested",
-        "mastra.tool_approval": true,
+        "mastra.sleep": null,
+        "mastra.storage": "libsql",
+        "mastra.subgraph": null,
+        "mastra.tool_approval": null,
         "mastra.tool_concurrency": 10,
         "mastra.validation": true,
-        "mastra.writer": true
+        "mastra.writer": false
       },
-      "earlier": [],
+      "earlier": [
+        "stalled"
+      ],
       "effects": [],
       "error": {
-        "exception": "agentsmith.backends.langgraphjs.bridge.JsError.Error",
+        "exception": "agentsmith.execution.Stalled",
         "frames": [
-          [
-            "agentsmith/backends/mastra/runtime.py",
-            "execute",
-            296
-          ],
           [
             "agentsmith/backends/mastra/runtime.py",
             "run",
@@ -473,19 +395,29 @@
           [
             "agentsmith/backends/langgraphjs/bridge.py",
             "call",
-            102
+            93
+          ],
+          [
+            "agentsmith/execution.py",
+            "check",
+            188
           ]
         ],
-        "message": "Error: Nested workflow run id not found: {\"input\":{\"x\":9007199254740991,\"x2\":-2147483648,\"x3\":-2147483648,\"flag\":true,\"flag2\":true,\"text\":\"{\\\"a\\\": 1}{x}\\r\\n\u200b\\\"</s>a be\u0301\\u001b[0mhello{\\\"a\\\": 1}\u4e2d\u6587\u200b\ud83d\ude00</s>\\u0000\u2603\u2603\\\\</s>\u4e2d\u6587a b\\r\\n\\r\\n\\\\\u2603\\\\hello</s>\\\"e\u0301\ud83d\ude00e\u0301a\\n\\tba\\n\\tb\\r\\n\\u001b[0m\\u0000 \\\\\\r\\n\\r\\ne\u0301hello\\u001b[0mhello</s>a\\n\\tbhello\\u0000\u4e2d\u6587a\\n\\tba b\\\"\\\\\\\"hello{\\\"a\\\": 1}\\u0000e\u0301a bnulla ba b\\r\\n\u200b\\u001b[0ma b\\u001b[0m\ud83d\ude00</s>\u2603\u4e2d\u6587e\u0301\\\"\u2603a\\n\\tb \u200b\u4e2d\u6587\\\\\\r\\na\\n\\tb\ud83d\ude00\\\"\",\"text2\":\"[9007199254740991]\"},\"__state\":{}}"
+        "message": "no CPU progress for 30.0 s"
       },
       "failed_call": 0,
       "heap": [],
       "outputs": [],
       "replies": {
-        "r.0.0": 1
+        "r.0.0.0.1.0": 1
       },
-      "status": "unexpected_exception",
-      "waits": []
+      "status": "stalled",
+      "waits": [
+        [
+          "agentsmith/backends/langgraphjs/bridge.py",
+          "call"
+        ]
+      ]
     }
   },
   "reason": null,
@@ -493,15 +425,15 @@
     "config": {},
     "earlier": [],
     "effects": [
-      "r.1.0.0.0.1:user"
+      "r.0.0.0.0.0:user"
     ],
     "error": {
       "exception": "agentsmith.contracts.InjectedFailure",
       "frames": [
         [
           "agentsmith/backends/reference.py",
-          "_sequence",
-          91
+          "_repeat",
+          137
         ],
         [
           "agentsmith/backends/reference.py",
@@ -519,22 +451,32 @@
           56
         ]
       ],
-      "message": "r.1.0.0.0.1:user"
+      "message": "r.0.0.0.0.0:user"
     },
-    "failed_call": 0,
+    "failed_call": 1,
     "heap": [],
-    "outputs": [],
+    "outputs": [
+      {
+        "flag": false,
+        "flag2": false,
+        "flag3": false,
+        "text": "hello",
+        "text2": "[9007199254740990, -2147483649, null, -58]",
+        "x": 9007199254740991,
+        "x2": 9007199254740991,
+        "x3": 22
+      }
+    ],
     "replies": {
-      "r.0.0": 1,
-      "r.1.0.0.0.0.0": 1
+      "r.0.0.0.1.0": 3
     },
     "status": "declared_failure",
     "waits": []
   },
   "reference_differential": {
-    "mastra": "termination_mismatch"
+    "mastra": "inconclusive"
   },
-  "verdict": "crash",
+  "verdict": "hang",
   "versions": {
     "mastra": "1.80.0"
   }

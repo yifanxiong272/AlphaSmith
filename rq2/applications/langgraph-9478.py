@@ -1,9 +1,7 @@
-# A test case of α-Smith on langgraph 1.2.18: crash.
-# Observed: langgraph.errors.ParentCommand: Command(graph='r_1_node|r_1_0_node|1|r_1_0_0_node', update={'x2': -1}, goto='r_1_0_0_return')
+# A test case of α-Smith on langgraph 1.2.18: finding.
+# Observed: the run ends as ok, and differs from the expected one below.
 
-import asyncio
-import functools
-import inspect
+import hashlib
 import json
 import time
 from typing import TypedDict
@@ -15,14 +13,14 @@ from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResu
 from langchain_core.runnables import RunnableLambda
 from langchain_core.tools import StructuredTool
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.serde.encrypted import EncryptedSerializer
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.runtime import Runtime
-from langgraph.store.memory import InMemoryStore
-from langgraph.types import Command, RetryPolicy
+from langgraph.types import Command, RetryPolicy, interrupt
 
 
-REPLIES = {'r.0.0.1.0': [{'answer': [{'call': 'c1'}, {'call': 'c0'}, {'call': 'c2'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't1'}], [{'args': {}, 'id': 'c1', 'name': 't1'}, {'args': {'p0': -37}, 'id': 'c2', 'name': 't0'}]]}], 'r.1.0.0.0': [False, True]}  # What the environment answers each node, in order, cycling.
+REPLIES = {'r.0.0.0.0': [True, False, False], 'r.0.0.0.1.1': [{'answer': [{'call': 'c0'}, {'field': 'result'}, {'call': 'c1'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't0'}, {'args': {}, 'id': 'c1', 'name': 't0'}]]}, {'answer': [{'call': 'c1'}, {'call': 'c0'}, {'call': 'c3'}, {'call': 'c2'}, {'field': 'result'}, {'field': 'result'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't1'}, {'args': {}, 'id': 'c1', 'name': 't1'}], [{'args': {}, 'id': 'c2', 'name': 't1'}, {'args': {}, 'id': 'c3', 'name': 't1'}]]}, {'answer': [{'field': 'result'}], 'turns': []}], 'r.0.0.1.0.0': [{'answer': [{'field': 'result'}, {'call': 'c1'}, {'call': 'c0'}], 'turns': [[{'args': {'p0': '\r\n'}, 'id': 'c0', 'name': 't1'}, {'args': {}, 'id': 'c1', 'name': 't0'}]]}], 'r.0.0.1.1': [2147483647], 'r.0.1': [{'answer': [{'field': 'flag'}, {'field': 'flag2'}], 'turns': []}]}  # What the environment answers each node, in order, cycling.
 
 
 seen: dict = {}  # The replies each node consumed.
@@ -42,20 +40,32 @@ class ToolFailure(Exception):
     """A tool that fails on its arguments; the agent loop answers it to the model as an error result."""
 
 
-def slowed(cls, *writes):
-    """A storage class on slow storage: each of its writes first waits, asleep on its thread or, for a coroutine,
-    on its event loop."""
-    def slow(write):
-        if inspect.iscoroutinefunction(write):
-            async def waited(self, *args, **kwargs):
-                await asyncio.sleep(0.002)
-                return await write(self, *args, **kwargs)
-        else:
-            def waited(self, *args, **kwargs):
-                time.sleep(0.002)
-                return write(self, *args, **kwargs)
-        return functools.wraps(write)(waited)
-    return type(f"Slow{cls.__name__}", (cls,), {name: slow(getattr(cls, name)) for name in writes})
+def failed():
+    raise ToolFailure()
+
+
+SEED = '3723946bf5515597'  # Fixes the waits of this application's schedule.
+
+
+RUNS: dict = {}  # How often a node ran on a state.
+
+
+def wait(uid, state):
+    """A short wait before a node runs, so that tasks interleave differently: fixed by the node, its state and how
+    often it ran on that state."""
+    key = f"{SEED}:{uid}:{json.dumps(state, sort_keys=True)}"
+    RUNS[key] = RUNS.get(key, 0) + 1
+    return (0.0, 0.0, 0.001, 0.003, 0.01)[hashlib.sha256(f"{key}:{RUNS[key]}".encode()).digest()[0] % 5]
+
+
+class Masked:
+    """The application's cipher for EncryptedSerializer: bytes masked with a fixed key."""
+
+    def encrypt(self, plaintext):
+        return "masked", bytes(byte ^ 0x5A for byte in plaintext)
+
+    def decrypt(self, ciphername, ciphertext):
+        return bytes(byte ^ 0x5A for byte in ciphertext)
 
 
 TYPED = {"int": int, "bool": "true".__eq__, "str": str}  # A tool's result as its message carries it, typed again.
@@ -159,151 +169,143 @@ def paused(value, interrupts):
     return {**(value or {}), "__interrupt__": list(interrupts)}
 
 
-store = slowed(InMemoryStore, 'put', 'aput')()
-saver = slowed(InMemorySaver, 'put', 'put_writes')()
+saver = InMemorySaver(serde=EncryptedSerializer(Masked()))
 
 
-def r_0_0_1_0_t0(*, p0: int) -> bool:
+def r_0_0_0_1_1_t0() -> int:
     """Generated deterministic tool."""
-    return p0 < 2
+    return failed() if 3 < 0 else 3
 
 
-def r_0_0_1_0_t1() -> int:
+def r_0_0_0_1_1_t1() -> int:
     """Generated deterministic tool."""
-    return len('{x}')
+    return failed() if 4611686018427387904 < 0 else 4611686018427387904
 
 
-State = TypedDict("State", {"flag": bool, "flag2": bool, "text": str, "text2": str, "x": int, "x2": int})
-Output_r_0_0 = TypedDict("Output_r_0_0", {"text2": str})
-Output_r_1_0_0_0 = TypedDict("Output_r_1_0_0_0", {"x2": int})
-Output_r_1_0_0 = TypedDict("Output_r_1_0_0", {"x2": int})
-Output_r_1_0 = TypedDict("Output_r_1_0", {"x2": int})
-Output_r = TypedDict("Output_r", {"flag": bool, "flag2": bool, "text": str, "text2": str, "x": int, "x2": int})
+def r_0_0_1_0_0_t0() -> str:
+    """Generated deterministic tool."""
+    return '\x00' + '\r\n'
+
+
+def r_0_0_1_0_0_t1(*, p0: str) -> str:
+    """Generated deterministic tool."""
+    return 'null' + p0
+
+
+def r_0_1_t0(*, p0: int) -> int:
+    """Generated deterministic tool."""
+    return failed() if p0 < 0 else p0
+
+
+def r_0_1_t1(*, p0: int=-3, p1: int) -> int:
+    """Generated deterministic tool."""
+    return p0 - p1
+
+
+State = TypedDict("State", {"flag": bool, "text": str, "x": int, "x2": int, "result": str, "text2": str, "flag2": int})
+Output_r_0 = TypedDict("Output_r_0", {"x2": int, "result": str, "text2": str, "flag2": int})
+Output_r = TypedDict("Output_r", {"flag": bool, "text": str, "x": int, "x2": int, "result": str, "text2": str, "flag2": int})
 
 
 def r_0_0_0_0_node(state: dict, runtime: Runtime):
-    runtime.store.put(("shared",), "a", {"value": state["text"]})
-    return {}
+    time.sleep(wait("r.0.0.0.0", state))
+    if reply("r.0.0.0.0"):
+        raise Failure("r.0.0.0.0")
+    return {"x2": state["x2"]}
 
 
-def r_0_0_0_1_node(state: dict, runtime: Runtime):
-    runtime.store.put(("shared",), "a", {"value": state["text"]})
-    return {}
+def r_0_0_0_1_0_node(state: dict, runtime: Runtime):
+    time.sleep(wait("r.0.0.0.1.0", state))
+    return {"result": str(state["x2"])}
 
 
-def r_0_0_1_0_node(state: dict, runtime: Runtime):
-    script = REPLIES["r.0.0.1.0"][seen.get("r.0.0.1.0", 0) % len(REPLIES["r.0.0.1.0"])]
-    model = Streaming(turns=script["turns"], answer=script["answer"], returns={'t0': 'bool', 't1': 'int'})
-    agent = agent_graph(model, [StructuredTool.from_function(r_0_0_1_0_t0, name="t0"), StructuredTool.from_function(r_0_0_1_0_t1, name="t1")], interceptor("forward", {'t0': 'bool', 't1': 'int'}), None)
-    prompt = HumanMessage(json.dumps({"flag": state["flag"], "text": state["text"]}, ensure_ascii=False, sort_keys=True))
+def r_0_0_0_1_1_node(state: dict, runtime: Runtime):
+    time.sleep(wait("r.0.0.0.1.1", state))
+    script = REPLIES["r.0.0.0.1.1"][seen.get("r.0.0.0.1.1", 0) % len(REPLIES["r.0.0.0.1.1"])]
+    model = Streaming(turns=script["turns"], answer=script["answer"], returns={'t0': 'int', 't1': 'int'})
+    agent = agent_graph(model, [StructuredTool.from_function(r_0_0_0_1_1_t0, name="t0"), StructuredTool.from_function(r_0_0_0_1_1_t1, name="t1")], interceptor("forward", {'t0': 'int', 't1': 'int'}), None)
+    prompt = HumanMessage(json.dumps({"result": state["result"], "text": state["text"]}, ensure_ascii=False, sort_keys=True))
     result = agent.invoke({"messages": [prompt]})
-    seen["r.0.0.1.0"] = seen.get("r.0.0.1.0", 0) + 1
+    seen["r.0.0.0.1.1"] = seen.get("r.0.0.0.1.1", 0) + 1
     answer = result["messages"][-1].content  # Text, or the text blocks of a streamed answer.
     return {"text2": answer if isinstance(answer, str) else "".join(block["text"] for block in answer)}
 
 
-def r_0_0_1_retried(state: dict):
-    successor = {**state, **{}}
-    return Command(update={key: successor[key] for key in ("text2", )}, goto="r_0_return", graph=Command.PARENT)
+def r_0_0_1_0_0_node(state: dict, runtime: Runtime):
+    time.sleep(wait("r.0.0.1.0.0", state))
+    script = REPLIES["r.0.0.1.0.0"][seen.get("r.0.0.1.0.0", 0) % len(REPLIES["r.0.0.1.0.0"])]
+    model = Streaming(turns=script["turns"], answer=script["answer"], returns={'t0': 'str', 't1': 'str'})
+    agent = agent_graph(model, [StructuredTool.from_function(r_0_0_1_0_0_t0, name="t0"), StructuredTool.from_function(r_0_0_1_0_0_t1, name="t1")], interceptor("zero", {'t0': 'str', 't1': 'str'}), None)
+    prompt = HumanMessage(json.dumps({"result": state["result"], "text2": state["text2"]}, ensure_ascii=False, sort_keys=True))
+    result = agent.invoke({"messages": [prompt]})
+    seen["r.0.0.1.0.0"] = seen.get("r.0.0.1.0.0", 0) + 1
+    answer = result["messages"][-1].content  # Text, or the text blocks of a streamed answer.
+    return {"text2": answer if isinstance(answer, str) else "".join(block["text"] for block in answer)}
 
 
-def r_0_return(state: dict):
+def r_0_0_1_0_retried(state: dict):
     return {}
 
 
-def r_1_0_0_0_node(state: dict, runtime: Runtime):
-    if reply("r.1.0.0.0"):
-        raise Failure("r.1.0.0.0")
-    successor = {**state, **{"x2": state["x2"]}}
-    return Command(update={key: successor[key] for key in ("x2", )}, goto="r_1_0_0_return", graph=Command.PARENT)
+def r_0_0_1_1_node(state: dict, runtime: Runtime):
+    time.sleep(wait("r.0.0.1.1", state))
+    return {"flag2": interrupt({"request": "r.0.0.1.1"})}
 
 
-def r_1_0_0_return(state: dict):
+def r_0_1_node(state: dict, runtime: Runtime):
+    time.sleep(wait("r.0.1", state))
+    script = REPLIES["r.0.1"][seen.get("r.0.1", 0) % len(REPLIES["r.0.1"])]
+    model = Streaming(turns=script["turns"], answer=script["answer"], returns={'t0': 'int', 't1': 'int'})
+    agent = agent_graph(model, [StructuredTool.from_function(r_0_1_t0, name="t0"), StructuredTool.from_function(r_0_1_t1, name="t1")], interceptor("forward", {'t0': 'int', 't1': 'int'}), None)
+    prompt = HumanMessage(json.dumps({"flag": state["flag"], "flag2": state["flag2"]}, ensure_ascii=False, sort_keys=True))
+    result = agent.invoke({"messages": [prompt]})
+    seen["r.0.1"] = seen.get("r.0.1", 0) + 1
+    answer = result["messages"][-1].content  # Text, or the text blocks of a streamed answer.
+    return {"result": answer if isinstance(answer, str) else "".join(block["text"] for block in answer)}
+
+
+def r_retried(state: dict):
     return {}
 
 
-def r_1_0_retried(state: dict):
-    successor = {**state, **{}}
-    return Command(update={key: successor[key] for key in ("x2", )}, goto="r_1_return", graph=Command.PARENT)
-
-
-def r_1_return(state: dict):
-    return {}
-
-
-def compile_r_0_0():
-    builder = StateGraph(State, output_schema=Output_r_0_0)
+def compile_r_0():
+    builder = StateGraph(State, output_schema=Output_r_0)
     builder.add_node("r_0_0_0_0_node", r_0_0_0_0_node)
-    builder.add_node("r_0_0_0_1_node", r_0_0_0_1_node)
-    builder.add_edge("r_0_0_0_0_node", "r_0_0_0_1_node")
-    builder.add_node("r_0_0_1_node", r_0_0_1_0_node, retry_policy=RetryPolicy(max_attempts=3, initial_interval=0, jitter=False, retry_on=Failure))
-    builder.add_edge("r_0_0_1_node", "r_0_0_1_retried")
-    builder.add_node("r_0_0_1_retried", r_0_0_1_retried)
-    builder.add_edge("r_0_0_0_1_node", "r_0_0_1_node")
+    builder.add_node("r_0_0_0_1_0_node", r_0_0_0_1_0_node)
+    builder.add_node("r_0_0_0_1_1_node", r_0_0_0_1_1_node)
+    builder.add_edge("r_0_0_0_1_0_node", "r_0_0_0_1_1_node")
+    builder.add_edge("r_0_0_0_0_node", "r_0_0_0_1_0_node")
+    builder.add_node("r_0_0_1_0_node", r_0_0_1_0_0_node, retry_policy=RetryPolicy(max_attempts=2, initial_interval=0, jitter=False, retry_on=Failure))
+    builder.add_edge("r_0_0_1_0_node", "r_0_0_1_0_retried")
+    builder.add_node("r_0_0_1_0_retried", r_0_0_1_0_retried, defer=True)
+    builder.add_node("r_0_0_1_1_node", r_0_0_1_1_node)
+    builder.add_edge("r_0_0_1_0_retried", "r_0_0_1_1_node")
+    builder.add_edge("r_0_0_0_1_1_node", "r_0_0_1_0_node")
+    builder.add_node("r_0_1_node", r_0_1_node)
+    builder.add_edge("r_0_0_1_1_node", "r_0_1_node")
     builder.add_edge(START, "r_0_0_0_0_node")
-    builder.add_edge("r_0_0_1_retried", END)
-    graph = builder.compile(store=store, checkpointer=True)
-    graph.step_timeout = 3600
-    return graph
-
-
-def compile_r_1_0_0_0():
-    builder = StateGraph(State, output_schema=Output_r_1_0_0_0)
-    builder.add_node("r_1_0_0_0_node", r_1_0_0_0_node)
-    builder.add_edge(START, "r_1_0_0_0_node")
-    builder.add_edge("r_1_0_0_0_node", END)
-    graph = builder.compile(store=store, checkpointer=True)
-    graph.step_timeout = 3600
-    return graph
-
-
-def compile_r_1_0_0():
-    builder = StateGraph(State, output_schema=Output_r_1_0_0)
-    builder.add_node("r_1_0_0_node", graph_r_1_0_0_0)
-    builder.add_edge("r_1_0_0_node", "r_1_0_0_return")
-    builder.add_node("r_1_0_0_return", r_1_0_0_return)
-    builder.add_edge(START, "r_1_0_0_node")
-    builder.add_edge("r_1_0_0_return", END)
-    graph = builder.compile(store=store, checkpointer=True)
-    graph.step_timeout = 3600
-    return graph
-
-
-def compile_r_1_0():
-    builder = StateGraph(State, output_schema=Output_r_1_0)
-    builder.add_node("r_1_0_node", graph_r_1_0_0, retry_policy=RetryPolicy(max_attempts=3, initial_interval=0, jitter=False, retry_on=Failure))
-    builder.add_edge("r_1_0_node", "r_1_0_retried")
-    builder.add_node("r_1_0_retried", r_1_0_retried)
-    builder.add_edge(START, "r_1_0_node")
-    builder.add_edge("r_1_0_retried", END)
-    graph = builder.compile(store=store, checkpointer=True)
+    builder.add_edge("r_0_1_node", END)
+    graph = builder.compile()
     graph.step_timeout = 3600
     return graph
 
 
 def compile_r(checkpointer=None):
     builder = StateGraph(State, output_schema=Output_r)
-    builder.add_node("r_0_node", graph_r_0_0)
-    builder.add_edge("r_0_node", "r_0_return")
-    builder.add_node("r_0_return", r_0_return)
-    builder.add_node("r_1_node", graph_r_1_0)
-    builder.add_edge("r_1_node", "r_1_return")
-    builder.add_node("r_1_return", r_1_return)
-    builder.add_edge("r_0_return", "r_1_node")
-    builder.add_edge(START, "r_0_node")
-    builder.add_edge("r_1_return", END)
-    graph = builder.compile(store=store, checkpointer=checkpointer)
+    builder.add_node("r_node", graph_r_0, retry_policy=RetryPolicy(max_attempts=2, initial_interval=0, jitter=False, retry_on=Failure))
+    builder.add_edge("r_node", "r_retried")
+    builder.add_node("r_retried", r_retried, defer=True)
+    builder.add_edge(START, "r_node")
+    builder.add_edge("r_retried", END)
+    graph = builder.compile(checkpointer=checkpointer)
     graph.step_timeout = 3600
     return graph
 
 
 def build():
     """The application, as it is built at the start and again after a restart."""
-    global graph_r_0_0, graph_r_1_0_0_0, graph_r_1_0_0, graph_r_1_0
-    graph_r_0_0 = compile_r_0_0()
-    graph_r_1_0_0_0 = compile_r_1_0_0_0()
-    graph_r_1_0_0 = compile_r_1_0_0()
-    graph_r_1_0 = compile_r_1_0()
+    global graph_r_0
+    graph_r_0 = compile_r_0()
     application = compile_r(checkpointer=saver)
     application.step_timeout = 3600
     return application
@@ -311,7 +313,7 @@ def build():
 
 def config(index, checkpoint=None):
     thread = {"thread_id": str(index), **({"checkpoint_id": checkpoint} if checkpoint else {})}
-    return {"recursion_limit": 208, "max_concurrency": 4, "configurable": thread}
+    return {"recursion_limit": 224, "max_concurrency": 4, "configurable": thread}
 
 
 def snapshot(index):
@@ -322,7 +324,9 @@ def snapshot(index):
 def run(payload, index):
     """One invocation: a state, with the pauses it stopped at."""
     checkpoint = None
-    events = application.stream_events(payload, config(index, checkpoint), durability="exit", interrupt_after="*", output_keys=application.output_channels, version="v3")
+    if isinstance(payload, Command):
+        checkpoint = snapshot(index).config["configurable"].get("checkpoint_id")
+    events = application.stream_events(payload, config(index, checkpoint), durability="sync", interrupt_after="*", output_keys=application.output_channels, version="v3")
     return paused(events.output, events.interrupts)
 
 
@@ -339,7 +343,7 @@ def attempt(payload, index):
         application = build()
 
 
-CALLS = [{'flag': True, 'flag2': True, 'text': '☃', 'text2': 'hello', 'x': 9223372036854775807, 'x2': -1}, {'flag': True, 'flag2': True, 'text': '☃', 'text2': 'hello', 'x': 9223372036854775807, 'x2': -1}, {'flag': True, 'flag2': True, 'text': '☃', 'text2': 'hello', 'x': 9223372036854775807, 'x2': -1}]
+CALLS = [{'flag': False, 'text': '\\', 'x': 28, 'x2': 2147483647}]
 RESUMES = 0  # How often a failed call is resumed.
 RESUMABLE = []  # The failures that a call is resumed from.
 
@@ -368,10 +372,8 @@ for index, call in enumerate(CALLS):
         break
     observed["outputs"].append(result)
 observed["replies"] = dict(sorted(seen.items()))
-ADDRESSES = [('shared', 'a')]
-observed["heap"] = [[list(address), item.value["value"]] for address in ADDRESSES
-                    if (item := store.get(address[:-1], address[-1])) is not None]
-EXPECTED = {'outputs': [{'flag': True, 'flag2': True, 'text': '☃', 'text2': '[3, 3, true]', 'x': 9223372036854775807, 'x2': -1}, {'flag': True, 'flag2': True, 'text': '☃', 'text2': '[3, 3, true]', 'x': 9223372036854775807, 'x2': -1}, {'flag': True, 'flag2': True, 'text': '☃', 'text2': '[3, 3, true]', 'x': 9223372036854775807, 'x2': -1}], 'failure': None, 'replies': {'r.0.0.1.0': 3, 'r.1.0.0.0': 5}, 'heap': [[['shared', 'a'], '☃']]}
+observed["heap"] = []
+EXPECTED = {'outputs': [{'flag': False, 'text': '\\', 'x': 28, 'x2': 2147483647, 'result': '[false, 2147483647]', 'text2': '["2147483647", "", ""]', 'flag2': 2147483647}], 'failure': None, 'replies': {'r.0.0.0.0': 2, 'r.0.0.0.1.1': 1, 'r.0.0.1.0.0': 1, 'r.0.0.1.1': 1, 'r.0.1': 1}, 'heap': []}
 print("observed:", json.dumps(observed, default=repr))
 print("expected:", json.dumps(EXPECTED))
 assert json.dumps(observed, sort_keys=True, default=repr) == json.dumps(EXPECTED, sort_keys=True), "the run differs from the expected one"

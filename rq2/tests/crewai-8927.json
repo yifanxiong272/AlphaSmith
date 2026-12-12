@@ -3,42 +3,231 @@
     "inputs": {
       "calls": [
         {
+          "flag": true,
+          "flag2": false,
+          "flag3": false,
+          "text": "\r\n",
+          "x": 2147483647,
+          "x2": 0
+        },
+        {
           "flag": false,
           "flag2": false,
-          "x": 0
+          "flag3": true,
+          "text": " ",
+          "x": 70,
+          "x2": -97
+        },
+        {
+          "flag": false,
+          "flag2": false,
+          "flag3": true,
+          "text": " ",
+          "x": 70,
+          "x2": -97
         }
       ],
       "config": {
         "crewai.api": "async",
-        "crewai.cache": false,
+        "crewai.cache": true,
         "crewai.checkpoint_events": "finished",
         "crewai.checkpoint_provider": "json",
-        "crewai.feedback": "ask",
+        "crewai.feedback": "pause",
         "crewai.max_checkpoints": null,
-        "crewai.methods": "sync",
-        "crewai.persist": true,
-        "crewai.persist_scope": "class",
-        "crewai.persistence": "sqlite",
+        "crewai.methods": "async",
+        "crewai.persist": false,
+        "crewai.persist_scope": "methods",
+        "crewai.persistence": "memory",
         "crewai.restore": "fork",
-        "crewai.schedule": "as-is",
+        "crewai.schedule": "perturbed",
         "crewai.state": "model",
         "crewai.storage": "slow",
-        "crewai.stream": false,
-        "crewai.subgraph": "nested"
+        "crewai.stream": true,
+        "crewai.subgraph": "inline"
       },
       "replies": {
-        "r.0.0.0.0.0.0": [
+        "r.0.0.0": [
+          {
+            "answer": [],
+            "turns": []
+          },
           {
             "answer": [
+              {
+                "field": "flag3"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "field": "flag3"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.0.1.0.0.0.0": [
+          false,
+          true
+        ],
+        "r.0.1.0.0.0.1.0": [
+          {
+            "answer": [
+              {
+                "field": "flag2"
+              },
+              {
+                "call": "c1"
+              },
               {
                 "call": "c3"
               },
               {
-                "field": "flag2"
+                "call": "c0"
               },
               {
-                "field": "flag2"
+                "field": "text"
               },
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c4"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": 0
+                  },
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": -3
+                  },
+                  "id": "c4",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "field": "text"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {
+                    "p0": -2147483648
+                  },
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": 26
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "field": "text"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.0.1.0.0.0.1.1": [
+          {
+            "answer": [
+              {
+                "field": "x"
+              },
+              {
+                "field": "text"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
               {
                 "call": "c1"
               },
@@ -53,34 +242,89 @@
               [
                 {
                   "args": {
-                    "p0": -100
+                    "p0": "\\a\n\tbe\u0301\u0000\u001b[0mnull\u4e2d\u6587\u0000a\n\tb{\"a\": 1}\u001b[0m\u0000a\n\tb\u0000hello\"a b\u0000\ud83d\ude00e\u0301</s>\"\u2603a bhellohello hello\u0000 \u0000hello null \ud83d\ude00a bnull\u001b[0ma b\u200b\u0000\u4e2d\u6587\u2603a b\"\"\u2603 \u001b[0m\u001b[0m\u200ba\n\tb\"\\e\u0301\u2603\u4e2d\u6587\u0000\ud83d\ude00\u4e2d\u6587a\n\tb{x}\u001b[0mhello{\"a\": 1}{\"a\": 1}\u200ba b{\"a\": 1}null\"\r\nhello\u001b[0m\u001b[0me\u0301\u200b\u0000 null\u4e2d\u6587e\u0301\u001b[0m\"a\n\tb\u2603\\\\{x}a\n\tb\u2603{\"a\": 1}\r\n{\"a\": 1}\u0000nullhello \u0000{\"a\": 1}\u200ba b\ud83d\ude00a b{\"a\": 1}{\"a\": 1}\u001b[0m\u001b[0m\\nulla b\u4e2d\u6587a b\u2603\u001b[0m{x}\u001b[0m{x}e\u0301a\n\tb\u200b{x}{x}hello\r\n \u001b[0m\u001b[0m\u001b[0m{\"a\": 1}{x}e\u0301 hello\ud83d\ude00a ba b\u200be\u0301 nulla\n\tbnulle\u0301\u001b[0m\ud83d\ude00\ud83d\ude00\u0000a b\r\n\r\nhello\u4e2d\u6587\u2603a\n\tb\u0000\"null\u2603</s>  \"e\u0301a\n\tb\u200ba b \u2603 \u0000\u001b[0m\u001b[0m{\"a\": 1}{x}</s>e\u0301a\n\tba bnullnull \u2603hello{\"a\": 1}\u0000\u0000e\u0301\u4e2d\u6587{\"a\": 1}\"{\"a\": 1}e\u0301a b\r\n a b\r\n\u4e2d\u6587hellonullhellohello{\"a\": 1} a\n\tb\ud83d\ude00\u001b[0m{\"a\": 1}\ud83d\ude00\u0000\u0000\u001b[0m\r\na ba ba\n\tb\u4e2d\u6587\u001b[0m\u001b[0mhellonull\ud83d\ude00a\n\tb null</s>null\u001b[0m{x}\u0000</s>\u0000a ba b</s></s>\u200b</s>a bhelloe\u0301a b\u2603a bhelloa\n\tb\u0000a\n\tb\u0000\u001b[0m\u2603null \u2603\u0000</s>\r\nhello\r\n\ud83d\ude00\u001b[0ma\n\tb\u001b[0mhello \ud83d\ude00helloa ba\n\tb\u200b</s>\u200b\u0000\u001b[0ma\n\tba\n\tb e\u0301 null\"\u4e2d\u6587\ud83d\ude00 {\"a\": 1}\r\n\u001b[0m</s>null</s>\u2603e\u0301\u001b[0ma\n\tb\u4e2d\u6587</s>\u2603 \u4e2d\u6587helloa b</s>\u4e2d\u6587\u0000\\\"a\n\tb{x}{x}\"\u4e2d\u6587hello\\\u2603\u2603\r\n\u001b[0m\u200be\u0301{\"a\": 1}{\"a\": 1}\u0000\u001b[0m\u0000a\n\tb\u0000\u001b[0m{\"a\": 1}hello{\"a\": 1}\u001b[0m \ud83d\ude00\u200b\ud83d\ude00\u001b[0m\u001b[0m\u4e2d\u6587e\u0301\u200b\u4e2d\u6587null{\"a\": 1}a\n\tb{\"a\": 1} null\u200b e\u0301 e\u0301a\n\tb\u200ba\n\tb{x}\u001b[0m\r\n\ud83d\ude00{x}\u4e2d\u6587{x}\u200b\u2603\r\n\u2603{\"a\": 1}hello \u200b\"hello{x}hello\"\"null\ud83d\ude00\\\u2603null</s>e\u0301\"{x}\r\n\u4e2d\u6587\u001b[0mnulla\n\tbnull\u2603\r\nhello\u001b[0m\"a ba\n\tb\u200b\ud83d\ude00\u4e2d\u6587e\u0301\ud83d\ude00a be\u0301a\n\tb{\"a\": 1} a\n\tb\u4e2d\u6587a\n\tb\ud83d\ude00</s>\r\n\u001b[0ma\n\tb\u0000\u0000\ud83d\ude00</s>hello\r\n\u001b[0m\ud83d\ude00e\u0301helloa be\u0301{\"a\": 1}\r\n\"\u0000\u0000\u2603a\n\tb\u4e2d\u6587\u0000{x}</s>\u001b[0m\r\n\u0000</s> a b\ud83d\ude00\r\n\u0000null\r\n\u0000e\u0301{\"a\": 1}a\n\tb</s>\u2603\u200b\u4e2d\u6587 </s>e\u0301\u0000 \u4e2d\u6587e\u0301\u001b[0m "
                   },
                   "id": "c0",
-                  "name": "t0"
-                }
-              ],
-              [
+                  "name": "t1"
+                },
                 {
                   "args": {},
                   "id": "c1",
-                  "name": "t1"
+                  "name": "t0"
                 },
                 {
                   "args": {},
                   "id": "c2",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [
+              {
+                "call": "c2"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "field": "text"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c4"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {
+                    "p0": "{x}"
+                  },
+                  "id": "c1",
                   "name": "t1"
                 },
                 {
-                  "args": {},
+                  "args": {
+                    "p0": "\r\n"
+                  },
+                  "id": "c2",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {
+                    "p0": ""
+                  },
                   "id": "c3",
-                  "name": "t0"
+                  "name": "t1"
+                },
+                {
+                  "args": {
+                    "p0": ""
+                  },
+                  "id": "c4",
+                  "name": "t1"
                 }
               ]
             ]
           }
         ],
-        "r.0.0.1": [
-          true,
+        "r.1.1.1.0": [
+          false,
+          false,
           false
         ]
       },
@@ -94,6 +338,71 @@
               {
                 "children": [
                   {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "text",
+                        "interceptor": "zero",
+                        "prompt": [
+                          "flag3",
+                          "x"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  -1
+                                ],
+                                "op": "render"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  }
+                                ],
+                                "op": "length"
+                              },
+                              "defaults": {
+                                "p0": " hello\u2603{\"a\": 1}\u200b{\"a\": 1}\u001b[0m\r\n\u4e2d\u6587\"null\u200ba\n\tb\u4e2d\u6587\u0000{\"a\": 1}e\u0301\r\na\n\tb\r\n\ud83d\ude00\u4e2d\u6587\u2603a\n\tb\"\u0000\r\n{x}\\ e\u0301helloa\n\tb\u0000a\n\tb\"a\n\tb{x}a b helloa b\r\n{x}\u4e2d\u6587\u200bnullnullhello\"a b\r\n\u001b[0m\u0000\u4e2d\u6587a\n\tb\u200b{\"a\": 1}{\"a\": 1}e\u0301{x}{\"a\": 1}\ud83d\ude00\\ \r\n\u0000\"\u200b{x}\u2603\ud83d\ude00</s>\u4e2d\u6587{\"a\": 1} \u2603{\"a\": 1}{x}\u001b[0m\u001b[0m\u001b[0m\\"
+                              },
+                              "params": {
+                                "p0": "str"
+                              }
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "add",
+                    "params": {
+                      "delta": -1,
+                      "field": "x2"
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "recover",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
                     "children": [
                       {
                         "children": [
@@ -101,108 +410,221 @@
                             "children": [
                               {
                                 "children": [],
-                                "op": "model",
+                                "op": "flaky",
                                 "params": {
-                                  "agent": {
-                                    "dst": "label",
-                                    "interceptor": "zero",
-                                    "prompt": [
-                                      "flag2"
-                                    ],
-                                    "tools": [
-                                      {
-                                        "definition": {
-                                          "body": {
-                                            "args": [
-                                              {
-                                                "var": "p0"
-                                              },
-                                              {
-                                                "var": "p0"
-                                              }
-                                            ],
-                                            "op": "sub"
-                                          },
-                                          "defaults": {
-                                            "p0": 9223372036854775807
-                                          },
-                                          "params": {
-                                            "p0": "int"
-                                          }
-                                        },
-                                        "name": "t0"
-                                      },
-                                      {
-                                        "definition": {
-                                          "body": {
-                                            "args": [
-                                              "hello{\"a\": 1} \u0000\"e\u0301\\{\"a\": 1}\u001b[0m\\\u2603\u0000\u2603\u200ba b\u001b[0ma\n\tb\u200bhellohelloa b</s>a\n\tba\n\tba bhello\r\n\" \u001b[0m\u200ba b{\"a\": 1}\u0000\u0000{x}hellohello \u0000\ud83d\ude00\u001b[0m\u001b[0ma\n\tba\n\tba\n\tb\\\u0000a b\r\n\"\u4e2d\u6587hello\ud83d\ude00helloa be\u0301\u0000\\ {x}\\\u4e2d\u6587{\"a\": 1}",
-                                              "a\n\tb"
-                                            ],
-                                            "op": "concat"
-                                          },
-                                          "defaults": {},
-                                          "params": {}
-                                        },
-                                        "name": "t1"
-                                      }
-                                    ]
-                                  }
+                                  "field": "x2"
                                 },
-                                "uid": "r.0.0.0.0.0.0"
+                                "uid": "r.0.1.0.0.0.0"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "children": [],
+                                    "op": "model",
+                                    "params": {
+                                      "agent": {
+                                        "dst": "text",
+                                        "interceptor": "shift_int",
+                                        "prompt": [
+                                          "flag2",
+                                          "text"
+                                        ],
+                                        "tools": [
+                                          {
+                                            "definition": {
+                                              "body": {
+                                                "args": [
+                                                  69
+                                                ],
+                                                "op": "guard"
+                                              },
+                                              "defaults": {},
+                                              "params": {}
+                                            },
+                                            "name": "t0"
+                                          },
+                                          {
+                                            "definition": {
+                                              "body": {
+                                                "args": [
+                                                  {
+                                                    "var": "p0"
+                                                  }
+                                                ],
+                                                "op": "render"
+                                              },
+                                              "defaults": {},
+                                              "params": {
+                                                "p0": "int"
+                                              }
+                                            },
+                                            "name": "t1"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "uid": "r.0.1.0.0.0.1.0"
+                                  },
+                                  {
+                                    "children": [],
+                                    "op": "model",
+                                    "params": {
+                                      "agent": {
+                                        "dst": "text",
+                                        "interceptor": "zero",
+                                        "prompt": [
+                                          "text",
+                                          "x"
+                                        ],
+                                        "tools": [
+                                          {
+                                            "definition": {
+                                              "body": {
+                                                "args": [
+                                                  -31,
+                                                  1
+                                                ],
+                                                "op": "add"
+                                              },
+                                              "defaults": {},
+                                              "params": {}
+                                            },
+                                            "name": "t0"
+                                          },
+                                          {
+                                            "definition": {
+                                              "body": {
+                                                "args": [
+                                                  {
+                                                    "var": "p0"
+                                                  },
+                                                  "\ud83d\ude00"
+                                                ],
+                                                "op": "concat"
+                                              },
+                                              "defaults": {},
+                                              "params": {
+                                                "p0": "str"
+                                              }
+                                            },
+                                            "name": "t1"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "uid": "r.0.1.0.0.0.1.1"
+                                  }
+                                ],
+                                "op": "sequence",
+                                "params": {},
+                                "uid": "r.0.1.0.0.0.1"
                               }
                             ],
-                            "op": "repeat",
-                            "params": {
-                              "count": 3
-                            },
-                            "uid": "r.0.0.0.0.0"
+                            "op": "sequence",
+                            "params": {},
+                            "uid": "r.0.1.0.0.0"
                           }
                         ],
                         "op": "repeat",
                         "params": {
-                          "count": 1
+                          "count": 2
                         },
-                        "uid": "r.0.0.0.0"
+                        "uid": "r.0.1.0.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 3
+                    },
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 3
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "op": "put",
+                "params": {
+                  "key": "b",
+                  "namespace": "shared",
+                  "src": "flag3"
+                },
+                "uid": "r.1.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "length",
+                        "params": {
+                          "dst": "x2",
+                          "src": "text"
+                        },
+                        "uid": "r.1.1.0.0"
                       }
                     ],
                     "op": "repeat",
                     "params": {
                       "count": 2
                     },
-                    "uid": "r.0.0.0"
+                    "uid": "r.1.1.0"
                   },
                   {
-                    "children": [],
-                    "op": "flaky",
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "flaky",
+                        "params": {
+                          "field": "x2"
+                        },
+                        "uid": "r.1.1.1.0"
+                      }
+                    ],
+                    "op": "repeat",
                     "params": {
-                      "field": "x"
+                      "count": 3
                     },
-                    "uid": "r.0.0.1"
+                    "uid": "r.1.1.1"
                   }
                 ],
-                "op": "sequence",
-                "params": {},
-                "uid": "r.0.0"
+                "op": "choice",
+                "params": {
+                  "predicate": "flag"
+                },
+                "uid": "r.1.1"
               }
             ],
-            "op": "repeat",
+            "op": "choice",
             "params": {
-              "count": 3
+              "predicate": "flag2"
             },
-            "uid": "r.0"
+            "uid": "r.1"
           }
         ],
-        "op": "repeat",
-        "params": {
-          "count": 3
-        },
+        "op": "sequence",
+        "params": {},
         "uid": "r"
       },
       "schema": {
         "flag": "bool",
         "flag2": "bool",
-        "x": "int"
+        "flag3": "bool",
+        "text": "str",
+        "x": "int",
+        "x2": "int"
       }
     }
   },
@@ -212,30 +634,43 @@
   ],
   "contract": {
     "inputs": {
+      "flag": "bool",
       "flag2": "bool",
-      "x": "int"
+      "flag3": "bool",
+      "text": "str",
+      "x": "int",
+      "x2": "int"
     },
     "memory": {
       "reads": [],
-      "writes": []
+      "writes": [
+        {
+          "address": [
+            "shared",
+            "b"
+          ],
+          "type": "bool"
+        }
+      ]
     },
     "outputs": {
-      "label": "str",
-      "x": "int"
+      "text": "str",
+      "x2": "int"
     },
     "raises": [
-      "r.0.0.1:user"
+      "r.0.1.0.0.0.0:user",
+      "r.1.1.1.0:user"
     ]
   },
-  "contract_violations": [
-    "crewai"
-  ],
+  "contract_violations": [],
   "crashes": [],
   "final_schema": {
     "flag": "bool",
     "flag2": "bool",
-    "label": "str",
-    "x": "int"
+    "flag3": "bool",
+    "text": "str",
+    "x": "int",
+    "x2": "int"
   },
   "framework_differential": {},
   "hangs": [],
@@ -243,43 +678,71 @@
     "crewai": {
       "config": {
         "crewai.api": "async",
-        "crewai.cache": false,
+        "crewai.cache": true,
         "crewai.checkpoint_events": "finished",
         "crewai.checkpoint_provider": "json",
         "crewai.feedback": null,
         "crewai.max_checkpoints": null,
-        "crewai.methods": "sync",
-        "crewai.persist": true,
-        "crewai.persist_scope": "class",
-        "crewai.persistence": "sqlite",
+        "crewai.methods": "async",
+        "crewai.persist": false,
+        "crewai.persist_scope": null,
+        "crewai.persistence": null,
         "crewai.restore": "fork",
-        "crewai.schedule": "as-is",
+        "crewai.schedule": "perturbed",
         "crewai.state": "model",
-        "crewai.storage": "slow",
-        "crewai.stream": false,
+        "crewai.storage": null,
+        "crewai.stream": true,
         "crewai.subgraph": null
       },
       "earlier": [],
-      "effects": [],
+      "effects": [
+        "r.0.1.0.0.0.0:user"
+      ],
       "error": {
-        "exception": "agentsmith.contracts.SchemaViolation",
-        "frames": [],
-        "message": "a state is ill-typed"
+        "exception": "agentsmith.contracts.InjectedFailure",
+        "frames": [
+          [
+            "crewai/flow/runtime/__init__.py",
+            "_execute_method",
+            2980
+          ],
+          [
+            "agentsmith/backends/crewai/lowering.py",
+            "run",
+            207
+          ],
+          [
+            "agentsmith/backends/crewai/lowering.py",
+            "run",
+            270
+          ],
+          [
+            "agentsmith/backends/crewai/lowering.py",
+            "payload",
+            61
+          ]
+        ],
+        "message": "r.0.1.0.0.0.0:user"
       },
-      "failed_call": null,
+      "failed_call": 1,
       "heap": [],
       "outputs": [
         {
-          "flag": false,
+          "flag": true,
           "flag2": false,
-          "x": 0
+          "flag3": false,
+          "text": "[0, \"\", 0]",
+          "x": 2147483647,
+          "x2": 0
         }
       ],
       "replies": {
-        "r.0.0.0.0.0.0": 6,
-        "r.0.0.1": 1
+        "r.0.0.0": 5,
+        "r.0.1.0.0.0.0": 8,
+        "r.0.1.0.0.0.1.0": 4,
+        "r.0.1.0.0.0.1.1": 4
       },
-      "status": "schema_violation",
+      "status": "declared_failure",
       "waits": []
     }
   },
@@ -288,7 +751,7 @@
     "config": {},
     "earlier": [],
     "effects": [
-      "r.0.0.1:user"
+      "r.0.1.0.0.0.0:user"
     ],
     "error": {
       "exception": "agentsmith.contracts.InjectedFailure",
@@ -296,7 +759,7 @@
         [
           "agentsmith/backends/reference.py",
           "_sequence",
-          91
+          90
         ],
         [
           "agentsmith/backends/reference.py",
@@ -314,20 +777,22 @@
           62
         ]
       ],
-      "message": "r.0.0.1:user"
+      "message": "r.0.1.0.0.0.0:user"
     },
     "failed_call": 0,
     "heap": [],
     "outputs": [],
     "replies": {
-      "r.0.0.0.0.0.0": 18,
-      "r.0.0.1": 5
+      "r.0.0.0": 1,
+      "r.0.1.0.0.0.0": 6,
+      "r.0.1.0.0.0.1.0": 3,
+      "r.0.1.0.0.0.1.1": 3
     },
     "status": "declared_failure",
     "waits": []
   },
   "reference_differential": {
-    "crewai": "termination_mismatch"
+    "crewai": "failure_position_mismatch"
   },
   "verdict": "finding",
   "versions": {

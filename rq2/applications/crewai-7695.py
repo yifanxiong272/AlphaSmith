@@ -1,38 +1,30 @@
 # A test case of α-Smith on crewai 1.15.28: finding.
-# Observed: agentsmith.contracts.SchemaViolation: r.0.0: input schema mismatch
-# Expected: the workflow fails by design, as the last lines state.
+# Observed: the run ends as ok, and differs from the expected one below.
 
 import asyncio
-import hashlib
 import json
 import logging
 import os
 import shutil
-import sqlite3
 import tempfile
-from contextlib import closing
-from pathlib import Path
 
 for name in ("CREWAI_DISABLE_TELEMETRY", "CREWAI_DISABLE_VERSION_CHECK", "OTEL_SDK_DISABLED"):
     os.environ.setdefault(name, "true")
 os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
 os.environ.setdefault("CREWAI_STORAGE_DIR", tempfile.mkdtemp())
 
-from crewai import Agent, CheckpointConfig
+from crewai import Agent
 from crewai.events.event_bus import crewai_event_bus
 from crewai.events.event_listener import event_listener
-from crewai.flow.async_feedback.types import PendingFeedbackContext
-from crewai.flow.flow import Flow, listen, or_, router, start
-from crewai.flow.persistence import SQLiteFlowPersistence, persist
-from crewai.flow.persistence.base import FlowPersistence
+from crewai.flow.flow import Flow, and_, listen, or_, router, start
+from crewai.flow.flow_config import flow_config
+from crewai.flow.persistence import SQLiteFlowPersistence
 from crewai.hooks import register_after_tool_call_hook, register_before_tool_call_hook
 from crewai.llms.base_llm import BaseLLM
-from crewai.state import SqliteProvider
 from crewai.tools import tool
-from pydantic import PrivateAttr
 
 
-REPLIES = {'r.0.1.0': [{'answer': [{'call': 'c0'}, {'call': 'c1'}, {'call': 'c3'}, {'call': 'c2'}], 'turns': [[{'args': {'p0': 9007199254740993}, 'id': 'c0', 'name': 't1'}, {'args': {'p0': -1}, 'id': 'c1', 'name': 't1'}], [{'args': {'p0': 9223372036854775807}, 'id': 'c2', 'name': 't0'}, {'args': {'p0': 3}, 'id': 'c3', 'name': 't0'}]]}, {'answer': [{'field': 'flag'}, {'field': 'flag'}, {'call': 'c0'}, {'call': 'c1'}], 'turns': [[{'args': {'p0': 2147483647}, 'id': 'c0', 'name': 't0'}, {'args': {'p0': -9007199254740993}, 'id': 'c1', 'name': 't1'}]]}]}  # What the environment answers each node, in order, cycling.
+REPLIES = {'r.0.0.1': [{'answer': [{'field': 'flag2'}], 'turns': []}, {'answer': [{'call': 'c0'}, {'call': 'c1'}, {'field': 'x2'}, {'field': 'flag2'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't0'}, {'args': {'p0': 63}, 'id': 'c1', 'name': 't0'}]]}], 'r.0.1': [{'answer': [{'field': 'result'}, {'field': 'result'}, {'call': 'c0'}], 'turns': [[{'args': {}, 'id': 'c0', 'name': 't1'}]]}, {'answer': [{'field': 'flag2'}], 'turns': []}], 'r.1.0.0.0.0': [38, 0], 'r.1.0.0.1.0': [False], 'r.1.0.0.1.1': [-2], 'r.1.0.1.0': [True, True], 'r.1.0.1.1': [False, False], 'r.1.1.1': [True, True, True]}  # What the environment answers each node, in order, cycling.
 
 
 seen: dict = {}  # The replies each node consumed.
@@ -42,26 +34,18 @@ class Failure(Exception):
     """A failure that the workflow raises by design, named after the node that raises it."""
 
 
+def reply(uid):
+    """A node's next reply: its k-th interaction with the environment gets its k-th reply."""
+    seen[uid] = seen.get(uid, 0) + 1
+    return REPLIES[uid][(seen[uid] - 1) % len(REPLIES[uid])]
+
+
 class ToolFailure(Exception):
     """A tool that fails on its arguments; the agent loop answers it to the model as an error result."""
 
 
 def failed():
     raise ToolFailure()
-
-
-SEED = '6ae6ea2e1b3b8720'  # Fixes the waits of this application's schedule.
-
-
-RUNS: dict = {}  # How often a node ran on a state.
-
-
-def wait(uid, state):
-    """A short wait before a node runs, so that tasks interleave differently: fixed by the node, its state and how
-    often it ran on that state."""
-    key = f"{SEED}:{uid}:{json.dumps(state, sort_keys=True)}"
-    RUNS[key] = RUNS.get(key, 0) + 1
-    return (0.0, 0.0, 0.001, 0.003, 0.01)[hashlib.sha256(f"{key}:{RUNS[key]}".encode()).digest()[0] % 5]
 
 
 def fields(flow):
@@ -87,6 +71,24 @@ def blocking(method):
         return asyncio.run(method(self, received))
     run.__name__ = run.__qualname__ = method.__name__
     return run
+
+
+async def nested(flow, state, threaded=False):
+    """A nested flow's final state from a state: awaited, or from a plain method kicked off on a thread."""
+    instance, inputs = flow(), {"f_" + name: value for name, value in state.items()}
+    if threaded:
+        await asyncio.to_thread(instance.kickoff, inputs=inputs)
+    else:
+        await instance.kickoff_async(inputs=inputs)
+    return fields(instance)
+
+
+class Asking:
+    """The application's input provider for `Flow.ask`, which answers at once with the next reply of the node that
+    the question names."""
+
+    def request_input(self, message, flow, metadata=None):
+        return str(reply(message))
 
 
 INTERCEPTORS: dict = {}  # An agent's role -> its interceptor and its tools, while the agent runs.
@@ -158,177 +160,218 @@ async def agent_run(role, script, prompt, tools, mode, cache=True):
         INTERCEPTORS.pop(role, None)
 
 
-class MemoryFlowPersistence(FlowPersistence):
-    """A flow persistence of the application's own, in memory, as CrewAI's interface for one documents. What it
-    saves goes through JSON, as on disk."""
-
-    _states: dict = PrivateAttr(default_factory=dict)
-    _pending: dict = PrivateAttr(default_factory=dict)
-
-    def init_db(self) -> None:
-        pass
-
-    def save_state(self, flow_uuid, method_name, state_data) -> None:
-        self._states.setdefault(flow_uuid, []).append(json.dumps(SQLiteFlowPersistence._to_state_dict(state_data)))
-
-    def load_state(self, flow_uuid):
-        saved = self._states.get(flow_uuid)
-        return json.loads(saved[-1]) if saved else None
-
-    def save_pending_feedback(self, flow_uuid, context, state_data) -> None:
-        state = json.dumps(SQLiteFlowPersistence._to_state_dict(state_data))
-        self._states.setdefault(flow_uuid, []).append(state)
-        self._pending[flow_uuid] = (state, json.dumps(context.to_dict()))
-
-    def load_pending_feedback(self, flow_uuid):
-        if flow_uuid not in self._pending:
-            return None
-        state, context = self._pending[flow_uuid]
-        return json.loads(state), PendingFeedbackContext.from_dict(json.loads(context))
-
-    def clear_pending_feedback(self, flow_uuid) -> None:
-        self._pending.pop(flow_uuid, None)
-
-
-def newest(checkpoint, saved):
-    """The newest checkpoint of a call, as CrewAI orders them when it prunes old ones: the last file that a JSON
-    provider wrote, or the last row of a SQLite provider's database."""
-    if isinstance(checkpoint.provider, SqliteProvider):
-        try:
-            with closing(sqlite3.connect(checkpoint.location)) as connection:
-                row = connection.execute("SELECT id FROM checkpoints ORDER BY rowid DESC LIMIT 1").fetchone()
-        except sqlite3.OperationalError:  # No checkpoint was written: the table does not exist.
-            return None
-        return f"{checkpoint.location}#{row[0]}" if row else None
-    latest = max(saved.rglob("*.json"), default=None, key=lambda path: path.stat().st_mtime_ns)
-    return str(latest) if latest else None
-
-
 event_listener.formatter.console.quiet = True  # CrewAI prints a panel for every flow event,
 logging.getLogger("crewai").setLevel(logging.CRITICAL)  # and logs every failed listener as an error.
 DIRECTORY = tempfile.mkdtemp()
-persistence = MemoryFlowPersistence(persistence_type="MemoryFlowPersistence")
+persistence = SQLiteFlowPersistence(os.path.join(DIRECTORY, "flows.db"))
 register_before_tool_call_hook(intercept_arguments)
 register_after_tool_call_hook(intercept_result)
+flow_config.input_provider = Asking()
 
 
 @tool("t0")
-def r_0_1_0_t0(*, p0: int) -> int:
+def r_0_0_1_t0(*, p0: int=-9223372036854775808) -> int:
     """Generated deterministic tool."""
-    return -92 + p0
+    return p0 + p0
 
 
 @tool("t1")
-def r_0_1_0_t1(*, p0: int=9223372036854775807) -> int:
+def r_0_0_1_t1(*, p0: str='a\n\tb', p1: str='a b') -> bool:
     """Generated deterministic tool."""
-    return p0 + -2
+    return p0 == p1
+
+
+@tool("t0")
+def r_0_1_t0(*, p0: str='{x}{"a": 1}hello {"a": 1}hellohello\r\né\x00</s>{"a": 1}a\n\tb\r\na bhello\u200ba\n\tb \u200b \r\n😀\u200b\r\n{"a": 1} a\n\tbé\x00</s> \x00\\\x1b[0mhelloa b</s>\x1b[0mnullénullhelloéa b\r\n\x00中文\x00a b null\x1b[0m{"a": 1}\u200b</s>é\u200b\u200b{"a": 1}null\x00😀\u200b\x00 😀"null中文hello😀☃nullé\x00éa\n\tbé" {x}a\n\tbé\\a b\x00a b\u200b\x1b[0mnulla b\\helloa\n\tb\u200bnullhello{x}hello\x1b[0m\x00é😀é\x1b[0m\r\n\r\nénullé{"a": 1}a b a\n\tb中文\r\né \u200bnulla\n\tb{x}hellonullnull☃\x1b[0mnullhello\x00a b\\😀\x00😀\\\x00中文a b{x}a\n\tb </s>\u200bhello\r\nnulla b😀☃中文\x00\u200ba ba\n\tba\n\tb☃\u200b hello{"a": 1}a b\x00{x}{"a": 1}{x}"a bénull"</s>😀 \x00</s>\x1b[0m中文a b☃\r\n\r\na b\u200bhelloa b\x00éa b</s>\x00😀\x1b[0m\r\néa b é\x1b[0mhello\x00\x1b[0m\x00☃éé\x1b[0m{x}{x}\\\u200b\\\r\n{"a": 1}hello\x1b[0m\x00"\x1b[0m中文\r\n{"a": 1}\u200b\\ 中文\u200b \u200bnull\x00\x00{x}a\n\tb\x00☃éa b中文hello\x1b[0m\r\na\n\tb\r\n{"a": 1}null☃\\\u200bé\r\na b"a\n\tbhello\\a b\x1b[0m\u200b😀😀{"a": 1}a\n\tb\u200bnull</s></s>a ba\n\tb\r\na\n\tb\x1b[0m{x}\r\n\x1b[0m{x}😀\\{x}\\\x00\u200b\x1b[0m\\ 中文😀a bhello{x}{"a": 1}☃nulla\n\tb☃hello</s>{x}☃ 中文hello\x00\x00hello{"a": 1}\r\na b\\{"a": 1}中文a\n\tb\\{"a": 1}</s>"a b{"a": 1}{"a": 1}"é{x}') -> bool:
+    """Generated deterministic tool."""
+    return p0 == p0
+
+
+@tool("t1")
+def r_0_1_t1() -> int:
+    """Generated deterministic tool."""
+    return 3 + 9007199254740993
+
+
+class Flow_r_1_0_0_0_0(Flow):
+    max_method_calls: int = 100
+
+    @start()
+    @blocking
+    async def r_begin(self, received=None):
+        await asyncio.sleep(0)
+
+    @listen("r_begin")
+    @blocking
+    async def r_1_0_0_0_0_run(self, received=None):
+        state = fields(self)
+        answer = self.ask("r.1.0.0.0.0")
+        update(self, {"x2": int(answer)})
+
+
+class Flow_r_1_0_0_1_0(Flow):
+    max_method_calls: int = 100
+
+    @start()
+    @blocking
+    async def r_begin(self, received=None):
+        await asyncio.sleep(0)
+
+    @listen("r_begin")
+    @blocking
+    async def r_1_0_0_1_0_run(self, received=None):
+        state = fields(self)
+        if reply("r.1.0.0.1.0"):
+            raise Failure("r.1.0.0.1.0")
+        update(self, {"x3": state["x3"]})
+
+
+class Flow_r_1_0_1_0(Flow):
+    max_method_calls: int = 100
+
+    @start()
+    @blocking
+    async def r_begin(self, received=None):
+        await asyncio.sleep(0)
+
+    @listen("r_begin")
+    @blocking
+    async def r_1_0_1_0_run(self, received=None):
+        state = fields(self)
+        if reply("r.1.0.1.0"):
+            raise Failure("r.1.0.1.0")
+        update(self, {"x": state["x"]})
+
+
+class Flow_r_1_1_0(Flow):
+    max_method_calls: int = 100
+
+    @start()
+    @blocking
+    async def r_begin(self, received=None):
+        await asyncio.sleep(0)
+
+    @listen("r_begin")
+    @blocking
+    async def r_1_1_0_run(self, received=None):
+        state = fields(self)
+        update(self, {"x2": state["x2"] + -3})
 
 
 class ProgramFlow(Flow):
     max_method_calls: int = 100
 
     @start()
-    @persist(persistence)
     @blocking
     async def r_begin(self, received=None):
         await asyncio.sleep(0)
 
     @listen("r_begin")
-    @persist(persistence)
     @blocking
-    async def r_enter(self, received=None):
-        self.state["r_count"] = 0
-
-    @listen("r_body")
-    @persist(persistence)
-    @blocking
-    async def r_0_0_run(self, received=None):
+    async def r_0_0_0_run(self, received=None):
         state = fields(self)
-        await asyncio.sleep(wait("r.0.0", state))
-        if state["flag"]:
-            raise Failure("r.0.0")
-        update(self, {"x2": state["x2"]})
+        update(self, {"x3": 0})
 
-    @listen("r_0_0_run")
-    @persist(persistence)
+    @listen("r_begin")
     @blocking
-    async def r_0_1_enter(self, received=None):
-        self.state["r_0_1_count"] = 0
-
-    @listen("r_0_1_body")
-    @persist(persistence)
-    @blocking
-    async def r_0_1_0_run(self, received=None):
+    async def r_0_0_1_run(self, received=None):
         state = fields(self)
-        await asyncio.sleep(wait("r.0.1.0", state))
-        script = REPLIES["r.0.1.0"][seen.get("r.0.1.0", 0) % len(REPLIES["r.0.1.0"])]
-        prompt = json.dumps({"flag": state["flag"], "x": state["x"]}, ensure_ascii=False, sort_keys=True)
-        text = await agent_run("agent r.0.1.0", script, prompt, [r_0_1_0_t0, r_0_1_0_t1], "forward", cache=False)
-        seen["r.0.1.0"] = seen.get("r.0.1.0", 0) + 1
-        update(self, {"slot": text})
+        script = REPLIES["r.0.0.1"][seen.get("r.0.0.1", 0) % len(REPLIES["r.0.0.1"])]
+        prompt = json.dumps({"flag2": state["flag2"], "x2": state["x2"]}, ensure_ascii=False, sort_keys=True)
+        text = await agent_run("agent r.0.0.1", script, prompt, [r_0_0_1_t0, r_0_0_1_t1], "none")
+        seen["r.0.0.1"] = seen.get("r.0.0.1", 0) + 1
+        update(self, {"result": text})
 
-    @router(or_("r_0_1_enter", "r_0_1_0_run"))
-    @persist(persistence)
+    @listen(and_("r_0_0_0_run", "r_0_0_1_run"))
     @blocking
-    async def r_0_1_test(self, received=None):
-        iterations = self.state["r_0_1_count"]
-        if iterations < 2:
-            self.state["r_0_1_count"] = iterations + 1
-            return "r_0_1_body"
-        return "r_0_1_done"
+    async def r_0_1_run(self, received=None):
+        state = fields(self)
+        script = REPLIES["r.0.1"][seen.get("r.0.1", 0) % len(REPLIES["r.0.1"])]
+        prompt = json.dumps({"flag2": state["flag2"], "result": state["result"]}, ensure_ascii=False, sort_keys=True)
+        text = await agent_run("agent r.0.1", script, prompt, [r_0_1_t0, r_0_1_t1], "shift_int")
+        seen["r.0.1"] = seen.get("r.0.1", 0) + 1
+        update(self, {"result": text})
 
-    @router(or_("r_enter", "r_0_1_done"))
-    @persist(persistence)
+    @router("r_0_1_run")
     @blocking
-    async def r_test(self, received=None):
-        iterations = self.state["r_count"]
-        if iterations < 1:
-            self.state["r_count"] = iterations + 1
-            return "r_body"
-        return "r_done"
+    async def r_1_0_0_0_try(self, received=None):
+        try:
+            final = await nested(Flow_r_1_0_0_0_0, fields(self), threaded=True)
+        except Failure:
+            return "r_1_0_0_0_caught"
+        update(self, {key: value for key, value in final.items() if key in ('x2',)})
+        return "r_1_0_0_0_ok"
 
+    @listen("r_1_0_0_0_caught")
+    @blocking
+    async def r_1_0_0_0_1_run(self, received=None):
+        state = fields(self)
+        update(self, {"x2": 0})
 
-async def kickoff(instance, **given):
-    """A streamed kickoff, read to its end: its result."""
-    instance.stream = True
-    session = await instance.kickoff_async(**given)
-    async for _ in session:
-        pass
-    return session.result
+    @router("r_0_1_run")
+    @blocking
+    async def r_1_0_0_1_try(self, received=None):
+        try:
+            final = await nested(Flow_r_1_0_0_1_0, fields(self), threaded=True)
+        except Failure:
+            return "r_1_0_0_1_caught"
+        update(self, {key: value for key, value in final.items() if key in ('x3', 'x')})
+        return "r_1_0_0_1_ok"
+
+    @listen("r_1_0_0_1_caught")
+    @blocking
+    async def r_1_0_0_1_1_run(self, received=None):
+        state = fields(self)
+        answer = self.ask("r.1.0.0.1.1")
+        update(self, {"x": int(answer)})
+
+    @router(and_(or_("r_1_0_0_0_ok", "r_1_0_0_0_1_run"), or_("r_1_0_0_1_ok", "r_1_0_0_1_1_run")))
+    @blocking
+    async def r_1_0_1_try(self, received=None):
+        try:
+            final = await nested(Flow_r_1_0_1_0, fields(self), threaded=True)
+        except Failure:
+            return "r_1_0_1_caught"
+        update(self, {key: value for key, value in final.items() if key in ('x',)})
+        return "r_1_0_1_ok"
+
+    @listen("r_1_0_1_caught")
+    @blocking
+    async def r_1_0_1_1_run(self, received=None):
+        state = fields(self)
+        if reply("r.1.0.1.1"):
+            raise Failure("r.1.0.1.1")
+        update(self, {"x": state["x"]})
+
+    @router(or_("r_1_0_1_ok", "r_1_0_1_1_run"))
+    @blocking
+    async def r_1_1_try(self, received=None):
+        try:
+            final = await nested(Flow_r_1_1_0, fields(self), threaded=True)
+        except Failure:
+            return "r_1_1_caught"
+        update(self, {key: value for key, value in final.items() if key in ('x2', 'x3')})
+        return "r_1_1_ok"
+
+    @listen("r_1_1_caught")
+    @blocking
+    async def r_1_1_1_run(self, received=None):
+        state = fields(self)
+        if reply("r.1.1.1"):
+            raise Failure("r.1.1.1")
+        update(self, {"x3": state["x3"]})
 
 
 async def call(index, value):
-    """One call: a kickoff, each pause answered in the flow that CrewAI saved, each failure resumed."""
-    global resumed
-    resumed = 0
-    saved = Path(DIRECTORY) / f"call-{index}"
-    checkpoint = CheckpointConfig(location=str(saved), on_events=['method_execution_finished'])
-    instance = ProgramFlow(persistence=persistence, checkpoint=checkpoint)
-    step = lambda: kickoff(instance, inputs={"f_" + name: item for name, item in value.items()})
-    while True:
-        try:
-            result = await step()
-        except Failure as failure:
-            if resumed == RESUMES or str(failure) not in RESUMABLE:
-                raise
-            resumed += 1
-            latest = newest(checkpoint, saved)
-            if latest is None:  # The run starts over.
-                instance = ProgramFlow(persistence=persistence, checkpoint=checkpoint)
-                step = lambda: kickoff(instance, inputs={"f_" + name: item for name, item in value.items()})
-            else:
-                instance = ProgramFlow.from_checkpoint(CheckpointConfig(restore_from=latest))
-                instance.persistence, instance.checkpoint = persistence, checkpoint
-                step = lambda: kickoff(instance)
-            continue
-        final = fields(instance)
-        return {name: final[name] for name in FIELDS if name in final}
+    """One call: a kickoff of a new flow."""
+    instance = ProgramFlow(persistence=persistence)
+    await instance.kickoff_async(inputs={"f_" + name: item for name, item in value.items()})
+    final = fields(instance)
+    return {name: final[name] for name in FIELDS if name in final}
 
 
-RESUMES = 2  # How often a failed call is resumed.
-RESUMABLE = ['r.0.0']  # The failures that a call is resumed from.
-CALLS = [{'flag': True, 'text': 'null', 'x': 0, 'x2': 4, 'x3': 0}, {'flag': True, 'text': ' {x}a\n\tbé☃\x1b[0mé\x1b[0m\x00\x00a\n\tbhello\x00{x}nullnulla\n\tb \x1b[0mé{x}\u200b\\a b\x1b[0mhello😀{"a": 1}😀{"a": 1}中文\u200ba b\\é ☃😀\x1b[0m中文\x1b[0m\x00""😀中文😀 \x00é☃a ba\n\tb\\ a b\x1b[0m"hello\\\u200b\x1b[0ma\n\tb"{x}hellonull\x00hello\x00"{x}é☃</s>"a b ☃中文中文😀\x1b[0m \r\n\x00"</s>"null</s>\x1b[0ma\n\tb\x1b[0m{x}\u200b\x00a bnullé😀\\"☃{x}null\x00a b ☃"中文\r\n 中文\u200b\r\n éhelloa\n\tb\x1b[0ma b\r\n\r\na b😀"hellohello\x00hello"é\x1b[0m\\a b\\\\ a\n\tb中文a b中文☃a\n\tb\x00\r\n\\\x1b[0mé</s>', 'x': -83, 'x2': 0, 'x3': 2}, {'flag': True, 'text': 'null', 'x': 0, 'x2': 4, 'x3': 0}]
-FIELDS = ('flag', 'text', 'x', 'x2', 'x3', 'slot')  # The fields of the workflow's final state.
+CALLS = [{'flag': False, 'flag2': False, 'x': -1, 'x2': 9223372036854775807, 'x3': 42}]
+FIELDS = ('flag', 'flag2', 'x', 'x2', 'x3', 'result')  # The fields of the workflow's final state.
 observed = {"outputs": [], "failure": None}
 
 
@@ -350,7 +393,7 @@ finally:
     shutil.rmtree(DIRECTORY, ignore_errors=True)
 observed["heap"] = []
 observed["replies"] = dict(sorted(seen.items()))
-EXPECTED = {'outputs': [], 'failure': [0, ['r.0.0']], 'replies': {}, 'heap': []}
+EXPECTED = {'outputs': [{'flag': False, 'flag2': False, 'x': -1, 'x2': 35, 'x3': 0, 'result': '["[false]", "[false]", 9007199254740996]'}], 'failure': None, 'replies': {'r.0.0.1': 1, 'r.0.1': 1, 'r.1.0.0.0.0': 1, 'r.1.0.0.1.0': 1, 'r.1.0.1.0': 1, 'r.1.0.1.1': 1}, 'heap': []}
 print("observed:", json.dumps(observed, default=repr))
 print("expected:", json.dumps(EXPECTED))
 assert json.dumps(observed, sort_keys=True, default=repr) == json.dumps(EXPECTED, sort_keys=True), "the run differs from the expected one"
