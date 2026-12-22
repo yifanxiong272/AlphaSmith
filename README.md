@@ -69,7 +69,7 @@ Test cases are JSON files, described in [`tool/README.md`](tool/README.md).
 <details><summary><b>rq1</b></summary>
 
 - `alpha-smith/campaigns/<framework>.tar.gz`: every failing test case of the campaign, grouped by signature, that is, by verdict and by where the run failed. A signature is not a bug.
-- `alpha-smith/runs.tsv`: the version, duration and counts of each campaign.
+- `alpha-smith/runs.tsv`: the version, duration, workflow size and generated test cases of each campaign.
 - `alpha-smith/triaged.tsv`: the 620 reported test cases, the earliest and two drawn at random of each signature (`agentsmith condense --seed 20261111`), with the bugs that each reveals.
 - `logichunter/`, `fuzz4all/`: the same for the baselines, with their reported test cases in `reported/` and the cost of their model calls in `runs.tsv`.
 - `coverage/statement-coverage.tsv`: the statement coverage of each technique over time. Campaigns of α-Smith record their progress only at intervals, while coverage rises fastest in the first seconds, so those seconds are replayed test case by test case and joined to the replay of the rest.
@@ -80,7 +80,7 @@ Test cases are JSON files, described in [`tool/README.md`](tool/README.md).
 
 <details><summary><b>rq2</b></summary>
 
-- `bugs.tsv`: the 108 bugs, 89 of them new, with their issue, status as of 12 December 2026, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug. A silent failure has the verdict `finding`; its oracle is the checking that reveals it, `result differential` (result-level) or `execution check` (execution-level). The consequence of a new bug is its type.
+- `bugs.tsv`: the 108 bugs, 89 of them new, with their issue, status as of 17 December 2026, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug. A silent failure has the verdict `finding`; its oracle is the checking that reveals it, `result differential` (result-level) or `execution check` (execution-level). The consequence of a new bug is its type.
 - `tests/`: the selected test case of each bug.
 - `applications/`: each selected test case as an application of its framework (`.mjs` for LangGraph.js and Mastra), written by `agentsmith export`.
 - `patches/`: timing-only changes that make five timing-dependent bugs show in every replay, and the condition that CrewAI #8974 needs.
