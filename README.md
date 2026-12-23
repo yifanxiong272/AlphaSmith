@@ -80,7 +80,7 @@ Test cases are JSON files, described in [`tool/README.md`](tool/README.md).
 
 <details><summary><b>rq2</b></summary>
 
-- `bugs.tsv`: the 108 bugs, 89 of them new, with their issue, status as of 17 December 2026, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug. A silent failure has the verdict `finding`; its oracle is the checking that reveals it, `result differential` (result-level) or `execution check` (execution-level). The consequence of a new bug is its type.
+- `bugs.tsv`: the 108 bugs, 89 of them new, with their issue, status as of 23 December 2026, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug. A silent failure has the verdict `finding`; its oracle is the checking that reveals it, `result differential` (result-level) or `execution check` (execution-level). The consequence of a new bug is its type.
 - `tests/`: the selected test case of each bug.
 - `applications/`: each selected test case as an application of its framework (`.mjs` for LangGraph.js and Mastra), written by `agentsmith export`.
 - `patches/`: timing-only changes that make five timing-dependent bugs show in every replay, and the condition that CrewAI #8974 needs.
