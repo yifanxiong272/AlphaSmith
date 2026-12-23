@@ -34,7 +34,7 @@ Fuzz LangGraph for ten minutes. The campaign prints a line of progress every min
 agentsmith --corpus out run langgraph --max-seconds 600
 ```
 
-[LangGraph #9346](https://github.com/langchain-ai/langgraph/issues/9346): a subgraph compiled with `checkpointer=True` returns the output of its previous run. Its test case replays on the reference and on LangGraph, with the full record in `replay.json`:
+LangGraph #9346: a subgraph compiled with `checkpointer=True` returns the output of its previous run. Its test case replays on the reference and on LangGraph, with the full record in `replay.json`:
 
 ```bash
 $ agentsmith --corpus out replay langgraph ../rq2/tests/langgraph-9346.json > replay.json
@@ -80,7 +80,7 @@ Test cases are JSON files, described in [`tool/README.md`](tool/README.md).
 
 <details><summary><b>rq2</b></summary>
 
-- `bugs.tsv`: the 108 bugs, 89 of them new, with their issue, status as of 23 December 2026, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug. A silent failure has the verdict `finding`; its oracle is the checking that reveals it, `result differential` (result-level) or `execution check` (execution-level). The consequence of a new bug is its type.
+- `bugs.tsv`: the 108 bugs, 89 of them new, with their issue number, title, status as of 23 December 2026, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug. A silent failure has the verdict `finding`; its oracle is the checking that reveals it, `result differential` (result-level) or `execution check` (execution-level). The consequence of a new bug is its type. Links to the issues are left out for anonymous review.
 - `tests/`: the selected test case of each bug.
 - `applications/`: each selected test case as an application of its framework (`.mjs` for LangGraph.js and Mastra), written by `agentsmith export`.
 - `patches/`: timing-only changes that make five timing-dependent bugs show in every replay, and the condition that CrewAI #8974 needs.

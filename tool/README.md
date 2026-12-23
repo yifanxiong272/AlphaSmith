@@ -82,11 +82,11 @@ Each backend lists the known defects of its framework that would otherwise end o
 
 | Framework | Issue | The defect | A campaign instead |
 |---|---|---|---|
-| LangGraph | [#9280](https://github.com/langchain-ai/langgraph/issues/9280) | A Functional API run deadlocks once its waiting tasks hold every slot of `max_concurrency` or of the thread pool. | Runs without a limit of 1, and draws again a workflow whose waiting tasks would exceed the slots. |
-| LangGraph | [#9394](https://github.com/langchain-ai/langgraph/issues/9394) | A synchronous stream that waits for its output in a task of its own deadlocks under a `max_concurrency` of 1. | Runs without the limit. |
-| LangGraph | [#9478](https://github.com/langchain-ai/langgraph/issues/9478) | Resuming a retried subgraph continues the attempt that failed and discards the answer to the pause of the retried attempt. | A model inside a retried body that handles a failure asks no approval of its tool calls. |
-| LangGraph.js | [#3194](https://github.com/langchain-ai/langgraphjs/issues/3194) | Under the Functional API with breakpoints after each task, the entrypoint stops at its first task call and leaves nothing to continue. | Breaks before each task. |
-| CrewAI | [#8971](https://github.com/crewAIInc/crewAI/issues/8971) | A flow persistence written to the documented interface of CrewAI cannot be restored from. | The persistence of the application also names its own class, under which CrewAI then finds it. |
+| LangGraph | #9280 | A Functional API run deadlocks once its waiting tasks hold every slot of `max_concurrency` or of the thread pool. | Runs without a limit of 1, and draws again a workflow whose waiting tasks would exceed the slots. |
+| LangGraph | #9394 | A synchronous stream that waits for its output in a task of its own deadlocks under a `max_concurrency` of 1. | Runs without the limit. |
+| LangGraph | #9478 | Resuming a retried subgraph continues the attempt that failed and discards the answer to the pause of the retried attempt. | A model inside a retried body that handles a failure asks no approval of its tool calls. |
+| LangGraph.js | #3194 | Under the Functional API with breakpoints after each task, the entrypoint stops at its first task call and leaves nothing to continue. | Breaks before each task. |
+| CrewAI | #8971 | A flow persistence written to the documented interface of CrewAI cannot be restored from. | The persistence of the application also names its own class, under which CrewAI then finds it. |
 
 `--avoid none` runs every test case as generated, and `--avoid ISSUE...` (such as `langgraph#9280`) avoids only the named defects.
 
