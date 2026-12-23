@@ -1,0 +1,210 @@
+{
+  "of": "tests/mastra-03.json",
+  "of_sha256": "cd168e8565d1e75414c60c0c2572cae832e05aa40b4013161dc1fdb0143f9965",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "flag2": true,
+          "x": 25
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "x": 25
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "x": 25
+        },
+        {
+          "flag": false,
+          "flag2": true,
+          "x": 25
+        }
+      ],
+      "config": {
+        "mastra.api": "stream",
+        "mastra.concurrency": 1,
+        "mastra.conditions": "closure",
+        "mastra.definition": "code",
+        "mastra.engine": "evented",
+        "mastra.heap": "state",
+        "mastra.latency": "as-is",
+        "mastra.model_step": "call",
+        "mastra.model_stream": false,
+        "mastra.outcome": "returned",
+        "mastra.pause_schemas": false,
+        "mastra.pauses": "stored",
+        "mastra.persistence": "every",
+        "mastra.processors": false,
+        "mastra.resume": "restore",
+        "mastra.retry": "workflow",
+        "mastra.retry_delay": 5,
+        "mastra.schedule": "perturbed",
+        "mastra.schemas": "open",
+        "mastra.sleep": "none",
+        "mastra.storage": "libsql",
+        "mastra.subgraph": "nested",
+        "mastra.tool_approval": false,
+        "mastra.tool_concurrency": 1,
+        "mastra.validation": false,
+        "mastra.writer": true
+      },
+      "replies": {
+        "r.0.0.0.0": [
+          {
+            "answer": [
+              {
+                "field": "flag2"
+              },
+              {
+                "field": "flag2"
+              }
+            ],
+            "turns": []
+          }
+        ],
+        "r.0.1.0": [
+          11,
+          2,
+          9007199254740991
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "model",
+                        "params": {
+                          "agent": {
+                            "dst": "y",
+                            "interceptor": "zero",
+                            "prompt": [
+                              "flag2"
+                            ],
+                            "tools": [
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      {
+                                        "var": "p0"
+                                      },
+                                      {
+                                        "var": "p0"
+                                      }
+                                    ],
+                                    "op": "eq"
+                                  },
+                                  "defaults": {
+                                    "p0": true
+                                  },
+                                  "params": {
+                                    "p0": "bool"
+                                  }
+                                },
+                                "name": "t0"
+                              },
+                              {
+                                "definition": {
+                                  "body": {
+                                    "args": [
+                                      "a\n\tb",
+                                      "😀</s>helloa\n\tb</s>helloa\n\tb😀中文\u001b[0ma\n\tb\r\n\"\r\n\r\n\u0000\u001b[0mé</s> ☃\"</s>​</s>\r\na\n\tb☃é\u0000​a\n\tb\u0000​{x}\r\n\u0000a\n\tba\n\tb​☃a\n\tb{x} ☃a bhello \"中文\"é 😀 a\n\tb{x}hello​\u0000a\n\tbéa b中文a b​{x}☃中文{x}\u0000中文​\\\u0000a b</s>中文a\n\tb😀a\n\tb 中文\r\n😀\"\u0000 \u001b[0ma b \u0000{x}\\"
+                                    ],
+                                    "op": "eq"
+                                  },
+                                  "defaults": {},
+                                  "params": {}
+                                },
+                                "name": "t1"
+                              }
+                            ]
+                          }
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 3
+                    },
+                    "uid": "r.0.0.0"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "op": "put",
+                        "params": {
+                          "key": "a",
+                          "namespace": "shared",
+                          "src": "flag2"
+                        },
+                        "uid": "r.0.0.1.0"
+                      }
+                    ],
+                    "op": "repeat",
+                    "params": {
+                      "count": 3
+                    },
+                    "uid": "r.0.0.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.0.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "request",
+                    "params": {
+                      "dst": "x3"
+                    },
+                    "uid": "r.0.1.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 1
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          }
+        ],
+        "op": "repeat",
+        "params": {
+          "count": 3
+        },
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "x": "int"
+      }
+    }
+  }
+}

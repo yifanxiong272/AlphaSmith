@@ -1,0 +1,166 @@
+{
+  "of": "tests/crewai-11.json",
+  "of_sha256": "f2ce6b970c44be7dba9eb17c20acdd4377892a315c3ed2fea1c5e0dd0a5bb137",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "x": 20,
+          "x2": 2147483647
+        },
+        {
+          "flag": false,
+          "x": 9223372036854775807,
+          "x2": 0
+        },
+        {
+          "flag": false,
+          "x": 20,
+          "x2": 2147483647
+        },
+        {
+          "flag": false,
+          "x": 20,
+          "x2": 2147483647
+        }
+      ],
+      "config": {
+        "crewai.api": "async",
+        "crewai.cache": true,
+        "crewai.feedback": "pause",
+        "crewai.methods": "sync",
+        "crewai.persist": false,
+        "crewai.schedule": "perturbed",
+        "crewai.state": "dict",
+        "crewai.storage": "slow",
+        "crewai.subgraph": "nested"
+      },
+      "replies": {
+        "r.0.1": [
+          {
+            "answer": [
+              {
+                "field": "x"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.1": [
+          true
+        ]
+      },
+      "resumes": 2
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "op": "fail",
+                "params": {
+                  "field": "x",
+                  "predicate": "flag"
+                },
+                "uid": "r.0.0"
+              },
+              {
+                "children": [],
+                "op": "model",
+                "params": {
+                  "agent": {
+                    "dst": "text2",
+                    "interceptor": "zero",
+                    "prompt": [
+                      "flag",
+                      "x"
+                    ],
+                    "tools": [
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              {
+                                "var": "p0"
+                              }
+                            ],
+                            "op": "not"
+                          },
+                          "defaults": {},
+                          "params": {
+                            "p0": "bool"
+                          }
+                        },
+                        "name": "t0"
+                      },
+                      {
+                        "definition": {
+                          "body": {
+                            "args": [
+                              -3
+                            ],
+                            "op": "guard"
+                          },
+                          "defaults": {},
+                          "params": {}
+                        },
+                        "name": "t1"
+                      }
+                    ]
+                  }
+                },
+                "uid": "r.0.1"
+              }
+            ],
+            "op": "sequence",
+            "params": {},
+            "uid": "r.0"
+          },
+          {
+            "children": [],
+            "op": "flaky",
+            "params": {
+              "field": "x2"
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  }
+}

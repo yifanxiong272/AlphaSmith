@@ -1,0 +1,153 @@
+{
+  "of": "tests/crewai-02.json",
+  "of_sha256": "39a950d3bc0c9e5585ed64ce4e426e8f2332a5485e8a2b211d142cd573b000c4",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "flag2": false,
+          "flag3": true,
+          "text": " ",
+          "x": 3
+        },
+        {
+          "flag": true,
+          "flag2": false,
+          "flag3": true,
+          "text": " ",
+          "x": 3
+        }
+      ],
+      "config": {
+        "crewai.api": "sync",
+        "crewai.cache": false,
+        "crewai.checkpoint_events": "finished",
+        "crewai.checkpoint_provider": "sqlite",
+        "crewai.feedback": "pause",
+        "crewai.max_checkpoints": null,
+        "crewai.methods": "sync",
+        "crewai.persist": false,
+        "crewai.persist_scope": "class",
+        "crewai.persistence": "memory",
+        "crewai.restore": "checkpoint",
+        "crewai.schedule": "perturbed",
+        "crewai.state": "dict",
+        "crewai.storage": "as-is",
+        "crewai.stream": false,
+        "crewai.subgraph": "nested"
+      },
+      "replies": {
+        "r.0": [
+          true,
+          false,
+          false
+        ],
+        "r.1.0.0": [
+          {
+            "answer": [],
+            "turns": []
+          }
+        ]
+      },
+      "resumes": 1
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [],
+            "op": "flaky",
+            "params": {
+              "field": "x"
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "model",
+                    "params": {
+                      "agent": {
+                        "dst": "text",
+                        "interceptor": "none",
+                        "prompt": [
+                          "flag",
+                          "flag2"
+                        ],
+                        "tools": [
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  true
+                                ],
+                                "op": "not"
+                              },
+                              "defaults": {},
+                              "params": {}
+                            },
+                            "name": "t0"
+                          },
+                          {
+                            "definition": {
+                              "body": {
+                                "args": [
+                                  {
+                                    "var": "p0"
+                                  },
+                                  -2147483648
+                                ],
+                                "op": "eq"
+                              },
+                              "defaults": {
+                                "p0": 9223372036854775807
+                              },
+                              "params": {
+                                "p0": "int"
+                              }
+                            },
+                            "name": "t1"
+                          }
+                        ]
+                      }
+                    },
+                    "uid": "r.1.0.0"
+                  }
+                ],
+                "op": "repeat",
+                "params": {
+                  "count": 1
+                },
+                "uid": "r.1.0"
+              }
+            ],
+            "op": "repeat",
+            "params": {
+              "count": 2
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "flag2": "bool",
+        "flag3": "bool",
+        "text": "str",
+        "x": "int"
+      }
+    }
+  }
+}

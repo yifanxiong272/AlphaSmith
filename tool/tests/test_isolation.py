@@ -56,7 +56,7 @@ def test_a_suspect_that_finishes_when_confirmed_is_judged_on_the_confirming_run(
 
 def test_a_stall_repeated_in_a_fresh_worker_is_a_hang_kept_apart_from_findings(monkeypatch, tmp_path):
     monkeypatch.setattr(isolation, "CONFIRMATION", 10.0)
-    result = runner(LangGraphBackend()).run(load(SCENARIOS / "langgraph-9280.json"))  # Deadlocks every time.
+    result = runner(LangGraphBackend()).run(load(SCENARIOS / "langgraph-15.json"))  # Deadlocks every time.
     observation = result.natives["langgraph"]
     assert (observation.earlier, observation.status) == (("stalled",), "stalled")
     assert result.decision.verdict == "hang" and result.decision.hangs == ["langgraph"]
@@ -67,7 +67,7 @@ def test_a_stall_repeated_in_a_fresh_worker_is_a_hang_kept_apart_from_findings(m
 
 def test_a_hang_signature_tells_where_the_execution_waited(monkeypatch):
     monkeypatch.setattr(isolation, "CONFIRMATION", 10.0)
-    deadlocked = runner(LangGraphBackend()).run(load(SCENARIOS / "langgraph-9280.json"))
+    deadlocked = runner(LangGraphBackend()).run(load(SCENARIOS / "langgraph-15.json"))
     waiting = {**ACTIONS, "add": lambda node: lambda state, runtime: threading.Event().wait()}
     blocked = runner(LangGraphBackend(actions=waiting)).run(make_case(add()))
     assert deadlocked.decision.verdict == blocked.decision.verdict == "hang"
@@ -419,7 +419,7 @@ def test_a_passed_deadline_is_never_extended_by_arriving_data():
 
 def test_without_the_hang_oracle_a_stall_stays_inconclusive_and_is_not_repeated(monkeypatch):
     unconfirmed = replace(runner(LangGraphBackend()), hang_oracle=False)
-    result = unconfirmed.run(load(SCENARIOS / "langgraph-9280.json"))  # Deadlocks every time.
+    result = unconfirmed.run(load(SCENARIOS / "langgraph-15.json"))  # Deadlocks every time.
     observation = result.natives["langgraph"]
     assert (observation.status, observation.earlier) == ("stalled", ()) and result.decision.verdict == "inconclusive"
     assert unconfirmed.workers.executions == 1
@@ -428,7 +428,7 @@ def test_without_the_hang_oracle_a_stall_stays_inconclusive_and_is_not_repeated(
 def test_a_stall_waiting_where_confirmed_hangs_waited_is_not_repeated(monkeypatch):
     monkeypatch.setattr(isolation, "CONFIRMATION", 10.0)
     monkeypatch.setattr(isolation, "RECURRING", 1)
-    checked, case = runner(LangGraphBackend()), load(SCENARIOS / "langgraph-9280.json")  # Deadlocks every time.
+    checked, case = runner(LangGraphBackend()), load(SCENARIOS / "langgraph-15.json")  # Deadlocks every time.
     assert checked.run(case).decision.verdict == "hang" and checked.workers.executions == 2
     result = checked.run(case)
     observation = result.natives["langgraph"]
@@ -512,7 +512,7 @@ def test_a_defect_of_agentsmith_in_a_worker_is_a_harness_error_not_a_crash(measu
 def test_confirmations_take_at_most_their_share_of_the_time(monkeypatch):
     monkeypatch.setattr(isolation, "CONFIRMATION", 10.0)
     bounded = replace(runner(LangGraphBackend()), confirmation_share=0.1)
-    case = load(SCENARIOS / "langgraph-9280.json")  # Deadlocks every time.
+    case = load(SCENARIOS / "langgraph-15.json")  # Deadlocks every time.
     assert bounded.run(case).decision.verdict == "hang"  # Nothing confirmed yet: this one is.
     later = bounded.run(case)  # Confirming took most of the time so far: this one stays a suspect.
     assert (later.natives["langgraph"].earlier, later.decision.verdict) == ((), "inconclusive")

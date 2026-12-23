@@ -1,0 +1,243 @@
+{
+  "of": "tests/langgraph-12.json",
+  "of_sha256": "e508cd1326a6396e1b37a3697f9ba8afee702910e670c28a912b4d55deabeb06",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": false,
+          "text": "null☃中文éa b\\☃\"a\n\tb</s> {x} null中文\\☃😀中文é\u0000\\\u0000{x}</s>\\☃é\u001b[0mhellohello {x}😀\u001b[0m\u0000😀中文a\n\tb😀hello{x}\\\u0000{x}​\r\n\u0000​\r\n​☃a\n\tb☃a ba\n\tb</s> a\n\tba b</s>hellohello \"a bé\u001b[0m</s>helloa\n\tba ba\n\tb{x}\u001b[0m☃a\n\tb​a bnull\u001b[0ma b ​ a bnull{x}a\n\tb{\"a\": 1}\\</s>☃é</s>\" {\"a\": 1}​a\n\tb\r\né​a b​\\😀☃​a b</s> \u001b[0m\\hello​</s>null\r\n☃ a b\u0000é中文hello\"null😀\u0000a b☃☃\u0000\u0000\\\u0000☃😀 helloé😀😀\r\n☃{\"a\": 1}中文</s> \u0000{\"a\": 1}a b\u0000​a\n\tb\u001b[0ma\n\tb\r\n☃null\u001b[0mnull\"\u0000中文\u0000{\"a\": 1}\"\u0000éhello{x}\u001b[0m{\"a\": 1}\\nullé \r\n☃a bnull\u0000\\\u001b[0m\u0000​\u001b[0m中文😀\u001b[0m\r\nhellohello\u001b[0m中文\r\néé\" 中文\r\na b\u001b[0m\u0000{x}</s>​{\"a\": 1}a\n\tbhello\r\n {\"a\": 1}\r\né null \r\na\n\tbnull\u001b[0m\r\nnull😀\\\\​{x}{\"a\": 1}\\helloa b中文\u0000</s>\r\n\u001b[0m😀{x}null​a\n\tb😀\\中文hello☃中文\u001b[0mhelloa\n\tb\"\\{x}\r\n​\\hello😀 \u0000</s>☃\r\n​{x}a\n\tb\\😀a b{\"a\": 1}{\"a\": 1}\\a ba\n\tb\"  中文\u0000\r\n{\"a\": 1}\u001b[0mé😀​ \u001b[0mé中文</s>{x}中文hello\u0000\r\n\r\na b null😀\"\"null\u0000nullé☃☃\u0000a bé</s> 中文😀​\\a b☃\u0000</s>\\\r\na b\u001b[0ma bhello😀😀null</s>hello\\☃\u0000\r\na\n\tb\\hello\u001b[0ma\n\tb{x}☃hello{\"a\": 1}\u0000\r\n😀</s>中文\u0000nullnull\r\n中文{x} 中文{\"a\": 1} a b{\"a\": 1}\\a bhellohello\u0000\\a\n\tba\n\tb中文中文a\n\tb</s>hello{\"a\": 1}\r\nhello😀\u0000中文 \u001b[0m\r\n​\"\u0000\u0000hello\u0000nulla\n\tb\u001b[0mhello☃{x}é😀\\ 中文null</s>éa\n\tb\u001b[0ma b​hello​ é\u001b[0m\u0000​\"中文a ba\n\tb​a\n\tba\n\tb\"😀\u0000\u001b[0m中文\"a\n\tb\u001b[0m{x}{x}a\n\tb\\ é​\u001b[0ma b{\"a\": 1}☃\u0000\u0000</s>a ba b☃hello ☃😀\" ",
+          "x": -3
+        }
+      ],
+      "config": {
+        "langgraph.agent": "graph",
+        "langgraph.answers": "all",
+        "langgraph.api": "ainvoke",
+        "langgraph.authoring": "graph",
+        "langgraph.breakpoints": "before",
+        "langgraph.cache": false,
+        "langgraph.checkpoint": "id",
+        "langgraph.checkpointer": true,
+        "langgraph.collector": "reducer",
+        "langgraph.defer": false,
+        "langgraph.durability": "async",
+        "langgraph.interrupts": "state",
+        "langgraph.lowering": "direct-return",
+        "langgraph.max_concurrency": null,
+        "langgraph.model_stream": true,
+        "langgraph.reset": "overwrite",
+        "langgraph.resume": "restore",
+        "langgraph.routing": "edges",
+        "langgraph.saver": "sqlite",
+        "langgraph.schedule": "as-is",
+        "langgraph.serde": "default",
+        "langgraph.step_timeout": 3600,
+        "langgraph.storage": "as-is",
+        "langgraph.stream_modes": "all",
+        "langgraph.subgraph_checkpointer": "per-thread",
+        "langgraph.timeout": null,
+        "langgraph.tool_approval": "batched",
+        "langgraph.version": "v2"
+      },
+      "replies": {
+        "r.0.0.0.0.0.0": [
+          true,
+          false,
+          true
+        ],
+        "r.1": [
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "field": "flag"
+              },
+              {
+                "call": "c1"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t1"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c3"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t1"
+                }
+              ],
+              [
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c3",
+                  "name": "t1"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [],
+                                "op": "flaky",
+                                "params": {
+                                  "field": "x"
+                                },
+                                "uid": "r.0.0.0.0.0.0"
+                              }
+                            ],
+                            "op": "retry",
+                            "params": {
+                              "attempts": 2
+                            },
+                            "uid": "r.0.0.0.0.0"
+                          }
+                        ],
+                        "op": "retry",
+                        "params": {
+                          "attempts": 3
+                        },
+                        "uid": "r.0.0.0.0"
+                      }
+                    ],
+                    "op": "retry",
+                    "params": {
+                      "attempts": 3
+                    },
+                    "uid": "r.0.0.0"
+                  }
+                ],
+                "op": "retry",
+                "params": {
+                  "attempts": 2
+                },
+                "uid": "r.0.0"
+              }
+            ],
+            "op": "repeat",
+            "params": {
+              "count": 3
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "text2",
+                "interceptor": "zero",
+                "prompt": [
+                  "flag",
+                  "text"
+                ],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          "null"
+                        ],
+                        "op": "length"
+                      },
+                      "defaults": {},
+                      "params": {}
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          -62,
+                          2147483647
+                        ],
+                        "op": "add"
+                      },
+                      "defaults": {},
+                      "params": {}
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "x": "int"
+      }
+    }
+  }
+}

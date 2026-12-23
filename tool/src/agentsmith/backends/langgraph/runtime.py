@@ -68,7 +68,7 @@ def retried_pause(node, pausing=frozenset({"request"})) -> bool:
 
 
 def deadlocks(backend, case: Case) -> bool:
-    """Whether a Functional API run deadlocks (LangGraph #9280): a task waiting on its child tasks keeps its
+    """Whether a Functional API run deadlocks (langgraph-15): a task waiting on its child tasks keeps its
     max_concurrency slot, so the run deadlocks once waiting tasks leave too few slots: fewer than three more (sync)
     or two (async). Without a limit, synchronous runs take their tasks' threads from Python's default pool. A
     static bound: it holds of every case that deadlocks, and of some that do not."""
@@ -83,13 +83,13 @@ def deadlocks(backend, case: Case) -> bool:
 
 # The known defects of LangGraph (`execution.Defect`); `effective` and `deadlocks` hold what avoids each.
 DEFECTS = (
-    Defect("langgraph#9280", "A Functional API run deadlocks once its waiting tasks hold every slot of "
+    Defect("langgraph-15", "A Functional API run deadlocks once its waiting tasks hold every slot of "
            "max_concurrency or of the thread pool. A limit of 1 takes no effect there, and a workflow whose waiting "
            "tasks would exceed the slots is drawn again.", stalls=deadlocks),
-    Defect("langgraph#9394", "A synchronous stream that waits for its output in a task of its own (stream_events, "
+    Defect("langgraph-20", "A synchronous stream that waits for its output in a task of its own (stream_events, "
            "or every stream mode with subgraphs) deadlocks under a max_concurrency of 1. The limit takes no effect "
            "there."),
-    Defect("langgraph#9478", "Resuming a retried subgraph continues the attempt that failed and discards the answer "
+    Defect("langgraph-22", "Resuming a retried subgraph continues the attempt that failed and discards the answer "
            "to the retried attempt's pause. A model inside a retried body that handles a failure asks no approval "
            "of its tool calls."),
 )
@@ -179,10 +179,10 @@ class LangGraphBackend:
         ops = [node.op for node in nodes]
         # Approval pauses where some model calls a tool, and never beside a flaky atom a recovery handles, since
         # resuming replays a failure a functional recovery handled (`recovered-flaky-without-pause`, as for a
-        # request). Nor, while #9478 stands, inside a retry that handles one, where resuming a retried subgraph
+        # request). Nor, while langgraph-22 stands, inside a retry that handles one, where resuming a retried subgraph
         # continues its failed attempt.
         calling = [uid for uid, bound in approvals(case.program.root, case.inputs.replies).items() if bound]
-        retried = avoids(self, "langgraph#9478")
+        retried = avoids(self, "langgraph-22")
         gated = (option["langgraph.tool_approval"] != "none" and option["langgraph.agent"] == "create_agent" and calling
                  and not any(flaky_before(node, case.program.root, calling) if node.op == "recover" else
                              retried and handled_flaky(node) and "model" in {item.op for item in node.children[0].walk()}
@@ -196,13 +196,13 @@ class LangGraphBackend:
         if any(node.op == "retry" and retried_pause(node, pausing) for node in nodes):
             option["langgraph.authoring"] = "graph"
         graph, children = option["langgraph.authoring"] == "graph", child_graphs(case.program.root)
-        # While they stand, a limit of 1 deadlocks every run of the Functional API (#9280) and every synchronous
+        # While they stand, a limit of 1 deadlocks every run of the Functional API (langgraph-15) and every synchronous
         # stream that waits for its output in a task of its own (subgraphs, messages or custom modes, and
-        # stream_events; #9394), so these runs take no limit.
+        # stream_events; langgraph-20), so these runs take no limit.
         waited = option["langgraph.api"] == "stream_events" or (
             option["langgraph.api"] == "stream" and option["langgraph.stream_modes"] == "all")
         if option["langgraph.max_concurrency"] == 1 and (
-                not graph and avoids(self, "langgraph#9280") or waited and avoids(self, "langgraph#9394")):
+                not graph and avoids(self, "langgraph-15") or waited and avoids(self, "langgraph-20")):
             option["langgraph.max_concurrency"] = None
         # Map instances run one body graph side by side, which a per-thread namespace cannot tell apart,
         # and a child graph without a checkpointer cannot pause (breakpoints stop the root graph only).

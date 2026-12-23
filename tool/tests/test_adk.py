@@ -353,33 +353,33 @@ def replayed(name):
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-def test_issue_7498_join_in_a_loop():
-    """ADK #7498, fixed in 2.13.0: a JoinNode in a loop waits for its predecessors' outputs of the same iteration."""
-    replayed("adk-7498.json")
+def test_adk_01_join_in_a_loop():
+    """adk-01, fixed in 2.13.0: a JoinNode in a loop waits for its predecessors' outputs of the same iteration."""
+    replayed("adk-01.json")
 
 
-def test_issue_7498_inside_a_subgraph():
-    """ADK #7498 inside a nested workflow, fixed in 2.13.0: the repeated join outputs no longer collapse into one."""
+def test_adk_01_inside_a_subgraph():
+    """adk-01 inside a nested workflow, fixed in 2.13.0: the repeated join outputs no longer collapse into one."""
     checked(node("subgraph", {}, node("repeat", {"count": 3}, node("parallel", {}, assign(), node(
         "parallel", {}, node("render", {"src": "x", "dst": "label"}), add(5))))), calls=({"x": 0, "flag": False},))
 
 
-def test_issue_7502_parallel_pauses_answered_together():
-    """ADK #7502, fixed in 2.13.0: parallel pauses answered in one message replay without deadlocking."""
-    replayed("adk-7502.json")
+def test_adk_02_parallel_pauses_answered_together():
+    """adk-02, fixed in 2.13.0: parallel pauses answered in one message replay without deadlocking."""
+    replayed("adk-02.json")
 
 
-def test_issue_7502_single_pause_beside_a_sub_workflow():
-    """ADK #7502 with a single pause, fixed in 2.13.0: two-node sub-workflows on both branches."""
+def test_adk_02_single_pause_beside_a_sub_workflow():
+    """adk-02 with a single pause, fixed in 2.13.0: two-node sub-workflows on both branches."""
     branch = node("sequence", {}, node("subgraph", {}, node("sequence", {}, add(1), add(5))), add(-1))
     paused = node("subgraph", {}, node("sequence", {}, request(), assign("size")))
     checked(node("parallel", {}, branch, paused), calls=({"x": 0, "flag": False},))
 
 
-@pytest.mark.xfail(strict=True, reason="ADK #7524: a sibling that completed while the failing branch raised is "
+@pytest.mark.xfail(strict=True, reason="adk-03: a sibling that completed while the failing branch raised is "
                                        "run again when its output event was not yet persisted (SQLite sessions)")
-def test_issue_7524_a_retry_replays_a_completed_sibling_instead_of_running_it_again():
-    result = adk().run(load(SCENARIOS / "adk-7524.json"))
+def test_adk_03_a_retry_replays_a_completed_sibling_instead_of_running_it_again():
+    result = adk().run(load(SCENARIOS / "adk-03.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
@@ -571,41 +571,41 @@ def test_one_interrupt_id_per_node_is_matched_by_count_in_graph_workflows(monkey
                                                      if item.op == "request"}
 
 
-@pytest.mark.xfail(strict=True, reason="ADK #7609: an interrupt id reused by a node run again with ctx.run_node "
+@pytest.mark.xfail(strict=True, reason="adk-04: an interrupt id reused by a node run again with ctx.run_node "
                                        "resumes the earlier, completed run with the later answer, so it runs again")
 def test_a_reused_interrupt_id_resumes_only_the_dynamic_run_that_asked():
-    replayed("adk-7609.json")
+    replayed("adk-04.json")
 
 
-@pytest.mark.xfail(strict=True, reason="ADK #7618: under max_concurrency=1 a replayed node waits on the replay barrier for "
+@pytest.mark.xfail(strict=True, reason="adk-05: under max_concurrency=1 a replayed node waits on the replay barrier for "
                                        "a node recorded before it while holding the only slot, so that node never starts")
-def test_issue_7618_a_resumed_run_finishes_under_a_concurrency_limit_of_one():
-    replayed("adk-7618.json")
+def test_adk_05_a_resumed_run_finishes_under_a_concurrency_limit_of_one():
+    replayed("adk-05.json")
 
 
-@pytest.mark.xfail(strict=True, reason="ADK #7650: after a tool confirmation resumes the run, an LlmAgent node's model "
+@pytest.mark.xfail(strict=True, reason="adk-06: after a tool confirmation resumes the run, an LlmAgent node's model "
                                        "receives the workflow's user message instead of the node's input")
-def test_issue_7650_a_confirmed_tool_call_keeps_the_model_nodes_input():
-    replayed("adk-7650.json")
+def test_adk_06_a_confirmed_tool_call_keeps_the_model_nodes_input():
+    replayed("adk-06.json")
 
 
-@pytest.mark.xfail(strict=True, reason="ADK #7684: answering one of two confirmations a model turn asked resumes the "
+@pytest.mark.xfail(strict=True, reason="adk-07: answering one of two confirmations a model turn asked resumes the "
                                        "agent with the other unanswered, so the model sees it rejected and the next node runs")
-def test_issue_7684_a_turn_waits_for_each_of_its_confirmations():
-    replayed("adk-7684.json")
+def test_adk_07_a_turn_waits_for_each_of_its_confirmations():
+    replayed("adk-07.json")
 
 
-@pytest.mark.xfail(strict=True, reason="ADK #7685: a message confirming the calls of two parallel agents is filed under the "
+@pytest.mark.xfail(strict=True, reason="adk-08: a message confirming the calls of two parallel agents is filed under the "
                                        "first answer's branch, so the other agent never sees its confirmation")
-def test_issue_7685_confirmations_of_parallel_agents_reach_both():
-    replayed("adk-7685.json")
+def test_adk_08_confirmations_of_parallel_agents_reach_both():
+    replayed("adk-08.json")
 
 
 # Reported issues disappear on another native path, which localizes them.
-FLIPS = {"adk-7498.json": {"adk.authoring": "dynamic"}, "adk-7502.json": {"adk.answers": "one"},
-         "adk-7524.json": {"adk.concurrency": 1}, "adk-7609.json": {"adk.interrupt_ids": "distinct"},
-         "adk-7618.json": {"adk.concurrency": None}, "adk-7650.json": {"adk.tool_approval": False},
-         "adk-7684.json": {"adk.answers": "all"}, "adk-7685.json": {"adk.answers": "one"}}
+FLIPS = {"adk-01.json": {"adk.authoring": "dynamic"}, "adk-02.json": {"adk.answers": "one"},
+         "adk-03.json": {"adk.concurrency": 1}, "adk-04.json": {"adk.interrupt_ids": "distinct"},
+         "adk-05.json": {"adk.concurrency": None}, "adk-06.json": {"adk.tool_approval": False},
+         "adk-07.json": {"adk.answers": "all"}, "adk-08.json": {"adk.answers": "one"}}
 
 
 @pytest.mark.parametrize("name, config", FLIPS.items(), ids=FLIPS.keys())
@@ -713,9 +713,9 @@ FLAKY = node("flaky", {"field": "x"})
 @pytest.mark.parametrize("shape", CONFIRMING)
 def test_a_confirmation_resumes_without_replaying_a_handled_failure(shape, config):
     """ADK keeps a failure that a retry handled when a tool confirmation resumes, as when a request does. The
-    model's prompt names every field of the call, so ADK #7650, which sends the model the call's message after
+    model's prompt names every field of the call, so adk-06, which sends the model the call's message after
     a confirmation, does not change it."""
-    scenario = load(SCENARIOS / "adk-7650.json")
+    scenario = load(SCENARIOS / "adk-06.json")
     model = scenario.program.root.children[1]
     model = replace(model, params={**model.params, "agent": {**model.params["agent"], "prompt": ["flag", "x"]}})
     tree = identity(CONFIRMING[shape](model))

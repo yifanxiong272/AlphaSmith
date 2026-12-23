@@ -31,7 +31,7 @@ def negate(field):
 
 
 # Shapes that random seeds reach rarely: routing, pauses beside siblings, handled failures.
-# A handler inside a subgraph is left to the issue #9202 regression test.
+# A handler inside a subgraph is left to the issue langgraph-10 regression test.
 SHAPES = [
     (node("choice", {"predicate": "flag"}, add(1), add(5)), ()),
     (node("repeat", {"count": 2}, node("choice", {"predicate": "flag"}, request(), node("assign", {"dst": "y", "value": 13}))),
@@ -139,12 +139,12 @@ def outcome(result):
 
 
 # Configured option cases on which a reported issue shows, each pinned to exactly how it shows.
-HANDLER_PAUSE = "LangGraph #9345: an interrupt raised in an error handler is missing from get_state()"
-EVENTS = "LangGraph #4084 (#9284 inside graph nodes): under astream_events an awaited task resolves to None"
-CONFIRMED = "ADK #7650: after a tool confirmation, an LlmAgent node's model receives the workflow's message"
+HANDLER_PAUSE = "langgraph-17: an interrupt raised in an error handler is missing from get_state()"
+EVENTS = "langgraph-01: under astream_events an awaited task resolves to None"
+CONFIRMED = "adk-06: after a tool confirmation, an LlmAgent node's model receives the workflow's message"
 
 
-PAUSED_BRANCH = "CrewAI #8439: a pause for human feedback in one of two concurrent listeners loses the other listener"
+PAUSED_BRANCH = "crewai-04: a pause for human feedback in one of two concurrent listeners loses the other listener"
 # Pinned cases on which the issue shows only under some interleavings of the branches with the pause.
 RACING = {"56001a283f0fd0fc", "27a652adcd3490ed"}
 KNOWN = {  # By framework: the same program and options may show an issue on one framework alone.
@@ -166,36 +166,36 @@ KNOWN = {  # By framework: the same program and options may show an issue on one
 
 
 @pytest.mark.requires("microsoft")
-def test_issue_9268_a_model_beside_a_pausing_branch_runs_once():
-    """Microsoft #9268, fixed in 1.22.0: a step still running beside a gather branch that paused runs once."""
+def test_microsoft_01_a_model_beside_a_pausing_branch_runs_once():
+    """microsoft-01, fixed in 1.22.0: a step still running beside a gather branch that paused runs once."""
     backends, registry = select(("microsoft",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-9268.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-01.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
 @pytest.mark.requires("microsoft")
-def test_issue_9270_a_restored_sub_workflow_retires_both_answered_requests():
-    """Microsoft #9270, fixed in 1.22.0: a restored sub-workflow retires both parallel requests answered together."""
+def test_microsoft_02_a_restored_sub_workflow_retires_both_answered_requests():
+    """microsoft-02, fixed in 1.22.0: a restored sub-workflow retires both parallel requests answered together."""
     backends, registry = select(("microsoft",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-9270.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-02.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
 @pytest.mark.requires("microsoft")
 def test_automatic_request_ids_deliver_each_answer_to_its_request():
-    """Microsoft #9544 as it shows on 1.20 and 1.21: with in-memory storage, automatic request ids follow the
+    """microsoft-06 as it shows on 1.20 and 1.21: with in-memory storage, automatic request ids follow the
     same call order on the replay as on the first run since 1.22.0 (file storage still reorders it)."""
     backends, registry = select(("microsoft",), REGISTRY)
     result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-auto-request-ids.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph #9280: a Functional API task waiting on a child task holds a "
+@pytest.mark.xfail(strict=True, reason="langgraph-15: a Functional API task waiting on a child task holds a "
                                        "concurrency slot the child needs, so nested tasks deadlock under max_concurrency; once "
                                        "fixed, give its entry of the known defects the fixing version")
-def test_issue_9280_nested_functional_tasks_finish_under_a_concurrency_limit():
+def test_langgraph_15_nested_functional_tasks_finish_under_a_concurrency_limit():
     backends, registry = select(("langgraph",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-9280.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-15.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
@@ -203,7 +203,7 @@ def test_a_campaign_redraws_a_program_that_could_only_deadlock_and_keeps_its_con
     from random import Random
 
     from agentsmith.fuzzing.campaign import Campaign, draw_case
-    backend, deadlocking = LangGraphBackend(), load(SCENARIOS / "langgraph-9280.json")
+    backend, deadlocking = LangGraphBackend(), load(SCENARIOS / "langgraph-15.json")
     assert deadlocks(backend, deadlocking)  # Two tasks wait on their children and leave a sync run two slots.
     assert not deadlocks(backend, with_config(deadlocking, **{"langgraph.api": "ainvoke"}))
     assert not deadlocks(backend, with_config(deadlocking, **{"langgraph.max_concurrency": None}))
@@ -218,56 +218,56 @@ def test_a_campaign_redraws_a_program_that_could_only_deadlock_and_keeps_its_con
     assert [case.inputs.config for case in drawn[frozenset()]] == [case.inputs.config for case in drawn[None]]
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph #8834: a failure cancels an asynchronous sibling between its update and "
+@pytest.mark.xfail(strict=True, reason="langgraph-06: a failure cancels an asynchronous sibling between its update and "
                                        "its route, the checkpoint keeps the update as finished, so a resumed run never routes on")
-def test_issue_8834_a_resumed_run_routes_on_from_a_sibling_cancelled_by_the_failure():
+def test_langgraph_06_a_resumed_run_routes_on_from_a_sibling_cancelled_by_the_failure():
     backends, registry = select(("langgraph",), REGISTRY)
-    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "langgraph-8834.json")
+    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "langgraph-06.json")
     assert runner.run(with_config(case, **{"langgraph.api": "invoke"})).decision.verdict == "passed"
     result = runner.run(case)
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph #8748: a barrier's checkpoint is its live set of names, so a run ending at an "
+@pytest.mark.xfail(strict=True, reason="langgraph-05: a barrier's checkpoint is its live set of names, so a run ending at an "
                                        "interrupt saves a later join's name and the join never runs on resuming")
-def test_issue_8748_a_join_pending_at_an_interrupt_runs_on_resuming():
+def test_langgraph_05_a_join_pending_at_an_interrupt_runs_on_resuming():
     backends, registry = select(("langgraph",), REGISTRY)
-    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "langgraph-8748.json")
+    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "langgraph-05.json")
     assert runner.run(with_config(case, **{"langgraph.durability": "sync"})).decision.verdict == "passed"
     result = runner.run(case)
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph #9397: under exit durability a node still running when its sibling "
+@pytest.mark.xfail(strict=True, reason="langgraph-21: under exit durability a node still running when its sibling "
                                        "fails finishes, but its writes are not saved, so resuming runs it again; slow "
                                        "storage shows it on every run")
-def test_issue_9397_a_sibling_finishing_beside_a_failure_keeps_its_writes():
+def test_langgraph_21_a_sibling_finishing_beside_a_failure_keeps_its_writes():
     backends, registry = select(("langgraph",), REGISTRY)
     runner = Runner(registry, backends, ReferenceBackend(), 30)
-    case = with_config(load(SCENARIOS / "langgraph-9397.json"), **{"langgraph.storage": "slow"})
+    case = with_config(load(SCENARIOS / "langgraph-21.json"), **{"langgraph.storage": "slow"})
     assert runner.run(with_config(case, **{"langgraph.durability": "sync"})).decision.verdict == "passed"
     result = runner.run(case)
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph #6446: under astream_events a compiled subgraph writes channels outside "
+@pytest.mark.xfail(strict=True, reason="langgraph-02: under astream_events a compiled subgraph writes channels outside "
                                        "its output schema, so a parallel sibling's write raises InvalidUpdateError")
-def test_issue_6446_a_subgraph_writes_only_its_outputs_under_astream_events():
+def test_langgraph_02_a_subgraph_writes_only_its_outputs_under_astream_events():
     backends, registry = select(("langgraph",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-6446.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-02.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph #9353 (since 1.2.13): a checkpointed subgraph of a retried node keeps the "
+@pytest.mark.xfail(strict=True, reason="langgraph-19 (since 1.2.13): a checkpointed subgraph of a retried node keeps the "
                                        "attempt's numeric namespace segment, so its Command.PARENT leaks as ParentCommand")
-def test_issue_9353_a_retried_subgraph_routes_to_its_parent():
+def test_langgraph_19_a_retried_subgraph_routes_to_its_parent():
     backends, registry = select(("langgraph",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-9353.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-19.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
 @pytest.mark.xfail(strict=True, reason=EVENTS)
-def test_issue_4084_functional_tasks_return_their_values_under_astream_events():
+def test_langgraph_01_functional_tasks_return_their_values_under_astream_events():
     backends, registry = select(("langgraph",), REGISTRY)
     case = with_config(option_cases(registry)[0], **{"langgraph.authoring": "functional",
                                                      "langgraph.api": "astream_events"})
@@ -275,67 +275,67 @@ def test_issue_4084_functional_tasks_return_their_values_under_astream_events():
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LlamaIndex Workflows (fix proposed in run-llama/llama-agents#813): two steps "
+@pytest.mark.xfail(strict=True, reason="llamaindex-01: two steps "
                                        "resolving one async Resource at once raise 'Circular resource dependency detected'")
 def test_concurrent_steps_resolve_one_async_resource():
     backends, registry = select(("llamaindex",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-813.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-01.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
 @pytest.mark.requires("llamaindex")
 def test_a_workflow_without_validation_still_recovers():
-    """disable_validation skips graph validation only (LlamaIndex #23601, fixed in 2.26.1)."""
+    """disable_validation skips graph validation only (llamaindex-04, fixed in 2.26.1)."""
     backends, registry = select(("llamaindex",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-23601.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-04.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
 @pytest.mark.requires("llamaindex")
 def test_a_restored_run_that_fails_fails_the_call():
-    """#813 fails a restored run before its requests are answered; the call must report that failure."""
+    """llamaindex-01 fails a restored run before its requests are answered; the call must report that failure."""
     backends, registry = select(("llamaindex",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-813-restore.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-01-restore.json"))
     error = result.natives["llamaindex"].error
     assert error is None or "no saved progress" not in error.message, result.to_dict()
 
 
 @pytest.mark.requires("llamaindex")
 def test_a_run_that_fails_before_it_is_restored_fails_the_call():
-    """#23601 fails a run while its requests are pending; the restore must report that failure, not hide it."""
+    """llamaindex-04 fails a run while its requests are pending; the restore must report that failure, not hide it."""
     backends, registry = select(("llamaindex",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-23601-restore.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-04-restore.json"))
     error = result.natives["llamaindex"].error
     assert error is None or "no saved progress" not in error.message, result.to_dict()
 
 
-def test_issue_8608_a_handled_failure_stays_handled_when_streaming_every_mode():
-    """LangGraph #8608, fixed in 1.2.18 by #9408: a node's handled failure stays handled when streaming every mode."""
+def test_langgraph_04_a_handled_failure_stays_handled_when_streaming_every_mode():
+    """langgraph-04, fixed in 1.2.18: a node's handled failure stays handled when streaming every mode."""
     backends, registry = select(("langgraph",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-8608.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-04.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
 def test_answered_interrupts_are_no_longer_pending():
-    """LangGraph, fixed in 1.2.13 by #9103: get_state() no longer lists an interrupt answered by a completed task."""
+    """langgraph-09, fixed in 1.2.13: get_state() no longer lists an interrupt answered by a completed task."""
     backends, registry = select(("langgraph",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-9103.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-09.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph #9345: an interrupt raised in an error handler is missing "
+@pytest.mark.xfail(strict=True, reason="langgraph-17: an interrupt raised in an error handler is missing "
                                        "from get_state(), so a run resumed from the pending interrupts stays paused")
 def test_an_error_handler_pause_is_pending():
     backends, registry = select(("langgraph",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-9345.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-17.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph #9346: a subgraph compiled with checkpointer=True and "
+@pytest.mark.xfail(strict=True, reason="langgraph-18: a subgraph compiled with checkpointer=True and "
                                        "called again right after a breakpoint resumes its finished run instead of reading its input")
 def test_a_per_thread_subgraph_reads_its_input_after_a_breakpoint():
     backends, registry = select(("langgraph",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-9346.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-18.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
@@ -540,7 +540,7 @@ def test_langgraph_resumes_by_checkpoint_id_match_the_reference(monkeypatch):
                          schema={"x": Type.INT, "flag": Type.BOOL, "size": Type.INT})
         case = replace(case, inputs=replace(case.inputs, resumes=1))
         if api == "astream_events" and LangGraphBackend().effective(case)["langgraph.authoring"] == "functional":
-            continue  # Pinned by the test of #4084.
+            continue  # Pinned by the test of langgraph-01.
         named.clear()
         result = runner.run(case)
         assert result.decision.verdict == "passed", (config, result.to_dict())
@@ -633,7 +633,7 @@ def test_langgraph_deferred_joins_timeouts_and_encrypted_checkpoints_match_the_r
             config = {**option, "langgraph.api": api, "langgraph.authoring": authoring}
             case = make_case(tree, calls=calls, replies=dict.fromkeys(pausing, (5, -6)), config=config)
             if api == "astream_events" and LangGraphBackend().effective(case)["langgraph.authoring"] == "functional":
-                continue  # Pinned by the test of #4084.
+                continue  # Pinned by the test of langgraph-01.
             result = runner.run(case)
             assert result.decision.verdict == "passed", (config, result.to_dict())
             used = result.natives["langgraph"].config
@@ -1068,7 +1068,7 @@ def test_llamaindex_heap_in_a_dict_state_subclass_within_one_run():
     assert result.natives["llamaindex"].config["llamaindex.heap"] == "typed-dict"
 
 
-@pytest.mark.xfail(strict=True, reason="LlamaIndex #23972: a typed state subclassing DictState comes back as a "
+@pytest.mark.xfail(strict=True, reason="llamaindex-09: a typed state subclassing DictState comes back as a "
                                        "plain DictState, without its declared fields, when a later run reuses the context")
 def test_llamaindex_heap_in_a_dict_state_subclass_across_a_shared_context():
     result = dict_state_heap(({"x": 2, "y": 0, "flag": True}, {"x": 5, "y": 0, "flag": False}),
@@ -1163,21 +1163,21 @@ def test_llamaindex_collects_each_fan_out_activation_in_a_buffer_of_its_own(monk
     assert len(joins) == 3 and len(folds) == 1 and not joins & folds
 
 
-@pytest.mark.xfail(strict=True, reason="LlamaIndex #23662: PickleSerializer reads a JSON-serialized text as a pickle when it "
+@pytest.mark.xfail(strict=True, reason="llamaindex-06: PickleSerializer reads a JSON-serialized text as a pickle when it "
                                        "happens to decode as one, so a heap cell holding \"SwEu\" comes back as 1")
-def test_issue_23662_a_context_heap_keeps_its_text_values_under_the_pickle_serializer():
+def test_llamaindex_06_a_context_heap_keeps_its_text_values_under_the_pickle_serializer():
     backends, registry = select(("llamaindex",), REGISTRY)
-    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "llamaindex-23662.json")
+    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "llamaindex-06.json")
     assert runner.run(with_config(case, **{"llamaindex.serializer": "json"})).decision.verdict == "passed"
     result = runner.run(case)
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LlamaIndex #23661: a context BasicRuntime.restore() rebuilds from the journal drops "
+@pytest.mark.xfail(strict=True, reason="llamaindex-05: a context BasicRuntime.restore() rebuilds from the journal drops "
                                        "its waiters' requirements, so one answer resolves every waiter of its type")
-def test_issue_23661_a_run_restored_from_its_journal_answers_each_waiter_its_own_reply():
+def test_llamaindex_05_a_run_restored_from_its_journal_answers_each_waiter_its_own_reply():
     backends, registry = select(("llamaindex",), REGISTRY)
-    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "llamaindex-23661.json")
+    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "llamaindex-05.json")
     assert runner.run(with_config(case, **{"llamaindex.resume": "restore"})).decision.verdict == "passed"
     result = runner.run(case)
     assert result.decision.verdict == "passed", result.to_dict()
@@ -1185,9 +1185,9 @@ def test_issue_23661_a_run_restored_from_its_journal_answers_each_waiter_its_own
 
 @pytest.mark.requires("llamaindex")
 def test_a_run_reports_idle_only_once_every_fanned_out_request_is_waiting():
-    """A run saved when idle holds every request its fan-out sent (LlamaIndex #23583, fixed in 2.26.1)."""
+    """A run saved when idle holds every request its fan-out sent (llamaindex-03, fixed in 2.26.1)."""
     backends, registry = select(("llamaindex",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-23583.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "llamaindex-03.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
@@ -1309,70 +1309,70 @@ def test_llamaindex_requests_returned_and_answered_by_steps_match_the_reference(
         assert result.natives["llamaindex"].config["llamaindex.requests"] == "steps"
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph #9267: durability='sync' without a checkpointer raises AttributeError "
+@pytest.mark.xfail(strict=True, reason="langgraph-13: durability='sync' without a checkpointer raises AttributeError "
                                        "'_put_checkpoint_fut', also in a child graph compiled with checkpointer=False")
-def test_issue_9267_a_child_without_checkpointer_runs_under_sync_durability():
+def test_langgraph_13_a_child_without_checkpointer_runs_under_sync_durability():
     backends, registry = select(("langgraph",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-9267.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "langgraph-13.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="Microsoft #9516 (since 1.22.0): a nested gather of steps beside a pausing request "
+@pytest.mark.xfail(strict=True, reason="microsoft-03 (since 1.22.0): a nested gather of steps beside a pausing request "
                                        "ends the run with a bare CancelledError instead of pausing")
-def test_issue_9516_a_nested_gather_beside_a_request_pauses():
+def test_microsoft_03_a_nested_gather_beside_a_request_pauses():
     backends, registry = select(("microsoft",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-9516.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-03.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="Microsoft #9517 (since 1.22.0): a cached step beside a paused request is charged its "
+@pytest.mark.xfail(strict=True, reason="microsoft-04 (since 1.22.0): a cached step beside a paused request is charged its "
                                        "sibling's automatic request id, so the answered request is asked again as auto::1")
-def test_issue_9517_automatic_request_ids_survive_a_cached_sibling():
+def test_microsoft_04_automatic_request_ids_survive_a_cached_sibling():
     backends, registry = select(("microsoft",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-9517.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-04.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="Microsoft #9541 (since 1.22.0): a step entered after a sibling branch paused stops "
+@pytest.mark.xfail(strict=True, reason="microsoft-05 (since 1.22.0): a step entered after a sibling branch paused stops "
                                        "before taking its response, so an answered request is asked again")
-def test_issue_9541_an_answered_request_is_not_asked_again_after_a_sibling_pauses():
+def test_microsoft_05_an_answered_request_is_not_asked_again_after_a_sibling_pauses():
     backends, registry = select(("microsoft",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-9541.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-05.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="Microsoft #9549 (since 1.22.0): a step failure the workflow handles is re-raised "
+@pytest.mark.xfail(strict=True, reason="microsoft-07 (since 1.22.0): a step failure the workflow handles is re-raised "
                                        "when a sibling branch pauses, judged unhandled because the innermost gather failed")
-def test_issue_9549_a_handled_step_failure_stays_handled_when_a_sibling_pauses():
+def test_microsoft_07_a_handled_step_failure_stays_handled_when_a_sibling_pauses():
     backends, registry = select(("microsoft",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-9549.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-07.json"))
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="Microsoft #9612 (since 1.22.0): a pause after the workflow caught a gather's failure "
+@pytest.mark.xfail(strict=True, reason="microsoft-08 (since 1.22.0): a pause after the workflow caught a gather's failure "
                                        "raises the failure of a gathered step that finished after the gather")
-def test_issue_9612_a_failure_a_caught_gather_discarded_stays_discarded_when_the_workflow_pauses():
+def test_microsoft_08_a_failure_a_caught_gather_discarded_stays_discarded_when_the_workflow_pauses():
     backends, registry = select(("microsoft",), REGISTRY)
     runner = Runner(registry, backends, ReferenceBackend(), 30)
-    case = load(SCENARIOS / "microsoft-9612.json")
+    case = load(SCENARIOS / "microsoft-08.json")
     assert runner.run(with_config(case, **{"microsoft.schedule": "as-is"})).decision.verdict == "passed"
     result = runner.run(case)
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="Microsoft #9615: a sibling's failure cancels a finished step's checkpoint save, so "
+@pytest.mark.xfail(strict=True, reason="microsoft-09: a sibling's failure cancels a finished step's checkpoint save, so "
                                        "resuming the failed call from the latest checkpoint runs that step again")
-def test_issue_9615_a_finished_step_stays_finished_when_a_sibling_fails_during_its_save():
+def test_microsoft_09_a_finished_step_stays_finished_when_a_sibling_fails_during_its_save():
     backends, registry = select(("microsoft",), REGISTRY)
-    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "microsoft-9615.json")
+    runner, case = Runner(registry, backends, ReferenceBackend(), 30), load(SCENARIOS / "microsoft-09.json")
     assert runner.run(with_config(case, **{"microsoft.storage": "as-is"})).decision.verdict == "passed"
     result = runner.run(case)
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="Microsoft #9544: automatic request ids follow the call order, which a live step's file "
+@pytest.mark.xfail(strict=True, reason="microsoft-06: automatic request ids follow the call order, which a live step's file "
                                        "checkpoint save reorders against its replay, so an answer reaches another request")
-def test_issue_9544_automatic_request_ids_name_the_same_requests_with_file_storage():
+def test_microsoft_06_automatic_request_ids_name_the_same_requests_with_file_storage():
     backends, registry = select(("microsoft",), REGISTRY)
-    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-9544.json"))
+    result = Runner(registry, backends, ReferenceBackend(), 30).run(load(SCENARIOS / "microsoft-06.json"))
     assert result.decision.verdict == "passed", result.to_dict()

@@ -41,15 +41,15 @@ CONFIGS = {"langgraph": [{}, {"langgraph.authoring": "functional"}, {"langgraph.
                           {"llamaindex.serializer": "pickle"}, {"llamaindex.join": "collect"},
                           {"llamaindex.validation": "graph"}],
            # Not LangGraph.js's stream API: its tasks stream reports a failed task as finished, so a task that a
-           # resumed call runs again is reported twice (LangGraph.js #3083).
+           # resumed call runs again is reported twice (langgraphjs-07).
            "langgraphjs": [{}, {"langgraphjs.resume": "restore", "langgraphjs.saver": "sqlite"},
                            {"langgraphjs.durability": "exit"}],
            "crewai": [{}, {"crewai.api": "sync"}, {"crewai.methods": "sync"}, {"crewai.subgraph": "nested"},
                       {"crewai.state": "model", "crewai.persist": True}]}
 # Resumptions a framework gets wrong under every configuration, by framework and test program: they must show.
-ROUTED = "CrewAI #8437: a flow restored from a checkpoint stops at a completed router (a loop's or a recovery's)"
+ROUTED = "crewai-02: a flow restored from a checkpoint stops at a completed router (a loop's or a recovery's)"
 KNOWN = {("crewai", "loop"): ROUTED, ("crewai", "recover"): ROUTED, ("crewai", "resumed-recovered-failures"): ROUTED,
-         ("crewai", "pause"): "CrewAI #8438: a call's checkpoints list the earlier call's flow first, which is restored"}
+         ("crewai", "pause"): "crewai-03: a call's checkpoints list the earlier call's flow first, which is restored"}
 
 
 def expected(project, program) -> str:

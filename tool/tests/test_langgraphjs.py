@@ -60,14 +60,14 @@ CONFIGS = ({}, {"langgraphjs.api": "stream"}, {"langgraphjs.api": "stream", "lan
                {"langgraphjs.api": "stream", "langgraphjs.stream_modes": "all"})),
            {"langgraphjs.cache": True, "langgraphjs.cache_key": "reads"})
 # Configured option cases on which a reported defect shows, pinned to how it shows.
-HANDLER_PAUSE = ("LangGraph.js #3070: getState() omits an interrupt raised in an errorHandler, as LangGraph #9345 "
+HANDLER_PAUSE = ("langgraphjs-05: getState() omits an interrupt raised in an errorHandler, as langgraph-17 "
                  "does in Python")
-CONCURRENCY_ONE = "LangGraph.js #2656: under maxConcurrency 1, a step starts only its first task"
-CALLED_FAILURE = ("LangGraph.js #3195: a called task's failure fails the run however its caller handles it, with an "
+CONCURRENCY_ONE = "langgraphjs-01: under maxConcurrency 1, a step starts only its first task"
+CALLED_FAILURE = ("langgraphjs-15: a called task's failure fails the run however its caller handles it, with an "
                   "AggregateError beside the aborted tasks, whose number varies")
 AGGREGATE = ('AggregateError: Multiple errors occurred during superstep 0. See the "errors" field of this exception '
              'for more details.')
-INTERRUPT_PER_LEVEL = "LangGraph.js #3198: streamEvents v3 lists a subgraph's interrupt once per graph level"
+INTERRUPT_PER_LEVEL = "langgraphjs-18: streamEvents v3 lists a subgraph's interrupt once per graph level"
 KNOWN = {
     "fbfefd0dcd9c15a4": (HANDLER_PAUSE, ("finding", {"langgraphjs": "interaction_mismatch"},
                                          {"langgraphjs": ("ok", None, None)})),
@@ -211,7 +211,7 @@ def test_every_option_value_matches_the_reference_on_generated_programs():
                 assert result.decision.verdict == "passed", (config, result.to_dict())
 
 
-@pytest.mark.xfail(reason="LangGraph.js #3069: resuming a failed run loses the routing of a node that completed "
+@pytest.mark.xfail(reason="langgraphjs-04: resuming a failed run loses the routing of a node that completed "
                           "in the failed step, so a loop beside the failure never goes on (the step's timing decides)")
 def test_a_loop_beside_a_resumed_failure_goes_on():
     from dataclasses import replace
@@ -222,7 +222,7 @@ def test_a_loop_beside_a_resumed_failure_goes_on():
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph.js #3083: the tasks stream reports a failed task's result without its "
+@pytest.mark.xfail(strict=True, reason="langgraphjs-07: the tasks stream reports a failed task's result without its "
                                        "error, so a task that a resumed call runs again is reported finished twice")
 def test_a_failed_task_is_not_reported_finished():
     from dataclasses import replace
@@ -232,7 +232,7 @@ def test_a_failed_task_is_not_reported_finished():
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph.js #3078: a sibling aborted by another node's failure is "
+@pytest.mark.xfail(strict=True, reason="langgraphjs-06: a sibling aborted by another node's failure is "
                                        "checkpointed as failed, and on resume its errorHandler runs instead of the node")
 def test_a_sibling_aborted_by_a_failure_runs_again_on_resume():
     from agentsmith.ir import Case, Inputs, Program
@@ -249,7 +249,7 @@ def test_a_sibling_aborted_by_a_failure_runs_again_on_resume():
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="LangGraph.js #3068: getState() keeps listing an answered interrupt after a "
+@pytest.mark.xfail(strict=True, reason="langgraphjs-03: getState() keeps listing an answered interrupt after a "
                                        "partial resume, as LangGraph did in Python before 1.2.13")
 def test_an_answered_interrupt_is_no_longer_pending():
     tree = node("parallel", {}, request("x"), request("size"))

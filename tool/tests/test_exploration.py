@@ -549,7 +549,7 @@ def test_search_commands_require_a_positive_budget():
 
 def test_replay_reports_the_saved_artifact_path(tmp_path, capsys):
     from agentsmith.cli import main
-    assert main(["--corpus", str(tmp_path), "replay", "langgraph", "tests/scenarios/langgraph-9202.json"]) == 1
+    assert main(["--corpus", str(tmp_path), "replay", "langgraph", "tests/scenarios/langgraph-10.json"]) == 1
     artifact = json.loads(capsys.readouterr().out)["artifact"]
     assert artifact.startswith(str(tmp_path)) and artifact.endswith(".json")
 

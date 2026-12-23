@@ -251,7 +251,7 @@ def test_parallel_executes_composed_noninterfering_branches():
                for v in result["natives"].values())
 
 
-def test_generic_direct_return_lowering_still_finds_issue_9202(tmp_path):
+def test_generic_direct_return_lowering_still_finds_langgraph_10(tmp_path):
     case = make_case(node("subgraph", {}, recover(fail(), add())))
     structured = runner().run(case).to_dict()
     assert structured["verdict"] == "passed", structured

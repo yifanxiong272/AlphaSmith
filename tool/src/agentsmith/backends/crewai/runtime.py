@@ -103,7 +103,7 @@ def newest(checkpoint: CheckpointConfig, saved: Path) -> str | None:
 
 # The known defects of CrewAI (`execution.Defect`); `execute` holds what avoids each.
 DEFECTS = (
-    Defect("crewai#8971", "A flow persistence written to CrewAI's documented interface cannot be restored from: "
+    Defect("crewai-15", "A flow persistence written to CrewAI's documented interface cannot be restored from: "
            "restoring any checkpoint fails with \"Can't instantiate abstract class FlowPersistence\". The "
            "application's persistence also names its class as its persistence_type, under which CrewAI then finds "
            "it."),
@@ -198,8 +198,8 @@ class CrewAIBackend:
             own = option["crewai.persistence"] == "memory"
             kind = MemoryFlowPersistence if own else SQLiteFlowPersistence
             storage = slowed(kind, "save_state", "save_pending_feedback") if option["crewai.storage"] == "slow" else kind
-            # While #8971 stands, the application's own persistence names its class, so that a restore finds it.
-            named = {"persistence_type": MemoryFlowPersistence.__name__} if avoids(self, "crewai#8971") else {}
+            # While crewai-15 stands, the application's own persistence names its class, so that a restore finds it.
+            named = {"persistence_type": MemoryFlowPersistence.__name__} if avoids(self, "crewai-15") else {}
             persistence = storage(**named) if own else storage(str(Path(directory) / "flows.db"))
             compiler = Compiler(analysis, root, context.trace, replies, heap, methods=option["crewai.methods"],
                                 state=option["crewai.state"], nested=option["crewai.subgraph"] == "nested",

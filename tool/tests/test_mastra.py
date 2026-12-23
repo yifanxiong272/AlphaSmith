@@ -108,23 +108,23 @@ CONFIGS = ({}, {"mastra.engine": "evented"}, {"mastra.model_stream": True}, {"ma
 
 
 # Shapes and options on which a reported defect shows; each has a test of its own below.
-LOOP_RESUME = ("Mastra #29727: on the evented engine, a loop whose nested-workflow body suspends restarts "
+LOOP_RESUME = ("mastra-03: on the evented engine, a loop whose nested-workflow body suspends restarts "
                "its iteration count at every resume and never ends")
-NESTED_PAYLOAD = ("Mastra #29728: on the evented engine, a nested workflow suspended inside .branch() or .parallel() "
+NESTED_PAYLOAD = ("mastra-04: on the evented engine, a nested workflow suspended inside .branch() or .parallel() "
                   "reports no suspendPayload")
-NESTED_TIME_TRAVEL = "Mastra #29735: on the evented engine, timeTravel() to a nested workflow's step runs it with {}"
-# Mastra #29781: on the default engine, resuming one of several suspended steps clears the others' resume labels.
-LABELS_DROPPED = "Mastra #29781: the default engine clears every resume label once one suspended step is resumed"
-LABELS_NESTED = "Mastra #29782: a nested step's resume label names only its workflow; two suspended there fail the run"
-STORED_RESULT = "Mastra #29759: the evented engine stores a run's result as its last step's result record"
-SCHEMA_STRIP = "Mastra #29758: a dynamic workflow's { type: 'object' } state schema strips a nested workflow's state"
+NESTED_TIME_TRAVEL = "mastra-08: on the evented engine, timeTravel() to a nested workflow's step runs it with {}"
+# mastra-14: on the default engine, resuming one of several suspended steps clears the others' resume labels.
+LABELS_DROPPED = "mastra-14: the default engine clears every resume label once one suspended step is resumed"
+LABELS_NESTED = "mastra-15: a nested step's resume label names only its workflow; two suspended there fail the run"
+STORED_RESULT = "mastra-11: the evented engine stores a run's result as its last step's result record"
+SCHEMA_STRIP = "mastra-10: a dynamic workflow's { type: 'object' } state schema strips a nested workflow's state"
 GAPS = {("request-loop", "evented"), ("requests-parallel", "labels")}
 NESTED_FAILURE = node("choice", {"predicate": "flag"}, add(), seq(request("size"), node("flaky", {"field": "x"})))
-FAILED_NESTED_STATE = ("Mastra #29733: on the default engine, a failed nested workflow drops the state its completed "
+FAILED_NESTED_STATE = ("mastra-06: on the default engine, a failed nested workflow drops the state its completed "
                        "steps set (on this release only while inputs are validated)")
-STEP_RETRIES = ("Mastra #29165 (fixed in 1.82.0): the evented createStep(tool) stores a step without its retries, so a "
+STEP_RETRIES = ("mastra-01 (fixed in 1.82.0): the evented createStep(tool) stores a step without its retries, so a "
                 "stored workflow on the evented engine never retries it")
-SLEEP_WAITING = ("Mastra #30008: on the evented engine, a finished sleep stays 'waiting' without its output, so time "
+SLEEP_WAITING = ("mastra-16: on the evented engine, a finished sleep stays 'waiting' without its output, so time "
                  "travel to the step after it runs that step with {}")
 
 
@@ -133,9 +133,9 @@ def violation(message):
                                                                       "agentsmith.contracts.SchemaViolation", message)}
 
 
-# Configured cases on which a reported defect shows, pinned to how it shows: #29733's and #29165's pass on a copy of
-# Mastra with the defect patched; #29728's suspend in a branch of a nested workflow (a choice in a loop's body; a loop's entry)
-# and lose the payload, #29727's is a loop whose nested body suspends and restarts its count.
+# Configured cases on which a reported defect shows, pinned to how it shows: mastra-06's and mastra-01's pass on a copy of
+# Mastra with the defect patched; mastra-04's suspend in a branch of a nested workflow (a choice in a loop's body; a loop's entry)
+# and lose the payload, mastra-03's is a loop whose nested body suspends and restarts its count.
 KNOWN = {
     "7da8c631fea8906d": (NESTED_PAYLOAD, violation("a pause names no request node, nor a model asking approval: None")),
     "af20fe15717aab46": (NESTED_PAYLOAD, violation("a pause names no request node, nor a model asking approval: None")),
@@ -285,7 +285,7 @@ def test_parallel_pauses_keep_their_resume_labels():
     assert result.decision.verdict == "passed", result.to_dict()
 
 
-@pytest.mark.xfail(strict=True, reason="Mastra #29347 (fixed in 1.83.0-alpha.2): a parallel branch writes its stale state back")
+@pytest.mark.xfail(strict=True, reason="mastra-02 (fixed in 1.83.0-alpha.2): a parallel branch writes its stale state back")
 def test_a_recovery_beside_a_writer_keeps_the_writer_heap_write():
     """A recovery reaching its handler, in parallel with a branch writing the heap: the branch's write survives. On
     1.83.0-alpha.2 this passes, with the nested runs writing back only the cells they changed."""

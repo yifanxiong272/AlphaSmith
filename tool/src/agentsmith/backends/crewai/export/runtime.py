@@ -24,8 +24,8 @@ def build(path, avoided: list[str]) -> list[str]:
     own = option["crewai.persistence"] == "memory"
     kind = "MemoryFlowPersistence" if own else "SQLiteFlowPersistence"
     storage = f'slowed({kind}, "save_state", "save_pending_feedback")' if option["crewai.storage"] == "slow" else kind
-    # While crewai#8971 stands, the application's own persistence names its class, so that a restore finds it.
-    named = 'persistence_type="MemoryFlowPersistence"' if "crewai#8971" in avoided else ""
+    # While crewai-15 stands, the application's own persistence names its class, so that a restore finds it.
+    named = 'persistence_type="MemoryFlowPersistence"' if "crewai-15" in avoided else ""
     stores = ["event_listener.formatter.console.quiet = True  # CrewAI prints a panel for every flow event,",
               "logging.getLogger(\"crewai\").setLevel(logging.CRITICAL)  # and logs every failed listener as an error.",
               "DIRECTORY = tempfile.mkdtemp()",

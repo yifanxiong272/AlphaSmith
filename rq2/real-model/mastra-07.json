@@ -1,0 +1,189 @@
+{
+  "of": "tests/mastra-07.json",
+  "of_sha256": "2cd9578c67a996238b0891847480adfbc4b4d8f204e8ac3b2da469e0aaa766a2",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "text": " ",
+          "text2": "😀",
+          "x": -3,
+          "x2": 79
+        },
+        {
+          "flag": false,
+          "text": "\r\n",
+          "text2": "null",
+          "x": 3,
+          "x2": 9007199254740991
+        },
+        {
+          "flag": true,
+          "text": " ",
+          "text2": "😀",
+          "x": -3,
+          "x2": 79
+        },
+        {
+          "flag": false,
+          "text": "\r\n",
+          "text2": "null",
+          "x": 3,
+          "x2": 9007199254740991
+        }
+      ],
+      "config": {
+        "mastra.api": "start",
+        "mastra.concurrency": 1,
+        "mastra.conditions": "declarative",
+        "mastra.definition": "code",
+        "mastra.engine": "evented",
+        "mastra.heap": "state",
+        "mastra.latency": "slow",
+        "mastra.model_step": "agent_step",
+        "mastra.model_stream": false,
+        "mastra.outcome": "returned",
+        "mastra.pause_schemas": false,
+        "mastra.pauses": "labels",
+        "mastra.persistence": "settled",
+        "mastra.processors": true,
+        "mastra.resume": "restore",
+        "mastra.retry": "step",
+        "mastra.retry_delay": 5,
+        "mastra.schedule": "perturbed",
+        "mastra.schemas": "open",
+        "mastra.sleep": "duration",
+        "mastra.storage": "libsql",
+        "mastra.subgraph": "nested",
+        "mastra.tool_approval": false,
+        "mastra.tool_concurrency": 1,
+        "mastra.validation": true,
+        "mastra.writer": true
+      },
+      "replies": {
+        "r.0.0": [
+          false,
+          true
+        ],
+        "r.1": [
+          {
+            "answer": [
+              {
+                "field": "text2"
+              },
+              {
+                "field": "text"
+              }
+            ],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "field": "text"
+              }
+            ],
+            "turns": []
+          }
+        ]
+      },
+      "resumes": 2
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "op": "flaky",
+                "params": {
+                  "field": "x2"
+                },
+                "uid": "r.0.0"
+              }
+            ],
+            "op": "repeat",
+            "params": {
+              "count": 3
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "x3",
+                "interceptor": "shift_int",
+                "prompt": [
+                  "text",
+                  "text2"
+                ],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          -2147483648,
+                          {
+                            "var": "p0"
+                          }
+                        ],
+                        "op": "sub"
+                      },
+                      "defaults": {
+                        "p0": -2
+                      },
+                      "params": {
+                        "p0": "int"
+                      }
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          0,
+                          {
+                            "var": "p0"
+                          }
+                        ],
+                        "op": "eq"
+                      },
+                      "defaults": {
+                        "p0": 9007199254740991
+                      },
+                      "params": {
+                        "p0": "int"
+                      }
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "text": "str",
+        "text2": "str",
+        "x": "int",
+        "x2": "int"
+      }
+    }
+  }
+}

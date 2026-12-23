@@ -80,15 +80,15 @@ and the defaults otherwise. A workflow has at most 30 nodes and contains a model
 
 Each backend lists the known defects of its framework that would otherwise end or stall a large share of test cases, each a bug that α-Smith found and reported. In the versions before the fix, a campaign steers a test case away from a listed defect, under another value of one option or by drawing the workflow again.
 
-| Framework | Issue | The defect | A campaign instead |
+| Framework | Bug | The defect | A campaign instead |
 |---|---|---|---|
-| LangGraph | #9280 | A Functional API run deadlocks once its waiting tasks hold every slot of `max_concurrency` or of the thread pool. | Runs without a limit of 1, and draws again a workflow whose waiting tasks would exceed the slots. |
-| LangGraph | #9394 | A synchronous stream that waits for its output in a task of its own deadlocks under a `max_concurrency` of 1. | Runs without the limit. |
-| LangGraph | #9478 | Resuming a retried subgraph continues the attempt that failed and discards the answer to the pause of the retried attempt. | A model inside a retried body that handles a failure asks no approval of its tool calls. |
-| LangGraph.js | #3194 | Under the Functional API with breakpoints after each task, the entrypoint stops at its first task call and leaves nothing to continue. | Breaks before each task. |
-| CrewAI | #8971 | A flow persistence written to the documented interface of CrewAI cannot be restored from. | The persistence of the application also names its own class, under which CrewAI then finds it. |
+| LangGraph | `langgraph-15` | A Functional API run deadlocks once its waiting tasks hold every slot of `max_concurrency` or of the thread pool. | Runs without a limit of 1, and draws again a workflow whose waiting tasks would exceed the slots. |
+| LangGraph | `langgraph-20` | A synchronous stream that waits for its output in a task of its own deadlocks under a `max_concurrency` of 1. | Runs without the limit. |
+| LangGraph | `langgraph-22` | Resuming a retried subgraph continues the attempt that failed and discards the answer to the pause of the retried attempt. | A model inside a retried body that handles a failure asks no approval of its tool calls. |
+| LangGraph.js | `langgraphjs-14` | Under the Functional API with breakpoints after each task, the entrypoint stops at its first task call and leaves nothing to continue. | Breaks before each task. |
+| CrewAI | `crewai-15` | A flow persistence written to the documented interface of CrewAI cannot be restored from. | The persistence of the application also names its own class, under which CrewAI then finds it. |
 
-`--avoid none` runs every test case as generated, and `--avoid ISSUE...` (such as `langgraph#9280`) avoids only the named defects.
+`--avoid none` runs every test case as generated, and `--avoid DEFECT...` (such as `langgraph-15`) avoids only the named defects.
 
 ## A test case
 
@@ -134,5 +134,5 @@ src/agentsmith/
   coverage/         the coverage meters
   artifacts.py      saved test cases, signatures, the environment record
   cli.py            the commands
-tests/              the tests; scenarios/ holds test cases of known issues that they replay
+tests/              the tests; scenarios/ holds test cases of known bugs that they replay
 ```

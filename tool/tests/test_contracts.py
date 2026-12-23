@@ -507,7 +507,7 @@ def test_arithmetic_leaving_the_64_bit_integer_domain_makes_the_case_invalid():
 
 
 def test_a_framework_state_missing_a_declared_field_is_a_schema_violation():
-    # A framework that drops a write (LangGraph #7589 replays a failure as an empty success) must
+    # A framework that drops a write (langgraph-03 replays a failure as an empty success) must
     # be judged by the contract, not crash the adapter.
     from agentsmith.backends.native import joined
     from agentsmith.contracts import SchemaViolation

@@ -1,0 +1,270 @@
+{
+  "of": "tests/langgraph-23.json",
+  "of_sha256": "c7e8c5f9c803c164a756c9714227ea1979fc6b691b164d12501b0e8094ae0564",
+  "model": "deepseek-flash",
+  "run": "deepseek-1",
+  "trial": 0,
+  "result": "matched",
+  "exact": true,
+  "case": {
+    "inputs": {
+      "calls": [
+        {
+          "flag": true,
+          "x": 23
+        },
+        {
+          "flag": true,
+          "x": 23
+        },
+        {
+          "flag": false,
+          "x": -10
+        },
+        {
+          "flag": false,
+          "x": -10
+        }
+      ],
+      "config": {
+        "langgraph.agent": "graph",
+        "langgraph.answers": "all",
+        "langgraph.api": "astream",
+        "langgraph.authoring": "graph",
+        "langgraph.breakpoints": "before",
+        "langgraph.cache": true,
+        "langgraph.checkpoint": "thread",
+        "langgraph.checkpointer": true,
+        "langgraph.collector": "delta",
+        "langgraph.defer": false,
+        "langgraph.durability": "sync",
+        "langgraph.interrupts": "state",
+        "langgraph.lowering": "structured",
+        "langgraph.max_concurrency": 4,
+        "langgraph.model_stream": true,
+        "langgraph.reset": "none",
+        "langgraph.resume": "live",
+        "langgraph.routing": "edges",
+        "langgraph.saver": "memory",
+        "langgraph.schedule": "as-is",
+        "langgraph.serde": "encrypted",
+        "langgraph.step_timeout": 3600,
+        "langgraph.storage": "as-is",
+        "langgraph.stream_modes": "values",
+        "langgraph.subgraph_checkpointer": "inherit",
+        "langgraph.timeout": "idle",
+        "langgraph.tool_approval": "batched",
+        "langgraph.version": "v1"
+      },
+      "replies": {
+        "r.0": [
+          {
+            "answer": [
+              {
+                "call": "c1"
+              },
+              {
+                "call": "c0"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                },
+                {
+                  "args": {},
+                  "id": "c1",
+                  "name": "t0"
+                }
+              ]
+            ]
+          },
+          {
+            "answer": [],
+            "turns": []
+          },
+          {
+            "answer": [
+              {
+                "field": "x"
+              },
+              {
+                "call": "c0"
+              },
+              {
+                "call": "c1"
+              },
+              {
+                "field": "x"
+              },
+              {
+                "call": "c2"
+              }
+            ],
+            "turns": [
+              [
+                {
+                  "args": {},
+                  "id": "c0",
+                  "name": "t0"
+                }
+              ],
+              [
+                {
+                  "args": {
+                    "p0": 20
+                  },
+                  "id": "c1",
+                  "name": "t1"
+                },
+                {
+                  "args": {},
+                  "id": "c2",
+                  "name": "t0"
+                }
+              ]
+            ]
+          }
+        ],
+        "r.1.0.1": [
+          false,
+          true
+        ]
+      },
+      "resumes": 1
+    },
+    "program": {
+      "root": {
+        "children": [
+          {
+            "children": [],
+            "op": "model",
+            "params": {
+              "agent": {
+                "dst": "slot",
+                "interceptor": "shift_int",
+                "prompt": [
+                  "x"
+                ],
+                "tools": [
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          true
+                        ],
+                        "op": "not"
+                      },
+                      "defaults": {},
+                      "params": {}
+                    },
+                    "name": "t0"
+                  },
+                  {
+                    "definition": {
+                      "body": {
+                        "args": [
+                          {
+                            "var": "p0"
+                          },
+                          64
+                        ],
+                        "op": "eq"
+                      },
+                      "defaults": {},
+                      "params": {
+                        "p0": "int"
+                      }
+                    },
+                    "name": "t1"
+                  }
+                ]
+              }
+            },
+            "uid": "r.0"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "op": "render",
+                    "params": {
+                      "dst": "x2",
+                      "src": "x"
+                    },
+                    "uid": "r.1.0.0"
+                  },
+                  {
+                    "children": [],
+                    "op": "flaky",
+                    "params": {
+                      "field": "x"
+                    },
+                    "uid": "r.1.0.1"
+                  }
+                ],
+                "op": "parallel",
+                "params": {},
+                "uid": "r.1.0"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "op": "render",
+                            "params": {
+                              "dst": "flag2",
+                              "src": "x"
+                            },
+                            "uid": "r.1.1.0.0.0"
+                          }
+                        ],
+                        "op": "map",
+                        "params": {
+                          "count": "k",
+                          "index": "i"
+                        },
+                        "uid": "r.1.1.0.0"
+                      }
+                    ],
+                    "op": "map",
+                    "params": {
+                      "count": "x",
+                      "index": "j"
+                    },
+                    "uid": "r.1.1.0"
+                  }
+                ],
+                "op": "map",
+                "params": {
+                  "count": "x",
+                  "index": "k"
+                },
+                "uid": "r.1.1"
+              }
+            ],
+            "op": "parallel",
+            "params": {},
+            "uid": "r.1"
+          }
+        ],
+        "op": "sequence",
+        "params": {},
+        "uid": "r"
+      },
+      "schema": {
+        "flag": "bool",
+        "x": "int"
+      }
+    }
+  }
+}

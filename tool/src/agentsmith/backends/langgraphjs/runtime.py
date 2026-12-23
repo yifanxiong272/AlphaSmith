@@ -156,7 +156,7 @@ def retried_pause(node) -> bool:
 
 # The known defects of LangGraph.js (`execution.Defect`); `effective` holds what avoids each.
 DEFECTS = (
-    Defect("langgraphjs#3194", "Under the Functional API with breakpoints after each task, the entrypoint stops at "
+    Defect("langgraphjs-14", "Under the Functional API with breakpoints after each task, the entrypoint stops at "
            "its first task call, never runs that task and leaves nothing to continue. Breakpoints come before each "
            "task there."),
 )
@@ -235,10 +235,10 @@ class LangGraphJSBackend:
                 item.op in {"flaky", "model"} for item in node.children[0].walk()))
                or node.op == "retry" and retried_pause(node) for node in nodes):
             option["langgraphjs.authoring"] = "graph"
-        # While #3194 stands: breakpoints before tasks rather than after under the Functional API, under which the
+        # While langgraphjs-14 stands: breakpoints before tasks rather than after under the Functional API, under which the
         # entrypoint stops at its first task call, never runs that task, and leaves nothing to continue.
         if (option["langgraphjs.authoring"] == "functional" and option["langgraphjs.breakpoints"] == "after"
-                and avoids(self, "langgraphjs#3194")):
+                and avoids(self, "langgraphjs-14")):
             option["langgraphjs.breakpoints"] = "before"
         # Map instances run one body graph side by side, which a per-thread namespace cannot tell apart; a child
         # graph without a checkpointer cannot pause, and runs again from its start when a failed call is resumed,

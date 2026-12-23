@@ -34,10 +34,10 @@ Fuzz LangGraph for ten minutes. The campaign prints a line of progress every min
 agentsmith --corpus out run langgraph --max-seconds 600
 ```
 
-LangGraph #9346: a subgraph compiled with `checkpointer=True` returns the output of its previous run. Its test case replays on the reference and on LangGraph, with the full record in `replay.json`:
+Bug `langgraph-18`: a subgraph compiled with `checkpointer=True` returns the output of its previous run. Its test case replays on the reference and on LangGraph, with the full record in `replay.json`:
 
 ```bash
-$ agentsmith --corpus out replay langgraph ../rq2/tests/langgraph-9346.json > replay.json
+$ agentsmith --corpus out replay langgraph ../rq2/tests/langgraph-18.json > replay.json
 verdict: finding
 langgraph: output_mismatch
 observed: {"outputs": [{"flag": true, "text": " ", "x": 0, "x2": -9223372036854775808, "x3": -43}], "failure": null, "replies": {}, "heap": []}
@@ -47,7 +47,7 @@ expected: {"outputs": [{"flag": true, "text": " ", "x": 0, "x2": -92233720368547
 The same test case as a plain LangGraph application, which runs without α-Smith:
 
 ```bash
-$ python ../rq2/applications/langgraph-9346.py
+$ python ../rq2/applications/langgraph-18.py
 observed: {"outputs": [{"flag": true, "text": " ", "x": 0, "x2": -9223372036854775808, "x3": -43}], "failure": null, "replies": {}, "heap": []}
 expected: {"outputs": [{"flag": true, "text": " ", "x": 0, "x2": -9223372036854775808, "x3": -25}], "failure": null, "replies": {}, "heap": []}
 Traceback (most recent call last):
@@ -71,7 +71,7 @@ Test cases are JSON files, described in [`tool/README.md`](tool/README.md).
 - `alpha-smith/campaigns/<framework>.tar.gz`: every failing test case of the campaign, grouped by signature, that is, by verdict and by where the run failed. A signature is not a bug.
 - `alpha-smith/runs.tsv`: the version, duration, workflow size and generated test cases of each campaign.
 - `alpha-smith/triaged.tsv`: the 620 reported test cases, the earliest and two drawn at random of each signature (`agentsmith condense --seed 20261111`), with the bugs that each reveals.
-- `logichunter/`, `fuzz4all/`: the same for the baselines, with their reported test cases in `reported/` and the cost of their model calls in `runs.tsv`.
+- `logichunter/`, `fuzz4all/`: the same for the baselines, with their reported test cases in `reported/` and the cost of their model calls in `runs.tsv`. Bugs there that `rq2/bugs.tsv` does not list are numbered after those it lists.
 - `coverage/statement-coverage.tsv`: the statement coverage of each technique over time. Campaigns of α-Smith record their progress only at intervals, while coverage rises fastest in the first seconds, so those seconds are replayed test case by test case and joined to the replay of the rest.
 - `coverage/edge-coverage.tsv`: the full-context edges covered as up to 1,000 randomly drawn test cases of each technique accumulate, on each Python framework.
 - `coverage/executed-statements.tsv.gz`: the statements that each test case run on a Python framework executes.
@@ -80,10 +80,10 @@ Test cases are JSON files, described in [`tool/README.md`](tool/README.md).
 
 <details><summary><b>rq2</b></summary>
 
-- `bugs.tsv`: the 108 bugs, 89 of them new, with their issue number, title, status as of 23 December 2026, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug. A silent failure has the verdict `finding`; its oracle is the checking that reveals it, `result differential` (result-level) or `execution check` (execution-level). The consequence of a new bug is its type. Links to the issues are left out for anonymous review.
+- `bugs.tsv`: the 108 bugs, 89 of them new, with their status, verdict, oracle, consequence, workflow size, and the framework version on which the selected test case reveals the bug. A silent failure has the verdict `finding`; its oracle is the checking that reveals it, `result differential` (result-level) or `execution check` (execution-level). The consequence of a new bug is its type. Issue numbers, titles and links are left out for anonymous review.
 - `tests/`: the selected test case of each bug.
 - `applications/`: each selected test case as an application of its framework (`.mjs` for LangGraph.js and Mastra), written by `agentsmith export`.
-- `patches/`: timing-only changes that make five timing-dependent bugs show in every replay, and the condition that CrewAI #8974 needs.
+- `patches/`: timing-only changes that make five timing-dependent bugs show in every replay, and the condition that `crewai-16` needs.
 - `real_model.py`, `real-model/`: the check that replaces the scripted models of each test case with a real language model, and its results with DeepSeek-V4.
 
 A test case replays with the framework in the version that `bugs.tsv` gives. Some replay only with `--avoid none`, which turns off the steering away from known framework defects. Nine bugs depend on timing and show in some replays only. A JavaScript application runs with `node` from a folder whose `node_modules` holds its framework.
